@@ -45,6 +45,15 @@ jar {
     }
 }
 
+tasks.register('copyDevJar', Copy) {
+    from tasks.named('jar')
+    into layout.projectDirectory.dir('dev-builds')
+}
+
+tasks.named('build') {
+    finalizedBy 'copyDevJar'
+}
+
 publishing {
     publications {
         mavenJava(MavenPublication) {
