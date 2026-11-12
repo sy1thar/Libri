@@ -25,7 +25,8 @@
         "GrindstoneTakeMixin",
         "HushMixin",
         "PlayerDropMixin",
-        "PlayerArtifactMixin"
+        "PlayerArtifactMixin",
+        "CreativeModeTabsMixin"
     ],
     "injectors": {
         "defaultRequire": 1
