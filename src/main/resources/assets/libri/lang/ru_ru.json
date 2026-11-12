@@ -2,6 +2,11 @@
     "itemGroup.libri": "Libri",
     "block.libri.advanced_anvil": "Улучшенная наковальня",
     "container.libri.advanced_anvil": "Улучшенная наковальня",
+    "item.libri.angel_ring": "Кольцо ангела",
+    "item.libri.angel_ring.desc": "Даёт творческий полёт и защиту от урона при падении в слоте артефактов",
+    "container.libri.artifacts": "Артефакты",
+    "gui.libri.artifacts.button": "Артефакты",
+    "gui.libri.artifacts.back": "Назад в инвентарь",
 
     "enchantment.libri.eternity": "Вечность",
     "enchantment.libri.telekinesis": "Телекинез",

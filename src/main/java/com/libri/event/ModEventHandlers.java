@@ -33,6 +33,20 @@ public class ModEventHandlers {
 
         
         ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {
+            var oldArtifacts = ((com.libri.artifact.ArtifactHolder) oldPlayer).libri$getArtifacts();
+            var newArtifacts = ((com.libri.artifact.ArtifactHolder) newPlayer).libri$getArtifacts();
+
+            if (alive || newPlayer.level().getGameRules().get(net.minecraft.world.level.gamerules.GameRules.KEEP_INVENTORY) || oldPlayer.isSpectator()) {
+                newArtifacts.copyFrom(oldArtifacts);
+            } else {
+                for (int i = 0; i < oldArtifacts.getContainerSize(); i++) {
+                    ItemStack stack = oldArtifacts.getItem(i);
+                    if (!stack.isEmpty() && ModEnchantmentHelper.getLevel(ModEnchantments.SOULBOUND, stack) > 0) {
+                        newArtifacts.setItem(i, stack.copy());
+                    }
+                }
+            }
+
             if (!alive) {
                 for (int i = 0; i < oldPlayer.getInventory().getContainerSize(); i++) {
                     ItemStack stack = oldPlayer.getInventory().getItem(i);
@@ -144,16 +158,21 @@ public class ModEventHandlers {
 
             return false;
         });
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
+                com.libri.artifact.ArtifactEffects.syncFlight(handler.getPlayer()));
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
                 SWIFT_LEVEL_CACHE.remove(handler.getPlayer().getUUID()));
-        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) ->
-                SWIFT_LEVEL_CACHE.remove(oldPlayer.getUUID()));
+        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+            SWIFT_LEVEL_CACHE.remove(oldPlayer.getUUID());
+            com.libri.artifact.ArtifactEffects.syncFlight(newPlayer);
+        });
     }
 
     private static void onServerTick(MinecraftServer server) {
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             handleWeaponEffects(player);
             handlePhoenix(player);
+            com.libri.artifact.ArtifactEffects.syncFlight(player);
         }
     }
 

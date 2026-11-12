@@ -2,6 +2,11 @@
     "itemGroup.libri": "Libri",
     "block.libri.advanced_anvil": "Покращена ковадло",
     "container.libri.advanced_anvil": "Покращена ковадло",
+    "item.libri.angel_ring": "Кільце янгола",
+    "item.libri.angel_ring.desc": "Надає творчий політ і захист від шкоди при падінні у слоті артефактів",
+    "container.libri.artifacts": "Артефакти",
+    "gui.libri.artifacts.button": "Артефакти",
+    "gui.libri.artifacts.back": "Назад до інвентарю",
 
     "enchantment.libri.eternity": "Вічність",
     "enchantment.libri.telekinesis": "Телекінез",

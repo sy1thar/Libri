@@ -42,6 +42,7 @@ public class ModCreativeTab {
                                 addEnchantedBook(entries, registry, ModEnchantments.PARALYSIS);
                             });
                             entries.accept(LibriMod.ADVANCED_ANVIL_ITEM);
+                            entries.accept(LibriMod.ANGEL_RING);
                         })
                         .build()
         );

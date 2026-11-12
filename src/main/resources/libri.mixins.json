@@ -24,12 +24,14 @@
         "GrindstoneSlotMixin",
         "GrindstoneTakeMixin",
         "HushMixin",
-        "PlayerDropMixin"
+        "PlayerDropMixin",
+        "PlayerArtifactMixin"
     ],
     "injectors": {
         "defaultRequire": 1
     },
     "client": [
-        "AnvilScreenMixin"
+        "AnvilScreenMixin",
+        "AbstractContainerScreenAccessor"
     ]
 }
