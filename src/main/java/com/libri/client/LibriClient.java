@@ -12,10 +12,13 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FormattedText;
+import net.minecraft.network.chat.Style;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -56,7 +59,10 @@ public class LibriClient implements ClientModInitializer {
 
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
             if (stack.is(LibriMod.ANGEL_RING)) {
-                lines.add(Component.translatable("item.libri.angel_ring.desc").withStyle(ChatFormatting.GRAY));
+                addWrappedTooltip(lines, Component.translatable("item.libri.angel_ring.lore"),
+                        Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true), 155);
+                addWrappedTooltip(lines, Component.translatable("item.libri.angel_ring.desc"),
+                        Style.EMPTY.withColor(ChatFormatting.AQUA), 155);
             }
 
             Set<String> added = new HashSet<>();
@@ -84,6 +90,17 @@ public class LibriClient implements ClientModInitializer {
             lines.add(Component.translatable("tooltip.libri.sharpness_damage", String.format("%.1f", totalDamage))
                     .withStyle(ChatFormatting.GRAY));
         });
+    }
+
+    private static void addWrappedTooltip(List<Component> lines, Component text, Style style, int maxWidthPx) {
+        var font = Minecraft.getInstance().font;
+        if (font == null) {
+            lines.add(text.copy().withStyle(style));
+            return;
+        }
+        for (FormattedText splitLine : font.getSplitter().splitLines(text, maxWidthPx, style)) {
+            lines.add(Component.literal(splitLine.getString()).withStyle(style));
+        }
     }
 
     private static void addDescriptions(ItemEnchantments enchantments, List<Component> lines, Set<String> added) {

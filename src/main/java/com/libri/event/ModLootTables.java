@@ -1,5 +1,6 @@
 package com.libri.event;
 
+import com.libri.LibriMod;
 import com.libri.enchantment.ModEnchantments;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.Holder;
@@ -30,6 +31,14 @@ public class ModLootTables {
             Identifier.fromNamespaceAndPath("minecraft", "chests/bastion_treasure")
     };
 
+    private static final Identifier NETHER_BRIDGE = Identifier.fromNamespaceAndPath("minecraft", "chests/nether_bridge");
+    private static final Identifier BASTION_TREASURE = Identifier.fromNamespaceAndPath("minecraft", "chests/bastion_treasure");
+    private static final Identifier[] BASTION_COMMON_TABLES = {
+            Identifier.fromNamespaceAndPath("minecraft", "chests/bastion_other"),
+            Identifier.fromNamespaceAndPath("minecraft", "chests/bastion_bridge"),
+            Identifier.fromNamespaceAndPath("minecraft", "chests/bastion_hoglin_stable")
+    };
+
     public static void register() {
         LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
             if (source.isBuiltin()) {
@@ -39,8 +48,36 @@ public class ModLootTables {
                 if (key.identifier().equals(Identifier.fromNamespaceAndPath("minecraft", "chests/ancient_city"))) {
                     tableBuilder.withPool(createSoulboundPool(registries, 0.025f));
                 }
+
+                float angelRingChance = getAngelRingNetherChance(key);
+                if (angelRingChance > 0f) {
+                    tableBuilder.withPool(createAngelRingPool(angelRingChance));
+                }
             }
         });
+    }
+
+    private static float getAngelRingNetherChance(ResourceKey<LootTable> key) {
+        Identifier id = key.identifier();
+        if (id.equals(BASTION_TREASURE)) {
+            return 0.04f;
+        }
+        if (id.equals(NETHER_BRIDGE)) {
+            return 0.025f;
+        }
+        for (Identifier bastionTable : BASTION_COMMON_TABLES) {
+            if (id.equals(bastionTable)) {
+                return 0.015f;
+            }
+        }
+        return 0f;
+    }
+
+    private static LootPool.Builder createAngelRingPool(float chance) {
+        return LootPool.lootPool()
+                .setRolls(Holder.direct(new ConstantValue(1)))
+                .when(LootItemRandomChanceCondition.randomChance(chance))
+                .add(LootItem.lootTableItem(LibriMod.ANGEL_RING));
     }
 
     private static boolean isChestTable(ResourceKey<LootTable> key) {
