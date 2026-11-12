@@ -7,6 +7,12 @@
     "container.libri.artifacts": "Artifacts",
     "gui.libri.artifacts.button": "Artifacts",
     "gui.libri.artifacts.back": "Back to Inventory",
+    "tooltip.libri.artifact_slot.ring": "Slot: Ring",
+    "tooltip.libri.artifact_slot.necklace": "Slot: Necklace",
+    "tooltip.libri.artifact_slot.pendant": "Slot: Pendant",
+    "tooltip.libri.artifact_slot.bracelet": "Slot: Bracelet",
+    "tooltip.libri.artifact_slot.belt": "Slot: Belt",
+    "tooltip.libri.artifact_slot.charm": "Slot: Charm",
 
     "enchantment.libri.eternity": "Eternity",
     "enchantment.libri.telekinesis": "Telekinesis",

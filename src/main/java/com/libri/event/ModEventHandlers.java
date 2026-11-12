@@ -158,13 +158,16 @@ public class ModEventHandlers {
 
             return false;
         });
-        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
-                com.libri.artifact.ArtifactEffects.syncFlight(handler.getPlayer()));
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            com.libri.artifact.ArtifactEffects.syncFlight(handler.getPlayer());
+            com.libri.network.ModNetworking.syncToClient(handler.getPlayer());
+        });
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
                 SWIFT_LEVEL_CACHE.remove(handler.getPlayer().getUUID()));
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
             SWIFT_LEVEL_CACHE.remove(oldPlayer.getUUID());
             com.libri.artifact.ArtifactEffects.syncFlight(newPlayer);
+            com.libri.network.ModNetworking.syncToClient(newPlayer);
         });
     }
 

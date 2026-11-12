@@ -1,16 +1,17 @@
 package com.libri.client;
 
 import com.libri.LibriMod;
-import com.libri.artifact.ArtifactMenu;
-import com.libri.client.gui.ArtifactScreen;
+import com.libri.artifact.ArtifactHolder;
 import com.libri.client.gui.ArtifactsButton;
+import com.libri.client.gui.ArtifactsTabOverlay;
 import com.libri.enchantment.ModEnchantmentHelper;
+import com.libri.network.ModNetworking;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.component.DataComponents;
@@ -28,13 +29,28 @@ import java.util.Set;
 public class LibriClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        MenuScreens.register(ArtifactMenu.TYPE, ArtifactScreen::new);
+        ClientPlayNetworking.registerGlobalReceiver(ModNetworking.ArtifactSyncPayload.TYPE, (payload, context) ->
+                context.client().execute(() -> {
+                    var player = context.client().player;
+                    if (player != null) {
+                        ((ArtifactHolder) player).libri$getArtifacts().applySync(payload.items());
+                    }
+                })
+        );
 
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (screen instanceof InventoryScreen inventoryScreen) {
-                Screens.getWidgets(screen).add(new ArtifactsButton(inventoryScreen, 128, 61, 20, 18));
+                if (ArtifactsTabOverlay.isOpen()) {
+                    var recipeBook = ((com.libri.mixin.AbstractRecipeBookScreenAccessor) inventoryScreen).libri$getRecipeBookComponent();
+                    if (recipeBook.isVisible()) {
+                        ArtifactsTabOverlay.setOpen(false);
+                    }
+                }
+                Screens.getWidgets(screen).add(new ArtifactsButton(inventoryScreen, 78, 45));
             } else if (screen instanceof CreativeModeInventoryScreen creativeScreen) {
-                Screens.getWidgets(screen).add(new ArtifactsButton(creativeScreen, -24, 4, 20, 20));
+                ArtifactsButton btn = new ArtifactsButton(creativeScreen, 128, 7);
+                Screens.getWidgets(screen).add(btn);
+                ScreenEvents.afterTick(screen).register(ignored -> btn.syncState());
             }
         });
 

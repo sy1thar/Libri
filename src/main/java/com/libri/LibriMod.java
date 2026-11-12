@@ -1,6 +1,5 @@
 package com.libri;
 
-import com.libri.artifact.ArtifactMenu;
 import com.libri.block.AdvancedAnvilBlock;
 import com.libri.config.ModConfig;
 import com.libri.enchantment.ParalysisEffect;
@@ -21,8 +20,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
-import net.minecraft.world.flag.FeatureFlags;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -65,11 +62,6 @@ public class LibriMod implements ModInitializer {
         Registry.register(BuiltInRegistries.BLOCK, ADVANCED_ANVIL_BLOCK_KEY, ADVANCED_ANVIL);
         Registry.register(BuiltInRegistries.ITEM, ADVANCED_ANVIL_ITEM_KEY, ADVANCED_ANVIL_ITEM);
         Registry.register(BuiltInRegistries.ITEM, ANGEL_RING_KEY, ANGEL_RING);
-        ArtifactMenu.TYPE = Registry.register(
-                BuiltInRegistries.MENU,
-                Identifier.fromNamespaceAndPath(MOD_ID, "artifacts"),
-                new MenuType<>(ArtifactMenu::new, FeatureFlags.VANILLA_SET)
-        );
         ModNetworking.register();
 
         LOGGER.info("Libri mod initialized with 14 enchantments and artifact slots");

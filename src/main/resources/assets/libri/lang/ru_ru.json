@@ -7,6 +7,12 @@
     "container.libri.artifacts": "Артефакты",
     "gui.libri.artifacts.button": "Артефакты",
     "gui.libri.artifacts.back": "Назад в инвентарь",
+    "tooltip.libri.artifact_slot.ring": "Слот: Кольцо",
+    "tooltip.libri.artifact_slot.necklace": "Слот: Ожерелье",
+    "tooltip.libri.artifact_slot.pendant": "Слот: Кулон",
+    "tooltip.libri.artifact_slot.bracelet": "Слот: Браслет",
+    "tooltip.libri.artifact_slot.belt": "Слот: Пояс",
+    "tooltip.libri.artifact_slot.charm": "Слот: Талисман",
 
     "enchantment.libri.eternity": "Вечность",
     "enchantment.libri.telekinesis": "Телекинез",

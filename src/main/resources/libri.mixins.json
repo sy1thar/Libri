@@ -32,6 +32,11 @@
     },
     "client": [
         "AnvilScreenMixin",
-        "AbstractContainerScreenAccessor"
+        "AbstractContainerScreenAccessor",
+        "AbstractRecipeBookScreenAccessor",
+        "ContainerScreenArtifactsMixin",
+        "InventoryScreenArtifactsMixin",
+        "CreativeScreenArtifactsMixin",
+        "RecipeBookScreenArtifactsMixin"
     ]
 }

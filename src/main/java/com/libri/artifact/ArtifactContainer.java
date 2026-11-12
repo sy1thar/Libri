@@ -1,9 +1,5 @@
 package com.libri.artifact;
 
-import com.libri.LibriMod;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.Item;
@@ -11,19 +7,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ArtifactContainer extends SimpleContainer {
-    public static final int SLOT_COUNT = 6;
-    public static final TagKey<Item> ARTIFACT_TAG = TagKey.create(
-            Registries.ITEM,
-            Identifier.fromNamespaceAndPath(LibriMod.MOD_ID, "artifacts")
-    );
+    public static final int SLOT_COUNT = ArtifactSlotType.values().length;
 
     public ArtifactContainer() {
         super(SLOT_COUNT);
-    }
-
-    public static boolean isArtifact(ItemStack stack) {
-        return !stack.isEmpty() && stack.is(ARTIFACT_TAG);
     }
 
     public boolean hasItem(Item item) {
@@ -43,12 +34,29 @@ public class ArtifactContainer extends SimpleContainer {
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return isArtifact(stack);
+        ArtifactSlotType type = ArtifactSlotType.byIndex(slot);
+        return type != null && type.accepts(stack);
     }
 
     public void copyFrom(ArtifactContainer other) {
         for (int i = 0; i < getContainerSize(); i++) {
             setItem(i, other.getItem(i).copy());
+        }
+    }
+
+    public List<ItemStack> toSyncList() {
+        List<ItemStack> list = new ArrayList<>(SLOT_COUNT);
+        for (int i = 0; i < SLOT_COUNT; i++) {
+            list.add(getItem(i).copy());
+        }
+        return list;
+    }
+
+    public void applySync(List<ItemStack> items) {
+        clearContent();
+        int count = Math.min(SLOT_COUNT, items.size());
+        for (int i = 0; i < count; i++) {
+            setItem(i, items.get(i).copy());
         }
     }
 

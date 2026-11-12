@@ -9,6 +9,9 @@ public interface AbstractContainerScreenAccessor {
     @Accessor("leftPos")
     int libri$getLeftPos();
 
+    @Accessor("leftPos")
+    void libri$setLeftPos(int leftPos);
+
     @Accessor("topPos")
     int libri$getTopPos();
 
