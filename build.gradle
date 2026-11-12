@@ -46,6 +46,11 @@ jar {
 }
 
 tasks.register('copyDevJar', Copy) {
+    doFirst {
+        delete fileTree(layout.projectDirectory.dir('dev-builds')) {
+            include '*.jar'
+        }
+    }
     from tasks.named('jar')
     into layout.projectDirectory.dir('dev-builds')
 }
