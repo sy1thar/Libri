@@ -55,8 +55,20 @@ tasks.register('copyDevJar', Copy) {
     into layout.projectDirectory.dir('dev-builds')
 }
 
+def instanceModsDir = file('C:/Users/Nick/.minecraftx/instances/26.3-fabric0.19.5/mods')
+tasks.register('copyInstanceJar', Copy) {
+    onlyIf { instanceModsDir.exists() && instanceModsDir.isDirectory() }
+    doFirst {
+        delete fileTree(instanceModsDir) {
+            include 'libri-*.jar'
+        }
+    }
+    from tasks.named('jar')
+    into instanceModsDir
+}
+
 tasks.named('build') {
-    finalizedBy 'copyDevJar'
+    finalizedBy 'copyDevJar', 'copyInstanceJar'
 }
 
 publishing {
