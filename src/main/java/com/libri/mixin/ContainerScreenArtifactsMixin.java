@@ -15,11 +15,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(AbstractContainerScreen.class)
 public class ContainerScreenArtifactsMixin {
 
-    @Inject(method = "extractBackground", at = @At("TAIL"))
-    private void libri$drawArtifactPanelBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
-        ArtifactsTabOverlay.renderPanelBackground((AbstractContainerScreen<?>) (Object) this, graphics);
-    }
-
     @Inject(method = "extractContents", at = @At("TAIL"))
     private void libri$drawArtifactPanelItems(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         ArtifactsTabOverlay.renderPanelItems((AbstractContainerScreen<?>) (Object) this, graphics, mouseX, mouseY);
@@ -46,7 +41,7 @@ public class ContainerScreenArtifactsMixin {
         }
     }
 
-    @Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "slotClicked(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V", at = @At("HEAD"), cancellable = true)
     private void libri$quickEquipFromInventory(Slot slot, int slotId, int button, ContainerInput input, CallbackInfo ci) {
         if (input == ContainerInput.QUICK_MOVE) {
             AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
