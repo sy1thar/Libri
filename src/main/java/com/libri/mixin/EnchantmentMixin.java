@@ -15,6 +15,9 @@ public class EnchantmentMixin {
 
     @Inject(method = "areCompatible(Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;)Z", at = @At("RETURN"), cancellable = true)
     private static void onCanBeCombined(Holder<Enchantment> first, Holder<Enchantment> second, CallbackInfoReturnable<Boolean> cir) {
+        // An enchantment is never compatible with itself; otherwise selectEnchantment keeps re-rolling it.
+        if (first.equals(second)) return;
+
         // Vanilla forbids combinations inside an exclusive set (e.g. Protection vs Fire Protection).
         // We override that: enchantments are compatible whenever they apply to the same equipment
         // slots (armor with armor, weapon with weapon, tools with tools), regardless of exclusivity.

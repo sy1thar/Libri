@@ -11,8 +11,8 @@
         "per_level_above_first": 4
     },
     "max_cost": {
-        "base": 20,
-        "per_level_above_first": 4
+        "base": 50,
+        "per_level_above_first": 8
     },
     "anvil_cost": 3,
     "slots": [

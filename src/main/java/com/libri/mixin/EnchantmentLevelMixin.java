@@ -23,12 +23,21 @@ public class EnchantmentLevelMixin {
     private void onGetMinPower(int level, CallbackInfoReturnable<Integer> cir) {
         ModConfig config = ModConfig.get();
         if (config.enchantmentMaxLevelMode == ModConfig.EnchantmentMaxLevelMode.VANILLA) return;
-        if (config.enchantmentCustomMaxLevel <= 1) return;
+
+        Enchantment self = (Enchantment) (Object) this;
+        int vanillaMax = self.definition().maxLevel();
+        if (vanillaMax < 2) return;
 
         int maxLvl = config.enchantmentCustomMaxLevel;
-        int maxPower = 30;
-        int adjusted = 1 + (level - 1) * (maxPower - 1) / Math.max(1, maxLvl - 1);
-        cir.setReturnValue(Math.min(cir.getReturnValue(), adjusted));
+        if (maxLvl <= 1) return;
+
+        int clampedLevel = Math.max(1, Math.min(level, maxLvl));
+        int min1 = Math.min(self.definition().minCost().calculate(1), 25);
+        int vanillaTopMin = self.definition().minCost().calculate(vanillaMax);
+        int topMin = Math.max(min1, Math.min(vanillaTopMin, 28));
+
+        int scaledMin = min1 + (int) Math.round((double) (clampedLevel - 1) * (topMin - min1) / Math.max(1, maxLvl - 1));
+        cir.setReturnValue(scaledMin);
     }
 
     @Inject(method = "getMaxCost", at = @At("RETURN"), cancellable = true)
@@ -36,6 +45,10 @@ public class EnchantmentLevelMixin {
         ModConfig config = ModConfig.get();
         if (config.enchantmentMaxLevelMode == ModConfig.EnchantmentMaxLevelMode.VANILLA) return;
 
-        cir.setReturnValue(Math.max(cir.getReturnValue(), 50));
+        Enchantment self = (Enchantment) (Object) this;
+        if (self.definition().maxLevel() < 2) return;
+
+        int minCost = self.getMinCost(level);
+        cir.setReturnValue(Math.max(minCost + 25, Math.max(cir.getReturnValueI(), 50)));
     }
 }

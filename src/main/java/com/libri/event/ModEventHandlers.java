@@ -246,6 +246,7 @@ public class ModEventHandlers {
         try {
             for (BlockPos logPos : logs) {
                 if (tool.isEmpty()) break;
+                if (world.getBlockState(logPos).isAir()) continue;
                 player.gameMode.destroyBlock(logPos);
             }
         } finally {
@@ -310,6 +311,7 @@ public class ModEventHandlers {
         try {
             for (BlockPos targetPos : targetPositions) {
                 if (tool.isEmpty()) break;
+                if (world.getBlockState(targetPos).isAir()) continue;
                 player.gameMode.destroyBlock(targetPos);
             }
         } finally {

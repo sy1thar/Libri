@@ -29,9 +29,9 @@ public class GrindstoneDisenchantMixin {
         int enchSlot = -1;
         ItemStack enchanted = ItemStack.EMPTY;
 
-        if (slot0.isEnchanted() && slot1.is(Items.BOOK) && !slot1.isEmpty()) {
+        if (slot0.isEnchanted() && !slot0.is(Items.ENCHANTED_BOOK) && slot1.is(Items.BOOK) && !slot1.isEmpty()) {
             enchSlot = 0; enchanted = slot0;
-        } else if (slot1.isEnchanted() && slot0.is(Items.BOOK) && !slot0.isEmpty()) {
+        } else if (slot1.isEnchanted() && !slot1.is(Items.ENCHANTED_BOOK) && slot0.is(Items.BOOK) && !slot0.isEmpty()) {
             enchSlot = 1; enchanted = slot1;
         }
 
