@@ -19,28 +19,29 @@
 - **📕 Custom Libri Enchanted Books:** All Libri enchantments feature their own distinctive book textures, glowing gold tooltip titles, and full compatibility with **JEI**, **REI**, and **EMI**.
 - **🪄 Balanced Disenchantment:** Place an enchanted item and a regular book into a **Grindstone** to safely extract enchantments into an enchanted book.
 - **🛠️ Anvil & Level Control:** Completely remove or adjust the vanilla anvil level cap ("Too Expensive!").
-- **⚙️ Deep Customization:** Choose between vanilla caps or extended maximum enchantment levels (from `1` up to `255`), configure vein-mining, 3x3 breaking, and tweak features easily.
+- **⚙️ Deep Customization & Per-World Configs:** Choose between vanilla caps or extended maximum enchantment levels (from `1` up to `255`) independently for vanilla and mod enchantments, and save separate settings per world (`serverconfig/libri.json`).
 - **🖥️ Universal Compatibility:** Fully friendly for both singleplayer worlds and multiplayer servers.
 - **🎨 In-Game Config:** Seamlessly integrated with ModMenu and Cloth Config for real-time adjustments.
 
-### 🔮 Enchantments (16 Unique Enchantments)
+### 🔮 Enchantments (17 Unique Enchantments)
 
 #### 🛡️ Durability & Maintenance
 | Enchantment | Max Level | Effect |
 | :--- | :---: | :--- |
-| **Eternity** | `I` | The item becomes indestructible and will never lose durability. |
-| **Phoenix** | `I+` | Slowly and passively repairs the item's durability over time. |
+| **Eternity** | `I` | The item becomes indestructible and will never lose durability (Treasure). |
+| **Phoenix** | `I` | Steadily and passively repairs the item's durability over time (1 durability every 2 seconds). |
 | **Soulbound** | `I` | Prevents the item from dropping on death; keeps it safely in your inventory instead. |
 
 #### ⛏️ Mining & Utility
 | Enchantment | Max Level | Effect |
 | :--- | :---: | :--- |
-| **Crusher** | `III` | Mined blocks break in a 3x3 area (Tier I: 3x3 area, higher levels expand depth/speed). |
-| **Lumberjack** | `I` | Chops down entire connected tree trunks and drops leaves in a single action. |
+| **Crusher** | `I` | Mined blocks break in a 3x3 area with per-tool filtering (sneak to break 1 block). |
+| **Lumberjack** | `I` | Chops down entire connected tree trunks when leaves are present (sneak to break 1 block). |
 | **Telekinesis** | `I` | Mined blocks and drops go directly into your inventory. |
-| **Smelting Touch** | `I` | Automatically smelts mined ores (e.g., Iron Ore drops Iron Ingot). |
-| **Smelting Speed** | `I+` | Speeds up furnace smelting time per level. |
-| **Fuel Efficiency** | `I+` | Increases fuel burn time per level. |
+| **Smelting Touch** | `I` | Automatically smelts mined ores only (e.g., Iron Ore drops Iron Ingot; does not smelt stone/wood). |
+| **Kiln Touch** | `I` | Automatically smelts everything smeltable except ores (e.g., Cobblestone → Stone, Sand → Glass, Logs → Charcoal). |
+| **Smelting Speed** | `V` | Speeds up furnace smelting time per level. |
+| **Fuel Efficiency** | `V` | Increases fuel burn time per level. |
 | **Sifting** | `I` | Automatically destroys junk blocks like cobblestone and diorite while mining. |
 | **Resonance** | `I` | Vein mines identical ores in a chain reaction and perfectly stacks the drops. |
 | **Hush** | `I` | Makes block breaking completely silent and hides footsteps from sculk sensors. |
@@ -78,27 +79,28 @@ To run **Libri**, ensure you have the following installed:
 - **📕 Уникальные книги зачарований Libri:** Все чары мода имеют собственные текстуры книг, золотое свечение названий и полную поддержку **JEI**, **REI** и **EMI**.
 - **🪄 Сбалансированное снятие чар:** Положите зачарованный предмет и обычную книгу в **точило (Grindstone)**, чтобы безопасно перенести зачарования в книгу.
 - **🛠️ Контроль наковальни:** Полное отключение или настройка стандартного лимита уровней наковальни («Слишком дорого!»).
-- **⚙️ Глубокая настройка:** Возможность выбора между ванильными лимитами и расширенными уровнями зачарований (от `1` до `255`), настройка добычи 3x3, жильной добычи руд и сруба деревьев.
+- **⚙️ Глубокая настройка и по-мировые конфиги:** Возможность раздельно выбирать ванильные лимиты или кастомные уровни (`1–255`) для ванильных и модовых чар, а также сохранять отдельные настройки для каждого мира (`serverconfig/libri.json`).
 - **🎨 Внутриигровое меню:** Полная интеграция с ModMenu и Cloth Config для удобного изменения настроек прямо в игре.
 
-### 🔮 Зачарования (16 уникальных зачарований)
+### 🔮 Зачарования (17 уникальных зачарований)
 
 #### 🛡️ Прочность и обслуживание
 | Зачарование | Макс. уровень | Эффект |
 | :--- | :---: | :--- |
-| **Eternity (Вечность)** | `I` | Предмет становится неразрушимым и больше никогда не теряет прочность. |
-| **Phoenix (Феникс)** | `I+` | Медленно и пассивно восстанавливает прочность предмета со временем. |
+| **Eternity (Вечность)** | `I` | Предмет становится неразрушимым и больше никогда не теряет прочность (Сокровище). |
+| **Phoenix (Феникс)** | `I` | Постепенно и пассивно восстанавливает прочность предмета со временем (1 ед. каждые 2 секунды). |
 | **Soulbound (Завещание)** | `I` | Предмет не выпадает при смерти, а гарантированно сохраняется в инвентаре. |
 
 #### ⛏️ Добыча и утилиты
 | Зачарование | Макс. уровень | Эффект |
 | :--- | :---: | :--- |
-| **Crusher (Крушитель)** | `III` | Ломает породу в области 3x3 (на 1 уровне 3x3, на высоких расширяется глубина добычи). |
-| **Lumberjack (Лесоруб)** | `I` | Срубает дерево целиком за один удар и мгновенно сбивает листву. |
+| **Crusher (Крушитель)** | `I` | Ломает породу в области 3x3 с фильтрацией по инструменту (Shift — 1 блок). |
+| **Lumberjack (Лесоруб)** | `I` | Срубает дерево целиком при наличии листвы (Shift — 1 блок). |
 | **Telekinesis (Телекинез)** | `I` | Добытые блоки и лут попадают сразу к вам в инвентарь. |
-| **Smelting Touch (Плавильное касание)** | `I` | Автоматически переплавляет добытые руды (например, из железной руды сразу выпадает слиток). |
-| **Smelting Speed (Скорость переплавки)** | `I+` | Ускоряет процесс переплавки в печи с каждым уровнем. |
-| **Fuel Efficiency (Эффективность топлива)** | `I+` | Увеличивает время горения топлива с каждым уровнем. |
+| **Smelting Touch (Автоплавка)** | `I` | Автоматически переплавляет **только добытую руду** (булыжник, песок и прочее не плавит). |
+| **Kiln Touch (Обжиг)** | `I` | Автоматически переплавляет **всё добытое, кроме руды** (булыжник → камень, песок → стекло, брёвна → уголь и т.д.). |
+| **Smelting Speed (Скорость переплавки)** | `V` | Ускоряет процесс переплавки в печи с каждым уровнем. |
+| **Fuel Efficiency (Эффективность топлива)** | `V` | Увеличивает время горения топлива с каждым уровнем. |
 | **Sifting (Просеивание)** | `I` | Автоматически удаляет мусорные блоки (булыжник, диорит и др.) при копании. |
 | **Resonance (Резонанс)** | `I` | Ломает цепочку из одинаковых руд за один удар и собирает лут в один стак. |
 | **Hush (Тишина)** | `I` | Ломание блоков становится полностью бесшумным, а скалк-сенсоры больше не чувствуют ваши шаги. |

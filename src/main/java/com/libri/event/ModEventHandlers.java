@@ -354,7 +354,7 @@ public class ModEventHandlers {
             ItemStack stack = player.getInventory().getItem(i);
             if (stack.isEmpty() || !stack.isEnchanted() || stack.getDamageValue() == 0) continue;
             int level = ModEnchantmentHelper.getLevel(ModEnchantments.PHOENIX, stack);
-            if (level > 0 && player.tickCount % Math.max(1, 100 / level) == 0) {
+            if (level > 0 && player.tickCount % Math.max(1, 40 / level) == 0) {
                 stack.setDamageValue(Math.max(0, stack.getDamageValue() - 1));
             }
         }

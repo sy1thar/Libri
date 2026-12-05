@@ -15,6 +15,7 @@ public class ModEnchantments {
     public static final ResourceKey<Enchantment> SMELTING_SPEED = of("smelting_speed");
     public static final ResourceKey<Enchantment> FUEL_EFFICIENCY = of("fuel_efficiency");
     public static final ResourceKey<Enchantment> SMELTING_TOUCH = of("smelting_touch");
+    public static final ResourceKey<Enchantment> KILN_TOUCH = of("kiln_touch");
     public static final ResourceKey<Enchantment> HUSH = of("hush");
     public static final ResourceKey<Enchantment> SOULBOUND = of("soulbound");
     public static final ResourceKey<Enchantment> SIFTING = of("sifting");

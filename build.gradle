@@ -57,7 +57,7 @@ tasks.register('copyDevJar', Copy) {
 
 def instanceDirs = [
     file('C:/Users/Nick/.minecraftx/instances/26.3-fabric0.19.5/mods'),
-    file('C:/Users/Nick/Downloads/f0dc6a2a-6766-4b2b-98c3-6fad9397c828/minecraft/mods')
+    file('C:/Users/Nick/Desktop/7992157e-8917-455d-86b5-4ad12f94fa92/minecraft/mods')
 ]
 
 tasks.register('copyInstanceJar') {

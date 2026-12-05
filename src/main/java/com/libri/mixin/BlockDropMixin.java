@@ -42,6 +42,9 @@ public class BlockDropMixin {
         var ench = EnchantmentHelper.getEnchantmentsForCrafting(tool);
         boolean telekinesis = !tool.isEmpty() && ModEnchantmentHelper.getLevel(ModEnchantments.TELEKINESIS, ench) > 0;
         boolean smeltingTouch = !tool.isEmpty() && ModEnchantmentHelper.getLevel(ModEnchantments.SMELTING_TOUCH, ench) > 0;
+        boolean kilnTouch = !tool.isEmpty() && ModEnchantmentHelper.getLevel(ModEnchantments.KILN_TOUCH, ench) > 0;
+        boolean isOre = (smeltingTouch || kilnTouch) && isOreBlock(state);
+        boolean shouldSmelt = (smeltingTouch && isOre) || (kilnTouch && !isOre);
         boolean sifting = !tool.isEmpty() && ModEnchantmentHelper.getLevel(ModEnchantments.SIFTING, ench) > 0;
         boolean enchantedFurnace = false;
 
@@ -58,7 +61,7 @@ public class BlockDropMixin {
             enchantedFurnace = speed > 0 || fuel > 0;
         }
 
-        if (!telekinesis && !enchantedFurnace && !smeltingTouch && !sifting && !resonanceRedirect && !isResonating) return;
+        if (!telekinesis && !enchantedFurnace && !shouldSmelt && !sifting && !resonanceRedirect && !isResonating) return;
 
         try {
             if (telekinesis) {
@@ -68,7 +71,7 @@ public class BlockDropMixin {
             ci.cancel();
             List<ItemStack> drops = Block.getDrops(state, serverWorld, pos, blockEntity, entity, tool);
 
-            if (smeltingTouch) {
+            if (shouldSmelt) {
                 drops = smeltDrops(serverWorld, drops);
             }
 
@@ -123,6 +126,9 @@ public class BlockDropMixin {
         var ench = EnchantmentHelper.getEnchantmentsForCrafting(tool);
         boolean telekinesis = ModEnchantmentHelper.getLevel(ModEnchantments.TELEKINESIS, ench) > 0;
         boolean smeltingTouch = ModEnchantmentHelper.getLevel(ModEnchantments.SMELTING_TOUCH, ench) > 0;
+        boolean kilnTouch = ModEnchantmentHelper.getLevel(ModEnchantments.KILN_TOUCH, ench) > 0;
+        boolean isOre = (smeltingTouch || kilnTouch) && isOreBlock(state);
+        boolean shouldSmelt = (smeltingTouch && isOre) || (kilnTouch && !isOre);
         boolean sifting = ModEnchantmentHelper.getLevel(ModEnchantments.SIFTING, ench) > 0;
 
         BlockPos originPos = TelepathyHelper.RESONANCE_ORIGIN.get();
@@ -131,13 +137,13 @@ public class BlockDropMixin {
         boolean isResonating = resDrops != null;
         BlockPos dropPos = originPos != null ? originPos : pos;
 
-        if (!telekinesis && !smeltingTouch && !sifting && !resonanceRedirect && !isResonating) return;
+        if (!telekinesis && !shouldSmelt && !sifting && !resonanceRedirect && !isResonating) return;
 
         ServerLevel serverWorld = (ServerLevel) world;
         ci.cancel();
         List<ItemStack> drops = Block.getDrops(state, serverWorld, pos, null, player, tool);
 
-        if (smeltingTouch) {
+        if (shouldSmelt) {
             drops = smeltDrops(serverWorld, drops);
         }
 
@@ -158,6 +164,16 @@ public class BlockDropMixin {
             }
         }
         state.spawnAfterBreak(serverWorld, dropPos, tool, true);
+    }
+
+    private static boolean isOreBlock(BlockState state) {
+        String blockPath = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
+        return blockPath.endsWith("_ore")
+                || blockPath.equals("ancient_debris")
+                || state.tags().anyMatch(t -> {
+                    String path = t.location().getPath();
+                    return path.equals("ores") || path.endsWith("_ores") || path.endsWith("/ores") || path.startsWith("ores/");
+                });
     }
 
     private static List<ItemStack> smeltDrops(ServerLevel world, List<ItemStack> drops) {

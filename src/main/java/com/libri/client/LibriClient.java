@@ -1,8 +1,12 @@
 package com.libri.client;
 
+import com.libri.config.ModConfig;
 import com.libri.enchantment.ModEnchantmentHelper;
+import com.libri.network.ConfigSyncPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -19,6 +23,10 @@ import java.util.Set;
 public class LibriClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        ClientPlayNetworking.registerGlobalReceiver(ConfigSyncPayload.TYPE, (payload, context) ->
+                context.client().execute(() -> ModConfig.applyRemoteSync(payload.json())));
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ModConfig.clearRemoteSync());
+
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
             Set<String> added = new HashSet<>();
             addDescriptions(stack.getEnchantments(), lines, added);

@@ -4,8 +4,13 @@ import com.libri.config.ModConfig;
 import com.libri.enchantment.ParalysisEffect;
 import com.libri.event.ModEventHandlers;
 import com.libri.event.ModLootTables;
+import com.libri.network.ConfigSyncPayload;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -49,6 +54,12 @@ public class LibriMod implements ModInitializer {
         PARALYSIS_EFFECT_HOLDER = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Identifier.fromNamespaceAndPath(MOD_ID, "paralysis"), PARALYSIS_EFFECT);
 
         ModConfig.load();
+        PayloadTypeRegistry.clientboundPlay().register(ConfigSyncPayload.TYPE, ConfigSyncPayload.CODEC);
+        ServerLifecycleEvents.SERVER_STARTING.register(ModConfig::onServerStarting);
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> ModConfig.onServerStopped());
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
+                ServerPlayNetworking.send(handler.getPlayer(), new ConfigSyncPayload(ModConfig.toSyncJson())));
+
         ModEventHandlers.register();
         ModLootTables.register();
         ModCreativeTab.register();
@@ -57,7 +68,7 @@ public class LibriMod implements ModInitializer {
         Registry.register(BuiltInRegistries.BLOCK, ADVANCED_ANVIL_BLOCK_KEY, ADVANCED_ANVIL);
         Registry.register(BuiltInRegistries.ITEM, ADVANCED_ANVIL_ITEM_KEY, ADVANCED_ANVIL_ITEM);
 
-        LOGGER.info("Libri mod initialized with 16 enchantments");
+        LOGGER.info("Libri mod initialized with 17 enchantments");
     }
 
     private void registerParalysisEvent() {

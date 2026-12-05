@@ -8,7 +8,9 @@ import net.minecraft.network.chat.Component;
 
 public class ModConfigScreen {
     public static Screen create(Screen parent) {
-        ModConfig config = ModConfig.get();
+        ModConfig draft = ModConfig.createEditableDraft();
+        boolean inLocalWorld = ModConfig.hasActiveLocalServer();
+        final boolean[] saveForCurrentWorld = { inLocalWorld };
 
         ConfigBuilder builder = ConfigBuilder.create()
                 .setParentScreen(parent)
@@ -17,34 +19,76 @@ public class ModConfigScreen {
         ConfigCategory general = builder.getOrCreateCategory(Component.translatable("config.libri.category.general"));
         ConfigEntryBuilder entryBuilder = builder.entryBuilder();
 
+        if (inLocalWorld) {
+            general.addEntry(entryBuilder
+                    .startBooleanToggle(Component.translatable("config.libri.world_override"), saveForCurrentWorld[0])
+                    .setDefaultValue(true)
+                    .setTooltip(Component.translatable("config.libri.world_override.tooltip"))
+                    .setSaveConsumer(val -> saveForCurrentWorld[0] = val)
+                    .build());
+        } else if (ModConfig.isConnectedToRemoteServer()) {
+            general.addEntry(entryBuilder
+                    .startTextDescription(Component.translatable("config.libri.remote_server_notice"))
+                    .build());
+        }
+
         general.addEntry(entryBuilder
-                .startBooleanToggle(Component.translatable("config.libri.remove_anvil_cap"), config.removeAnvilCap)
+                .startBooleanToggle(Component.translatable("config.libri.remove_anvil_cap"), draft.removeAnvilCap)
                 .setDefaultValue(true)
                 .setTooltip(Component.translatable("config.libri.remove_anvil_cap.tooltip"))
-                .setSaveConsumer(val -> config.removeAnvilCap = val)
+                .setSaveConsumer(val -> draft.removeAnvilCap = val)
                 .build());
 
         general.addEntry(entryBuilder
                 .startEnumSelector(
                         Component.translatable("config.libri.enchantment_max_level_mode"),
                         ModConfig.EnchantmentMaxLevelMode.class,
-                        config.enchantmentMaxLevelMode)
+                        draft.enchantmentMaxLevelMode)
                 .setDefaultValue(ModConfig.EnchantmentMaxLevelMode.VANILLA)
                 .setEnumNameProvider(mode -> Component.translatable("config.libri.enchantment_max_level_mode." + mode.name().toLowerCase()))
                 .setTooltip(Component.translatable("config.libri.enchantment_max_level_mode.tooltip"))
-                .setSaveConsumer(val -> config.enchantmentMaxLevelMode = val)
+                .setSaveConsumer(val -> draft.enchantmentMaxLevelMode = val)
                 .build());
 
         general.addEntry(entryBuilder
-                .startIntField(Component.translatable("config.libri.enchantment_custom_max_level"), config.enchantmentCustomMaxLevel)
+                .startIntField(Component.translatable("config.libri.enchantment_custom_max_level"), draft.enchantmentCustomMaxLevel)
                 .setDefaultValue(10)
                 .setMin(1)
                 .setMax(255)
                 .setTooltip(Component.translatable("config.libri.enchantment_custom_max_level.tooltip"))
-                .setSaveConsumer(val -> config.enchantmentCustomMaxLevel = val)
+                .setSaveConsumer(val -> draft.enchantmentCustomMaxLevel = val)
                 .build());
 
-        builder.setSavingRunnable(ModConfig::save);
+        general.addEntry(entryBuilder
+                .startEnumSelector(
+                        Component.translatable("config.libri.mod_enchantment_max_level_mode"),
+                        ModConfig.EnchantmentMaxLevelMode.class,
+                        draft.modEnchantmentMaxLevelMode)
+                .setDefaultValue(ModConfig.EnchantmentMaxLevelMode.VANILLA)
+                .setEnumNameProvider(mode -> Component.translatable("config.libri.enchantment_max_level_mode." + mode.name().toLowerCase()))
+                .setTooltip(Component.translatable("config.libri.mod_enchantment_max_level_mode.tooltip"))
+                .setSaveConsumer(val -> draft.modEnchantmentMaxLevelMode = val)
+                .build());
+
+        general.addEntry(entryBuilder
+                .startIntField(Component.translatable("config.libri.mod_enchantment_custom_max_level"), draft.modEnchantmentCustomMaxLevel)
+                .setDefaultValue(5)
+                .setMin(1)
+                .setMax(255)
+                .setTooltip(Component.translatable("config.libri.mod_enchantment_custom_max_level.tooltip"))
+                .setSaveConsumer(val -> draft.modEnchantmentCustomMaxLevel = val)
+                .build());
+
+        general.addEntry(entryBuilder
+                .startIntField(Component.translatable("config.libri.resonance_max_blocks"), draft.resonanceMaxBlocks)
+                .setDefaultValue(16)
+                .setMin(1)
+                .setMax(512)
+                .setTooltip(Component.translatable("config.libri.resonance_max_blocks.tooltip"))
+                .setSaveConsumer(val -> draft.resonanceMaxBlocks = val)
+                .build());
+
+        builder.setSavingRunnable(() -> ModConfig.saveDraft(draft, inLocalWorld && saveForCurrentWorld[0]));
 
         return builder.build();
     }

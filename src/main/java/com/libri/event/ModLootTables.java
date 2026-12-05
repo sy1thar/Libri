@@ -71,6 +71,7 @@ public class ModLootTables {
                 ModEnchantments.SMELTING_SPEED,
                 ModEnchantments.FUEL_EFFICIENCY,
                 ModEnchantments.SMELTING_TOUCH,
+                ModEnchantments.KILN_TOUCH,
                 ModEnchantments.HUSH,
                 ModEnchantments.SIFTING,
                 ModEnchantments.RESONANCE,

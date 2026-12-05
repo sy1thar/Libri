@@ -9,6 +9,7 @@
         "libri:smelting_speed",
         "libri:fuel_efficiency",
         "libri:smelting_touch",
+        "libri:kiln_touch",
         "libri:soulbound",
         "libri:sifting",
         "libri:resonance",
