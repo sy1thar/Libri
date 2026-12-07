@@ -3,6 +3,8 @@ package com.libri.config;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
+import me.shedaniel.clothconfig2.api.Requirement;
+import me.shedaniel.clothconfig2.gui.entries.EnumListEntry;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -39,7 +41,7 @@ public class ModConfigScreen {
                 .setSaveConsumer(val -> draft.removeAnvilCap = val)
                 .build());
 
-        general.addEntry(entryBuilder
+        EnumListEntry<ModConfig.EnchantmentMaxLevelMode> vanillaModeEntry = entryBuilder
                 .startEnumSelector(
                         Component.translatable("config.libri.enchantment_max_level_mode"),
                         ModConfig.EnchantmentMaxLevelMode.class,
@@ -48,7 +50,8 @@ public class ModConfigScreen {
                 .setEnumNameProvider(mode -> Component.translatable("config.libri.enchantment_max_level_mode." + mode.name().toLowerCase()))
                 .setTooltip(Component.translatable("config.libri.enchantment_max_level_mode.tooltip"))
                 .setSaveConsumer(val -> draft.enchantmentMaxLevelMode = val)
-                .build());
+                .build();
+        general.addEntry(vanillaModeEntry);
 
         general.addEntry(entryBuilder
                 .startIntField(Component.translatable("config.libri.enchantment_custom_max_level"), draft.enchantmentCustomMaxLevel)
@@ -56,10 +59,11 @@ public class ModConfigScreen {
                 .setMin(1)
                 .setMax(255)
                 .setTooltip(Component.translatable("config.libri.enchantment_custom_max_level.tooltip"))
+                .setDisplayRequirement(Requirement.isValue(vanillaModeEntry, ModConfig.EnchantmentMaxLevelMode.CUSTOM))
                 .setSaveConsumer(val -> draft.enchantmentCustomMaxLevel = val)
                 .build());
 
-        general.addEntry(entryBuilder
+        EnumListEntry<ModConfig.EnchantmentMaxLevelMode> modModeEntry = entryBuilder
                 .startEnumSelector(
                         Component.translatable("config.libri.mod_enchantment_max_level_mode"),
                         ModConfig.EnchantmentMaxLevelMode.class,
@@ -68,7 +72,8 @@ public class ModConfigScreen {
                 .setEnumNameProvider(mode -> Component.translatable("config.libri.enchantment_max_level_mode." + mode.name().toLowerCase()))
                 .setTooltip(Component.translatable("config.libri.mod_enchantment_max_level_mode.tooltip"))
                 .setSaveConsumer(val -> draft.modEnchantmentMaxLevelMode = val)
-                .build());
+                .build();
+        general.addEntry(modModeEntry);
 
         general.addEntry(entryBuilder
                 .startIntField(Component.translatable("config.libri.mod_enchantment_custom_max_level"), draft.modEnchantmentCustomMaxLevel)
@@ -76,6 +81,7 @@ public class ModConfigScreen {
                 .setMin(1)
                 .setMax(255)
                 .setTooltip(Component.translatable("config.libri.mod_enchantment_custom_max_level.tooltip"))
+                .setDisplayRequirement(Requirement.isValue(modModeEntry, ModConfig.EnchantmentMaxLevelMode.CUSTOM))
                 .setSaveConsumer(val -> draft.modEnchantmentCustomMaxLevel = val)
                 .build());
 

@@ -25,6 +25,15 @@ public class ModConfig {
     private static @Nullable ModConfig REMOTE_INSTANCE = null;
     private static @Nullable MinecraftServer ACTIVE_SERVER = null;
     private static @Nullable Path WORLD_PATH = null;
+    private static Runnable ON_CONFIG_CHANGED = () -> {};
+
+    public static void setOnConfigChanged(Runnable listener) {
+        ON_CONFIG_CHANGED = listener != null ? listener : () -> {};
+    }
+
+    private static void notifyChanged() {
+        ON_CONFIG_CHANGED.run();
+    }
 
     public boolean removeAnvilCap = true;
     public EnchantmentMaxLevelMode enchantmentMaxLevelMode = EnchantmentMaxLevelMode.VANILLA;
@@ -85,12 +94,14 @@ public class ModConfig {
         } else {
             WORLD_INSTANCE = null;
         }
+        notifyChanged();
     }
 
     public static void onServerStopped() {
         ACTIVE_SERVER = null;
         WORLD_PATH = null;
         WORLD_INSTANCE = null;
+        notifyChanged();
     }
 
     public static String toSyncJson() {
@@ -100,10 +111,12 @@ public class ModConfig {
     public static void applyRemoteSync(String json) {
         if (ACTIVE_SERVER != null) return;
         REMOTE_INSTANCE = parseAndSanitize(json);
+        notifyChanged();
     }
 
     public static void clearRemoteSync() {
         REMOTE_INSTANCE = null;
+        notifyChanged();
     }
 
     public static ModConfig createEditableDraft() {
@@ -132,6 +145,7 @@ public class ModConfig {
                 broadcastSync();
             }
         }
+        notifyChanged();
     }
 
     public static void save() {

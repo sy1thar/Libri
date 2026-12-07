@@ -56,14 +56,12 @@ public class ModCreativeTab {
                                           net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.Enchantment> key) {
         registry.get(key).ifPresent(entry -> {
             int maxLevel = entry.value().getMaxLevel();
-            for (int level = 1; level <= maxLevel; level++) {
-                ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
-                var builder = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-                builder.upgrade(entry, level);
-                book.set(DataComponents.STORED_ENCHANTMENTS, builder.toImmutable());
-                ModEnchantmentHelper.applyCustomBookModel(book);
-                entries.accept(book);
-            }
+            ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
+            var builder = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
+            builder.upgrade(entry, maxLevel);
+            book.set(DataComponents.STORED_ENCHANTMENTS, builder.toImmutable());
+            ModEnchantmentHelper.applyCustomBookModel(book);
+            entries.accept(book);
         });
     }
 }
