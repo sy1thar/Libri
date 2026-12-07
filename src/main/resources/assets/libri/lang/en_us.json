@@ -41,6 +41,13 @@
     "enchantment.libri.crusher.desc": "Breaks a 3x3 area around the mined block with per-tool filtering",
     "enchantment.libri.lumberjack": "Lumberjack",
     "enchantment.libri.lumberjack.desc": "Fells whole trees while protecting structures without leaves",
+    "enchantment.libri.snow_walker": "Snow Walker",
+    "enchantment.libri.snow_walker.desc": "Allows walking on powder snow with any boots",
+    "enchantment.libri.night_vision": "Night Vision",
+    "enchantment.libri.night_vision.desc": "Grants permanent night vision while worn on a helmet",
+    "enchantment.libri.lava_walker": "Lava Walker",
+    "enchantment.libri.lava_walker.desc": "Turns lava into temporary cooled obsidian beneath your feet and protects from hot blocks",
+    "block.libri.cooled_obsidian": "Cooled Obsidian",
 
     "config.libri.title": "Libri Config",
     "config.libri.category.general": "General",

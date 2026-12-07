@@ -40,6 +40,13 @@
     "enchantment.libri.crusher.desc": "Разрушает область 3х3 блока вокруг цели с фильтрацией по инструменту",
     "enchantment.libri.lumberjack": "Лесоруб",
     "enchantment.libri.lumberjack.desc": "Срубает дерево целиком, не разрушая постройки без листвы",
+    "enchantment.libri.snow_walker": "Снегоступ",
+    "enchantment.libri.snow_walker.desc": "Позволяет не проваливаться в рыхлый снег в любых ботинках",
+    "enchantment.libri.night_vision": "Ночное зрение",
+    "enchantment.libri.night_vision.desc": "Даёт бесконечное ночное зрение, пока надет шлем",
+    "enchantment.libri.lava_walker": "Лавоход",
+    "enchantment.libri.lava_walker.desc": "Превращает лаву под ногами во временный остывший обсидиан и защищает от горячих блоков",
+    "block.libri.cooled_obsidian": "Остывший обсидиан",
 
     "config.libri.title": "Настройки Libri",
     "config.libri.category.general": "Основные",

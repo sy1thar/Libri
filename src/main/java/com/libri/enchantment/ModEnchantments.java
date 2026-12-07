@@ -24,6 +24,9 @@ public class ModEnchantments {
     public static final ResourceKey<Enchantment> PARALYSIS = of("paralysis");
     public static final ResourceKey<Enchantment> CRUSHER = of("crusher");
     public static final ResourceKey<Enchantment> LUMBERJACK = of("lumberjack");
+    public static final ResourceKey<Enchantment> SNOW_WALKER = of("snow_walker");
+    public static final ResourceKey<Enchantment> NIGHT_VISION = of("night_vision");
+    public static final ResourceKey<Enchantment> LAVA_WALKER = of("lava_walker");
 
     private static ResourceKey<Enchantment> of(String name) {
         return ResourceKey.create(Registries.ENCHANTMENT, Identifier.fromNamespaceAndPath(LibriMod.MOD_ID, name));

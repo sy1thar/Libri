@@ -23,7 +23,7 @@
 - **🖥️ Universal Compatibility:** Fully friendly for both singleplayer worlds and multiplayer servers.
 - **🎨 In-Game Config:** Seamlessly integrated with ModMenu and Cloth Config for real-time adjustments.
 
-### 🔮 Enchantments (17 Unique Enchantments)
+### 🔮 Enchantments (20 Unique Enchantments)
 
 #### 🛡️ Durability & Maintenance
 | Enchantment | Max Level | Effect |
@@ -54,6 +54,13 @@
 | **Trophy** | `I` | Increases the chance of dropping mob heads and rarely drops spawn eggs. |
 | **Paralysis** | `I` | Immobilizes targets hit by arrows shot from a bow/crossbow and prevents paralyzed attackers from dealing damage. |
 
+#### 🛡️ Armor & Mobility
+| Enchantment | Max Level | Effect |
+| :--- | :---: | :--- |
+| **Snow Walker** | `I` | Allows walking on powder snow without sinking while wearing any boots. |
+| **Night Vision** | `I` | Grants permanent Night Vision while wearing the enchanted helmet. |
+| **Lava Walker** | `II` | Turns lava beneath your feet into temporary Cooled Obsidian and grants immunity to magma/campfire stepping damage. |
+
 ### 📦 Requirements & Dependencies
 
 To run **Libri**, ensure you have the following installed:
@@ -82,7 +89,7 @@ To run **Libri**, ensure you have the following installed:
 - **⚙️ Глубокая настройка и по-мировые конфиги:** Возможность раздельно выбирать ванильные лимиты или кастомные уровни (`1–255`) для ванильных и модовых чар, а также сохранять отдельные настройки для каждого мира (`serverconfig/libri.json`).
 - **🎨 Внутриигровое меню:** Полная интеграция с ModMenu и Cloth Config для удобного изменения настроек прямо в игре.
 
-### 🔮 Зачарования (17 уникальных зачарований)
+### 🔮 Зачарования (20 уникальных зачарований)
 
 #### 🛡️ Прочность и обслуживание
 | Зачарование | Макс. уровень | Эффект |
@@ -112,6 +119,13 @@ To run **Libri**, ensure you have the following installed:
 | **Swift Strike (Быстрый удар)** | `I+` | Увеличивает скорость атаки вашим оружием. |
 | **Trophy (Трофей)** | `I` | Повышает шанс выбить голову моба, а на высоком уровне с небольшим шансом выбивает яйцо призыва. |
 | **Paralysis (Паралич)** | `I` | Обездвиживает цель при попадании стрелой и не даёт парализованным атаковать. |
+
+#### 🛡️ Броня и передвижение
+| Зачарование | Макс. уровень | Эффект |
+| :--- | :---: | :--- |
+| **Snow Walker (Снегоступ)** | `I` | Позволяет ходить по рыхлому снегу не проваливаясь в любых ботинках. |
+| **Night Vision (Ночное зрение)** | `I` | Даёт постоянное ночное зрение, пока надет зачарованный шлем. |
+| **Lava Walker (Лавоход)** | `II` | Замораживает лаву под ногами во временный остывший обсидиан и защищает от ожогов при ходьбе по магме. |
 
 ### 📦 Требования и зависимости
 

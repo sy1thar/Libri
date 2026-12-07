@@ -16,6 +16,9 @@
         "libri:trophy",
         "libri:hush",
         "libri:crusher",
-        "libri:lumberjack"
+        "libri:lumberjack",
+        "libri:snow_walker",
+        "libri:night_vision",
+        "libri:lava_walker"
     ]
 }

@@ -14,6 +14,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
@@ -36,6 +39,7 @@ import java.util.UUID;
 
 public class ModEventHandlers {
     private static final Map<UUID, Integer> SWIFT_LEVEL_CACHE = new HashMap<>();
+    private static final Set<UUID> NIGHT_VISION_ACTIVE = new HashSet<>();
     private static final Identifier SWIFT_STRIKE_MODIFIER_ID = Identifier.fromNamespaceAndPath("libri", "swift_strike");
     private static final ThreadLocal<Boolean> IS_RESONATING = ThreadLocal.withInitial(() -> false);
     private static final ThreadLocal<Boolean> IS_CUSTOM_BREAKING = ThreadLocal.withInitial(() -> false);
@@ -94,10 +98,15 @@ public class ModEventHandlers {
             return true;
         });
 
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
-                SWIFT_LEVEL_CACHE.remove(handler.getPlayer().getUUID()));
-        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) ->
-                SWIFT_LEVEL_CACHE.remove(oldPlayer.getUUID()));
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            UUID id = handler.getPlayer().getUUID();
+            SWIFT_LEVEL_CACHE.remove(id);
+            NIGHT_VISION_ACTIVE.remove(id);
+        });
+        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+            SWIFT_LEVEL_CACHE.remove(oldPlayer.getUUID());
+            NIGHT_VISION_ACTIVE.remove(oldPlayer.getUUID());
+        });
     }
 
     private static boolean handleResonance(net.minecraft.world.level.Level world, ServerPlayer serverPlayer, BlockPos pos, BlockState state, String blockName) {
@@ -324,7 +333,28 @@ public class ModEventHandlers {
     private static void onServerTick(MinecraftServer server) {
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             handleWeaponEffects(player);
+            handleArmorEffects(player);
             handlePhoenix(player);
+        }
+    }
+
+    private static void handleArmorEffects(ServerPlayer player) {
+        ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
+        boolean hasNightVision = !helmet.isEmpty() && ModEnchantmentHelper.getLevel(ModEnchantments.NIGHT_VISION, helmet) > 0;
+        UUID uuid = player.getUUID();
+
+        if (hasNightVision) {
+            NIGHT_VISION_ACTIVE.add(uuid);
+            MobEffectInstance current = player.getEffect(MobEffects.NIGHT_VISION);
+            // Keep duration >= 260 ticks so Minecraft's < 200-tick end-of-potion flicker never triggers.
+            if (current == null || current.getDuration() < 260) {
+                player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, true, false, false));
+            }
+        } else if (NIGHT_VISION_ACTIVE.remove(uuid)) {
+            MobEffectInstance current = player.getEffect(MobEffects.NIGHT_VISION);
+            if (current != null && current.isAmbient() && current.getDuration() <= 400) {
+                player.removeEffect(MobEffects.NIGHT_VISION);
+            }
         }
     }
 

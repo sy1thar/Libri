@@ -25,7 +25,8 @@
         "GrindstoneTakeMixin",
         "HushMixin",
         "PlayerDropMixin",
-        "BlockTransformerMixin"
+        "BlockTransformerMixin",
+        "PowderSnowBlockMixin"
     ],
     "injectors": {
         "defaultRequire": 1

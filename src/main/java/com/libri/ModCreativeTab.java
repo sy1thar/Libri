@@ -45,6 +45,9 @@ public class ModCreativeTab {
                                 addEnchantedBook(entries, registry, ModEnchantments.PARALYSIS);
                                 addEnchantedBook(entries, registry, ModEnchantments.CRUSHER);
                                 addEnchantedBook(entries, registry, ModEnchantments.LUMBERJACK);
+                                addEnchantedBook(entries, registry, ModEnchantments.SNOW_WALKER);
+                                addEnchantedBook(entries, registry, ModEnchantments.NIGHT_VISION);
+                                addEnchantedBook(entries, registry, ModEnchantments.LAVA_WALKER);
                             });
                             entries.accept(LibriMod.ADVANCED_ANVIL_ITEM);
                         })
