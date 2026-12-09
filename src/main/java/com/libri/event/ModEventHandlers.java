@@ -205,25 +205,27 @@ public class ModEventHandlers {
         queue.add(pos);
         logs.add(pos);
 
-        int leavesFound = 0;
+        Set<BlockPos> uniqueLeaves = new HashSet<>();
         int maxLogs = 512;
 
         while (!queue.isEmpty() && logs.size() < maxLogs) {
             BlockPos current = queue.poll();
 
-            // Check surrounding area for leaves
-            for (int lx = -2; lx <= 2; lx++) {
-                for (int ly = -2; ly <= 2; ly++) {
-                    for (int lz = -2; lz <= 2; lz++) {
-                        BlockPos leafPos = current.offset(lx, ly, lz);
-                        if (world.getBlockState(leafPos).is(BlockTags.LEAVES)) {
-                            leavesFound++;
+            // Check surrounding area for unique leaf blocks
+            if (uniqueLeaves.size() < 8) {
+                for (int lx = -2; lx <= 2 && uniqueLeaves.size() < 8; lx++) {
+                    for (int ly = -2; ly <= 2 && uniqueLeaves.size() < 8; ly++) {
+                        for (int lz = -2; lz <= 2 && uniqueLeaves.size() < 8; lz++) {
+                            BlockPos leafPos = current.offset(lx, ly, lz);
+                            if (!uniqueLeaves.contains(leafPos) && world.getBlockState(leafPos).is(BlockTags.LEAVES)) {
+                                uniqueLeaves.add(leafPos);
+                            }
                         }
                     }
                 }
             }
 
-            // Find connected logs (including diagonals)
+            // Find connected logs of the same wood type (including diagonals)
             for (int x = -1; x <= 1; x++) {
                 for (int y = -1; y <= 1; y++) {
                     for (int z = -1; z <= 1; z++) {
@@ -231,7 +233,7 @@ public class ModEventHandlers {
                         BlockPos neighbor = current.offset(x, y, z);
                         if (!logs.contains(neighbor)) {
                             BlockState neighborState = world.getBlockState(neighbor);
-                            if (neighborState.is(BlockTags.LOGS)) {
+                            if (neighborState.is(BlockTags.LOGS) && isSameWoodType(state.getBlock(), neighborState.getBlock())) {
                                 logs.add(neighbor);
                                 queue.add(neighbor);
                                 if (logs.size() >= maxLogs) break;
@@ -244,9 +246,9 @@ public class ModEventHandlers {
             }
         }
 
-        // If there are less than 3 leaves near the canopy, it's considered a wooden pillar or player building!
+        // If there are less than 3 unique leaves near the canopy, it's considered a wooden pillar or player building!
         // Break only the single clicked block.
-        if (leavesFound < 3) {
+        if (uniqueLeaves.size() < 3) {
             return false;
         }
 
@@ -254,7 +256,7 @@ public class ModEventHandlers {
         IS_CUSTOM_BREAKING.set(true);
         try {
             for (BlockPos logPos : logs) {
-                if (tool.isEmpty()) break;
+                if (tool.isEmpty() || player.getMainHandItem() != tool) break;
                 if (world.getBlockState(logPos).isAir()) continue;
                 player.gameMode.destroyBlock(logPos);
             }
@@ -263,6 +265,26 @@ public class ModEventHandlers {
         }
 
         return true;
+    }
+
+    private static boolean isSameWoodType(net.minecraft.world.level.block.Block source, net.minecraft.world.level.block.Block target) {
+        if (source == target) return true;
+        Identifier sourceId = BuiltInRegistries.BLOCK.getKey(source);
+        Identifier targetId = BuiltInRegistries.BLOCK.getKey(target);
+        if (!sourceId.getNamespace().equals(targetId.getNamespace())) return false;
+        return normalizeWoodType(sourceId.getPath()).equals(normalizeWoodType(targetId.getPath()));
+    }
+
+    private static String normalizeWoodType(String path) {
+        if (path.startsWith("stripped_")) {
+            path = path.substring("stripped_".length());
+        }
+        for (String suffix : new String[]{"_log", "_wood", "_stem", "_hyphae"}) {
+            if (path.endsWith(suffix)) {
+                return path.substring(0, path.length() - suffix.length());
+            }
+        }
+        return path;
     }
 
     private static boolean handleCrusher(ServerLevel world, ServerPlayer player, BlockPos pos, BlockState state, ItemStack tool) {
@@ -279,6 +301,8 @@ public class ModEventHandlers {
         boolean isPickaxe = tool.is(ItemTags.PICKAXES);
         boolean isShovel = tool.is(ItemTags.SHOVELS);
         boolean isAxe = tool.is(ItemTags.AXES);
+        float centerSpeed = state.getDestroySpeed(world, pos);
+        float maxAllowedSpeed = centerSpeed <= 0.0f ? 0.5f : Math.max(centerSpeed * 3.0f, 3.0f);
 
         List<BlockPos> targetPositions = new ArrayList<>();
         targetPositions.add(pos);
@@ -297,10 +321,11 @@ public class ModEventHandlers {
 
                 BlockState targetState = world.getBlockState(target);
                 if (targetState.isAir()) continue;
-                if (targetState.getDestroySpeed(world, target) < 0) continue; // Unbreakable blocks (bedrock, portals)
+                float targetSpeed = targetState.getDestroySpeed(world, target);
+                if (targetSpeed < 0 || targetSpeed > maxAllowedSpeed) continue; // Unbreakable or much harder blocks
+                if (targetState.requiresCorrectToolForDrops() && !tool.isCorrectToolForDrops(targetState)) continue;
 
                 if (isPickaxe) {
-                    // Pickaxe breaks ANY block in the 3x3 area!
                     targetPositions.add(target);
                 } else if (isShovel) {
                     // Shovel only breaks shovel-mineable blocks!
@@ -319,7 +344,7 @@ public class ModEventHandlers {
         IS_CUSTOM_BREAKING.set(true);
         try {
             for (BlockPos targetPos : targetPositions) {
-                if (tool.isEmpty()) break;
+                if (tool.isEmpty() || player.getMainHandItem() != tool) break;
                 if (world.getBlockState(targetPos).isAir()) continue;
                 player.gameMode.destroyBlock(targetPos);
             }

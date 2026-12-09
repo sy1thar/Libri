@@ -41,16 +41,20 @@ public class ModConfig {
     public EnchantmentMaxLevelMode modEnchantmentMaxLevelMode = EnchantmentMaxLevelMode.VANILLA;
     public int modEnchantmentCustomMaxLevel = 5;
     public int resonanceMaxBlocks = 16;
-    public List<String> siftingJunkBlocks = new ArrayList<>(Arrays.asList(
-            "minecraft:cobblestone",
-            "minecraft:cobbled_deepslate",
-            "minecraft:deepslate",
-            "minecraft:diorite",
-            "minecraft:andesite",
-            "minecraft:granite",
-            "minecraft:tuff",
-            "minecraft:gravel"
-    ));
+    public static List<String> getDefaultSiftingJunkBlocks() {
+        return new ArrayList<>(Arrays.asList(
+                "minecraft:cobblestone",
+                "minecraft:cobbled_deepslate",
+                "minecraft:deepslate",
+                "minecraft:diorite",
+                "minecraft:andesite",
+                "minecraft:granite",
+                "minecraft:tuff",
+                "minecraft:gravel"
+        ));
+    }
+
+    public List<String> siftingJunkBlocks = getDefaultSiftingJunkBlocks();
 
     public int trophyMaxLevel = 1;
     public float trophyHeadBaseChance = 0.08f;
@@ -201,8 +205,29 @@ public class ModConfig {
         cfg.modEnchantmentCustomMaxLevel = Math.clamp(cfg.modEnchantmentCustomMaxLevel, 1, 255);
         cfg.resonanceMaxBlocks = Math.clamp(cfg.resonanceMaxBlocks, 1, 512);
         if (cfg.siftingJunkBlocks == null) {
-            cfg.siftingJunkBlocks = new ArrayList<>(new ModConfig().siftingJunkBlocks);
+            cfg.siftingJunkBlocks = getDefaultSiftingJunkBlocks();
+        } else {
+            List<String> cleaned = new ArrayList<>();
+            for (String entry : cfg.siftingJunkBlocks) {
+                if (entry != null) {
+                    String trimmed = entry.trim();
+                    if (!trimmed.isEmpty()) {
+                        cleaned.add(trimmed);
+                    }
+                }
+            }
+            cfg.siftingJunkBlocks = cleaned;
         }
+        cfg.trophyMaxLevel = Math.clamp(cfg.trophyMaxLevel, 1, 255);
+        cfg.trophyHeadBaseChance = clampChance(cfg.trophyHeadBaseChance, 0.08f);
+        cfg.trophyHeadLevelMultiplier = clampChance(cfg.trophyHeadLevelMultiplier, 0.0f);
+        cfg.trophyEggMinLevel = Math.clamp(cfg.trophyEggMinLevel, 1, 255);
+        cfg.trophyEggChance = clampChance(cfg.trophyEggChance, 0.02f);
         return cfg;
+    }
+
+    private static float clampChance(float value, float fallback) {
+        if (!Float.isFinite(value)) return fallback;
+        return Math.clamp(value, 0.0f, 1.0f);
     }
 }

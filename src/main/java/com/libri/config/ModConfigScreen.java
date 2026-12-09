@@ -5,6 +5,7 @@ import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
 import me.shedaniel.clothconfig2.api.Requirement;
 import me.shedaniel.clothconfig2.gui.entries.EnumListEntry;
+import me.shedaniel.clothconfig2.impl.builders.SubCategoryBuilder;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -93,6 +94,49 @@ public class ModConfigScreen {
                 .setTooltip(Component.translatable("config.libri.resonance_max_blocks.tooltip"))
                 .setSaveConsumer(val -> draft.resonanceMaxBlocks = val)
                 .build());
+
+        general.addEntry(entryBuilder
+                .startStrList(Component.translatable("config.libri.sifting_junk_blocks"), draft.siftingJunkBlocks)
+                .setDefaultValue(ModConfig::getDefaultSiftingJunkBlocks)
+                .setTooltip(Component.translatable("config.libri.sifting_junk_blocks.tooltip"))
+                .setSaveConsumer(val -> draft.siftingJunkBlocks = val)
+                .build());
+
+        SubCategoryBuilder trophyCategory = entryBuilder
+                .startSubCategory(Component.translatable("config.libri.category.trophy"));
+        trophyCategory.add(entryBuilder
+                .startFloatField(Component.translatable("config.libri.trophy_head_base_chance"), draft.trophyHeadBaseChance)
+                .setDefaultValue(0.08f)
+                .setMin(0.0f)
+                .setMax(1.0f)
+                .setTooltip(Component.translatable("config.libri.trophy_head_base_chance.tooltip"))
+                .setSaveConsumer(val -> draft.trophyHeadBaseChance = val)
+                .build());
+        trophyCategory.add(entryBuilder
+                .startFloatField(Component.translatable("config.libri.trophy_head_level_multiplier"), draft.trophyHeadLevelMultiplier)
+                .setDefaultValue(0.0f)
+                .setMin(0.0f)
+                .setMax(1.0f)
+                .setTooltip(Component.translatable("config.libri.trophy_head_level_multiplier.tooltip"))
+                .setSaveConsumer(val -> draft.trophyHeadLevelMultiplier = val)
+                .build());
+        trophyCategory.add(entryBuilder
+                .startIntField(Component.translatable("config.libri.trophy_egg_min_level"), draft.trophyEggMinLevel)
+                .setDefaultValue(1)
+                .setMin(1)
+                .setMax(255)
+                .setTooltip(Component.translatable("config.libri.trophy_egg_min_level.tooltip"))
+                .setSaveConsumer(val -> draft.trophyEggMinLevel = val)
+                .build());
+        trophyCategory.add(entryBuilder
+                .startFloatField(Component.translatable("config.libri.trophy_egg_chance"), draft.trophyEggChance)
+                .setDefaultValue(0.02f)
+                .setMin(0.0f)
+                .setMax(1.0f)
+                .setTooltip(Component.translatable("config.libri.trophy_egg_chance.tooltip"))
+                .setSaveConsumer(val -> draft.trophyEggChance = val)
+                .build());
+        general.addEntry(trophyCategory.build());
 
         builder.setSavingRunnable(() -> ModConfig.saveDraft(draft, inLocalWorld && saveForCurrentWorld[0]));
 

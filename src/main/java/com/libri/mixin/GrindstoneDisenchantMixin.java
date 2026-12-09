@@ -1,11 +1,14 @@
 package com.libri.mixin;
 
 import com.libri.enchantment.ModEnchantmentHelper;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.GrindstoneMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import org.spongepowered.asm.mixin.Final;
@@ -38,16 +41,22 @@ public class GrindstoneDisenchantMixin {
         if (enchSlot < 0) return;
 
         var enchantments = EnchantmentHelper.getEnchantmentsForCrafting(enchanted);
-        var it = enchantments.entrySet().iterator();
-        if (!it.hasNext()) return;
+        Holder<Enchantment> targetEnch = null;
+        int targetLevel = 0;
+        for (var entry : enchantments.entrySet()) {
+            if (!entry.getKey().is(EnchantmentTags.CURSE)) {
+                targetEnch = entry.getKey();
+                targetLevel = entry.getIntValue();
+                break;
+            }
+        }
+        if (targetEnch == null) return;
 
-        var topEntry = it.next();
-
-        boolean isModEnchant = ModEnchantmentHelper.isModEnchantment(topEntry.getKey());
+        boolean isModEnchant = ModEnchantmentHelper.isModEnchantment(targetEnch);
 
         ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
         var bb = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-        bb.upgrade(topEntry.getKey(), topEntry.getIntValue());
+        bb.upgrade(targetEnch, targetLevel);
         book.set(DataComponents.STORED_ENCHANTMENTS, bb.toImmutable());
         if (isModEnchant) {
             ModEnchantmentHelper.applyCustomBookModel(book);

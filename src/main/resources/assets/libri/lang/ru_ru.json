@@ -68,5 +68,14 @@
     "config.libri.sifting_junk_blocks": "Мусорные блоки",
     "config.libri.sifting_junk_blocks.tooltip": "Блоки, которые будут уничтожаться зачарованием Просеивание",
     "config.libri.resonance_max_blocks": "Максимум блоков Резонанса",
-    "config.libri.resonance_max_blocks.tooltip": "Сколько максимум блоков будет сломано за раз"
+    "config.libri.resonance_max_blocks.tooltip": "Сколько максимум блоков будет сломано за раз",
+    "config.libri.category.trophy": "Настройки Трофея",
+    "config.libri.trophy_head_base_chance": "Базовый шанс головы",
+    "config.libri.trophy_head_base_chance.tooltip": "Базовая вероятность (0.0 - 1.0) выпадения головы моба с зачарованием Трофей",
+    "config.libri.trophy_head_level_multiplier": "Бонус шанса головы за уровень",
+    "config.libri.trophy_head_level_multiplier.tooltip": "Дополнительный шанс выпадения головы за каждый уровень Трофея (0.0 - 1.0)",
+    "config.libri.trophy_egg_min_level": "Мин. уровень для яйца призыва",
+    "config.libri.trophy_egg_min_level.tooltip": "Минимальный уровень Трофея, с которого может выпасть яйцо призыва моба",
+    "config.libri.trophy_egg_chance": "Шанс яйца призыва",
+    "config.libri.trophy_egg_chance.tooltip": "Вероятность (0.0 - 1.0) выпадения яйца призыва моба"
 }

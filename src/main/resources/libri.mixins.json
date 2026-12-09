@@ -10,6 +10,7 @@
         "EnchantmentLevelMixin",
         "AnvilScreenHandlerMixin",
         "ForgingScreenHandlerAccessor",
+        "BlockBehaviourDropMixin",
         "BlockDropMixin",
         "EntityDropMixin",
         "LivingEntityDropMixin",
@@ -26,7 +27,10 @@
         "HushMixin",
         "PlayerDropMixin",
         "BlockTransformerMixin",
-        "PowderSnowBlockMixin"
+        "PowderSnowBlockMixin",
+        "ParalysisLivingEntityMixin",
+        "ParalysisCreeperMixin",
+        "ParalysisEndermanMixin"
     ],
     "injectors": {
         "defaultRequire": 1

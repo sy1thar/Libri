@@ -40,26 +40,31 @@ public abstract class LivingEntityDropMixin {
                 if (trophyLevel > 0) {
                     ModConfig config = ModConfig.get();
 
-                    float headChance = config.trophyHeadBaseChance + (trophyLevel * config.trophyHeadLevelMultiplier);
-                    if (world.getRandom().nextFloat() < headChance) {
-                        ItemStack headStack = ItemStack.EMPTY;
-                        if (entity.getType() == EntityTypes.ZOMBIE) headStack = new ItemStack(Items.ZOMBIE_HEAD);
-                        else if (entity.getType() == EntityTypes.SKELETON) headStack = new ItemStack(Items.SKELETON_SKULL);
-                        else if (entity.getType() == EntityTypes.CREEPER) headStack = new ItemStack(Items.CREEPER_HEAD);
-                        else if (entity.getType() == EntityTypes.WITHER_SKELETON) headStack = new ItemStack(Items.WITHER_SKELETON_SKULL);
-                        else if (entity.getType() == EntityTypes.PIGLIN) headStack = new ItemStack(Items.PIGLIN_HEAD);
-                        else if (entity.getType() == EntityTypes.PLAYER) headStack = new ItemStack(Items.PLAYER_HEAD);
+                    TelepathyHelper.IS_TROPHY_DROP.set(true);
+                    try {
+                        float headChance = config.trophyHeadBaseChance + (trophyLevel * config.trophyHeadLevelMultiplier);
+                        if (world.getRandom().nextFloat() < headChance) {
+                            ItemStack headStack = ItemStack.EMPTY;
+                            if (entity.getType() == EntityTypes.ZOMBIE) headStack = new ItemStack(Items.ZOMBIE_HEAD);
+                            else if (entity.getType() == EntityTypes.SKELETON) headStack = new ItemStack(Items.SKELETON_SKULL);
+                            else if (entity.getType() == EntityTypes.CREEPER) headStack = new ItemStack(Items.CREEPER_HEAD);
+                            else if (entity.getType() == EntityTypes.WITHER_SKELETON) headStack = new ItemStack(Items.WITHER_SKELETON_SKULL);
+                            else if (entity.getType() == EntityTypes.PIGLIN) headStack = new ItemStack(Items.PIGLIN_HEAD);
+                            else if (entity.getType() == EntityTypes.PLAYER) headStack = new ItemStack(Items.PLAYER_HEAD);
 
-                        if (!headStack.isEmpty()) {
-                            entity.spawnAtLocation(world, headStack);
+                            if (!headStack.isEmpty()) {
+                                entity.spawnAtLocation(world, headStack);
+                            }
                         }
-                    }
 
-                    if (trophyLevel >= config.trophyEggMinLevel) {
-                        if (world.getRandom().nextFloat() < config.trophyEggChance) {
-                            SpawnEggItem.byId(entity.getType()).ifPresent(eggHolder ->
-                                    entity.spawnAtLocation(world, new ItemStack(eggHolder.value())));
+                        if (trophyLevel >= config.trophyEggMinLevel) {
+                            if (world.getRandom().nextFloat() < config.trophyEggChance) {
+                                SpawnEggItem.byId(entity.getType()).ifPresent(eggHolder ->
+                                        entity.spawnAtLocation(world, new ItemStack(eggHolder.value())));
+                            }
                         }
+                    } finally {
+                        TelepathyHelper.IS_TROPHY_DROP.remove();
                     }
                 }
             }

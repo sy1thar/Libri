@@ -26,10 +26,13 @@ public class EntityDropMixin {
         if (player == null) return;
         if (stack.isEmpty()) return;
 
+        boolean isTrophyDrop = Boolean.TRUE.equals(TelepathyHelper.IS_TROPHY_DROP.get());
+        boolean hasTelekinesis = false;
         ItemStack weapon = player.getMainHandItem();
         if (!weapon.isEmpty() && weapon.isEnchanted()) {
             var ench = EnchantmentHelper.getEnchantmentsForCrafting(weapon);
-            if (ModEnchantmentHelper.getLevel(ModEnchantments.SACRIFICE, ench) > 0) {
+            hasTelekinesis = ModEnchantmentHelper.getLevel(ModEnchantments.TELEKINESIS, ench) > 0;
+            if (!isTrophyDrop && ModEnchantmentHelper.getLevel(ModEnchantments.SACRIFICE, ench) > 0) {
                 int baseXp = stack.isDamageableItem() ? 5 : 2;
                 int lootingLevel = ModEnchantmentHelper.getLevel(Enchantments.LOOTING, ench);
                 int xp = (int) (stack.getCount() * baseXp * (1.0f + lootingLevel * 0.5f));
@@ -40,6 +43,10 @@ public class EntityDropMixin {
                 ci.setReturnValue(null);
                 return;
             }
+        }
+
+        if (isTrophyDrop && !hasTelekinesis) {
+            return;
         }
 
         player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);

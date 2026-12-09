@@ -1,13 +1,17 @@
 package com.libri.mixin;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.GrindstoneMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -44,18 +48,24 @@ public class GrindstoneTakeMixin {
         ItemStack enchantedItem = input.getItem(enchSlot);
         ItemStack bookStack = input.getItem(bookSlot);
 
-        var enchantments = enchantedItem.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
-        var entries = enchantments.entrySet();
-        var it = entries.iterator();
-        if (!it.hasNext()) return;
-
-        var topEntry = it.next();
-        int level = topEntry.getIntValue();
+        var enchantments = EnchantmentHelper.getEnchantmentsForCrafting(enchantedItem);
+        Holder<Enchantment> targetEnch = null;
+        int targetLevel = 0;
+        for (var entry : enchantments.entrySet()) {
+            if (!entry.getKey().is(EnchantmentTags.CURSE)) {
+                targetEnch = entry.getKey();
+                targetLevel = entry.getIntValue();
+                break;
+            }
+        }
+        if (targetEnch == null) return;
+        final int xp = (int) Math.ceil(targetLevel / 2.0);
 
         var newBuilder = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-        while (it.hasNext()) {
-            var entry = it.next();
-            newBuilder.upgrade(entry.getKey(), entry.getIntValue());
+        for (var entry : enchantments.entrySet()) {
+            if (!entry.getKey().equals(targetEnch)) {
+                newBuilder.upgrade(entry.getKey(), entry.getIntValue());
+            }
         }
         ItemEnchantments remainingEnch = newBuilder.toImmutable();
 
@@ -88,7 +98,6 @@ public class GrindstoneTakeMixin {
         ContainerLevelAccess context = ((GrindstoneScreenHandlerAccessor) handler).libri$getContext();
         context.execute((world, pos) -> {
             if (world instanceof ServerLevel) {
-                int xp = (int) Math.ceil(level / 2.0);
                 player.giveExperiencePoints(xp);
             }
         });

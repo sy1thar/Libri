@@ -68,5 +68,14 @@
     "config.libri.sifting_junk_blocks": "Сміттєві блоки",
     "config.libri.sifting_junk_blocks.tooltip": "Блоки, які будуть знищуватися зачаруванням Просіювання",
     "config.libri.resonance_max_blocks": "Максимум блоків Резонансу",
-    "config.libri.resonance_max_blocks.tooltip": "Скільки максимум блоків буде зламано за раз"
+    "config.libri.resonance_max_blocks.tooltip": "Скільки максимум блоків буде зламано за раз",
+    "config.libri.category.trophy": "Налаштування Трофея",
+    "config.libri.trophy_head_base_chance": "Базовий шанс голови",
+    "config.libri.trophy_head_base_chance.tooltip": "Базова ймовірність (0.0 - 1.0) випадіння голови моба з чарами Трофей",
+    "config.libri.trophy_head_level_multiplier": "Бонус шансу голови за рівень",
+    "config.libri.trophy_head_level_multiplier.tooltip": "Додатковий шанс випадіння голови за кожний рівень Трофея (0.0 - 1.0)",
+    "config.libri.trophy_egg_min_level": "Мін. рівень для яйця призову",
+    "config.libri.trophy_egg_min_level.tooltip": "Мінімальний рівень Трофея, з якого може випасти яйце призову моба",
+    "config.libri.trophy_egg_chance": "Шанс яйця призову",
+    "config.libri.trophy_egg_chance.tooltip": "Ймовірність (0.0 - 1.0) випадіння яйця призову моба"
 }

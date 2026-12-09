@@ -24,6 +24,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.Block;
@@ -94,22 +95,26 @@ public class LibriMod implements ModInitializer {
                 }
             }
 
-            if (directSource instanceof AbstractArrow) {
-                if (attacker instanceof LivingEntity shooter) {
-                    var registryManager = entity.level().registryAccess();
-                    var enchantmentRegistry = registryManager.lookupOrThrow(Registries.ENCHANTMENT);
-                    Optional<Holder.Reference<Enchantment>> paralysisEnch = enchantmentRegistry.get(
-                            ResourceKey.create(Registries.ENCHANTMENT, Identifier.fromNamespaceAndPath(MOD_ID, "paralysis")));
+            if (directSource instanceof AbstractArrow arrow && PARALYSIS_EFFECT_HOLDER != null) {
+                var registryManager = entity.level().registryAccess();
+                var enchantmentRegistry = registryManager.lookupOrThrow(Registries.ENCHANTMENT);
+                Optional<Holder.Reference<Enchantment>> paralysisEnch = enchantmentRegistry.get(
+                        ResourceKey.create(Registries.ENCHANTMENT, Identifier.fromNamespaceAndPath(MOD_ID, "paralysis")));
 
-                    if (paralysisEnch.isPresent()) {
-                        int mainHandLvl = EnchantmentHelper.getItemEnchantmentLevel(paralysisEnch.get(), shooter.getMainHandItem());
-                        int offHandLvl = EnchantmentHelper.getItemEnchantmentLevel(paralysisEnch.get(), shooter.getOffhandItem());
+                if (paralysisEnch.isPresent()) {
+                    int paralysisLvl = 0;
+                    ItemStack weapon = arrow.getWeaponItem();
+                    if (weapon != null && !weapon.isEmpty()) {
+                        paralysisLvl = EnchantmentHelper.getItemEnchantmentLevel(paralysisEnch.get(), weapon);
+                    } else if (attacker instanceof LivingEntity shooter) {
+                        paralysisLvl = Math.max(
+                                EnchantmentHelper.getItemEnchantmentLevel(paralysisEnch.get(), shooter.getMainHandItem()),
+                                EnchantmentHelper.getItemEnchantmentLevel(paralysisEnch.get(), shooter.getOffhandItem())
+                        );
+                    }
 
-                        if (mainHandLvl > 0 || offHandLvl > 0) {
-                            if (PARALYSIS_EFFECT_HOLDER != null) {
-                                entity.addEffect(new MobEffectInstance(PARALYSIS_EFFECT_HOLDER, 600, 0));
-                            }
-                        }
+                    if (paralysisLvl > 0) {
+                        entity.addEffect(new MobEffectInstance(PARALYSIS_EFFECT_HOLDER, 600, 0));
                     }
                 }
             }

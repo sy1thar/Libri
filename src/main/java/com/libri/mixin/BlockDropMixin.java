@@ -1,13 +1,10 @@
 package com.libri.mixin;
 
-import com.libri.config.FurnaceEnchantmentData;
 import com.libri.enchantment.ModEnchantmentHelper;
 import com.libri.enchantment.ModEnchantments;
 import com.libri.helper.TelepathyHelper;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Prediction;
@@ -16,10 +13,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -46,7 +41,6 @@ public class BlockDropMixin {
         boolean isOre = (smeltingTouch || kilnTouch) && isOreBlock(state);
         boolean shouldSmelt = (smeltingTouch && isOre) || (kilnTouch && !isOre);
         boolean sifting = !tool.isEmpty() && ModEnchantmentHelper.getLevel(ModEnchantments.SIFTING, ench) > 0;
-        boolean enchantedFurnace = false;
 
         BlockPos originPos = TelepathyHelper.RESONANCE_ORIGIN.get();
         List<ItemStack> resDrops = TelepathyHelper.RESONANCE_DROPS.get();
@@ -54,14 +48,7 @@ public class BlockDropMixin {
         boolean isResonating = resDrops != null;
         BlockPos dropPos = originPos != null ? originPos : pos;
 
-        if (blockEntity instanceof AbstractFurnaceBlockEntity furnace) {
-            FurnaceEnchantmentData data = (FurnaceEnchantmentData) furnace;
-            int speed = data.libri$getSmeltingSpeed();
-            int fuel = data.libri$getFuelEfficiency();
-            enchantedFurnace = speed > 0 || fuel > 0;
-        }
-
-        if (!telekinesis && !enchantedFurnace && !shouldSmelt && !sifting && !resonanceRedirect && !isResonating) return;
+        if (!telekinesis && !shouldSmelt && !sifting && !resonanceRedirect && !isResonating) return;
 
         try {
             if (telekinesis) {
@@ -78,23 +65,6 @@ public class BlockDropMixin {
             if (sifting) {
                 List<String> junk = com.libri.config.ModConfig.get().siftingJunkBlocks;
                 drops.removeIf(stack -> junk.contains(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString()));
-            }
-
-            if (enchantedFurnace) {
-                var registry = serverWorld.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
-                var builder = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-                FurnaceEnchantmentData data = (FurnaceEnchantmentData) blockEntity;
-                int speed = data.libri$getSmeltingSpeed();
-                int fuel = data.libri$getFuelEfficiency();
-                var speedEnch = registry.get(ModEnchantments.SMELTING_SPEED);
-                var fuelEnch = registry.get(ModEnchantments.FUEL_EFFICIENCY);
-                speedEnch.ifPresent(entry -> builder.upgrade(entry, speed));
-                fuelEnch.ifPresent(entry -> builder.upgrade(entry, fuel));
-                for (ItemStack stack : drops) {
-                    if (stack.is(state.getBlock().asItem())) {
-                        stack.set(DataComponents.ENCHANTMENTS, builder.toImmutable());
-                    }
-                }
             }
 
             for (ItemStack drop : drops) {

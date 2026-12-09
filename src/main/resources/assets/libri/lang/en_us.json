@@ -69,5 +69,14 @@
     "config.libri.sifting_junk_blocks": "Junk Blocks",
     "config.libri.sifting_junk_blocks.tooltip": "Blocks that will be destroyed by the Sifting enchantment",
     "config.libri.resonance_max_blocks": "Max Resonance Blocks",
-    "config.libri.resonance_max_blocks.tooltip": "Maximum number of blocks broken at once"
+    "config.libri.resonance_max_blocks.tooltip": "Maximum number of blocks broken at once",
+    "config.libri.category.trophy": "Trophy Settings",
+    "config.libri.trophy_head_base_chance": "Head Drop Base Chance",
+    "config.libri.trophy_head_base_chance.tooltip": "Base probability (0.0 - 1.0) for Trophy to drop a mob head",
+    "config.libri.trophy_head_level_multiplier": "Head Chance per Level",
+    "config.libri.trophy_head_level_multiplier.tooltip": "Additional head drop probability added per Trophy level (0.0 - 1.0)",
+    "config.libri.trophy_egg_min_level": "Spawn Egg Min Level",
+    "config.libri.trophy_egg_min_level.tooltip": "Minimum Trophy level required for spawn egg drops",
+    "config.libri.trophy_egg_chance": "Spawn Egg Drop Chance",
+    "config.libri.trophy_egg_chance.tooltip": "Probability (0.0 - 1.0) for Trophy to drop a mob spawn egg"
 }
