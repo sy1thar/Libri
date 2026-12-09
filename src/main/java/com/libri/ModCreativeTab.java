@@ -49,7 +49,6 @@ public class ModCreativeTab {
                                 addEnchantedBook(entries, registry, ModEnchantments.NIGHT_VISION);
                                 addEnchantedBook(entries, registry, ModEnchantments.LAVA_WALKER);
                             });
-                            entries.accept(LibriMod.ADVANCED_ANVIL_ITEM);
                         })
                         .build()
         );

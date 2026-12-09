@@ -22,17 +22,13 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import com.libri.block.AdvancedAnvilBlock;
 import com.libri.block.CooledObsidianBlock;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,12 +39,8 @@ public class LibriMod implements ModInitializer {
     public static final String MOD_ID = "libri";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    public static final ResourceKey<Block> ADVANCED_ANVIL_BLOCK_KEY = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, "advanced_anvil"));
-    public static final ResourceKey<Item> ADVANCED_ANVIL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "advanced_anvil"));
     public static final ResourceKey<Block> COOLED_OBSIDIAN_BLOCK_KEY = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, "cooled_obsidian"));
 
-    public static final Block ADVANCED_ANVIL = new AdvancedAnvilBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ANVIL).setId(ADVANCED_ANVIL_BLOCK_KEY));
-    public static final Item ADVANCED_ANVIL_ITEM = new BlockItem(ADVANCED_ANVIL, new Item.Properties().setId(ADVANCED_ANVIL_ITEM_KEY).useBlockDescriptionPrefix());
     public static final Block COOLED_OBSIDIAN = new CooledObsidianBlock(BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_BLACK)
             .strength(1.2f)
@@ -77,8 +69,6 @@ public class LibriMod implements ModInitializer {
         ModCreativeTab.register();
         registerParalysisEvent();
 
-        Registry.register(BuiltInRegistries.BLOCK, ADVANCED_ANVIL_BLOCK_KEY, ADVANCED_ANVIL);
-        Registry.register(BuiltInRegistries.ITEM, ADVANCED_ANVIL_ITEM_KEY, ADVANCED_ANVIL_ITEM);
         Registry.register(BuiltInRegistries.BLOCK, COOLED_OBSIDIAN_BLOCK_KEY, COOLED_OBSIDIAN);
 
         LOGGER.info("Libri mod initialized with 20 enchantments");

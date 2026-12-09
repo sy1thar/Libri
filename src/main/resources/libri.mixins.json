@@ -9,7 +9,6 @@
         "CreativeModeTabsMixin",
         "EnchantmentLevelMixin",
         "AnvilScreenHandlerMixin",
-        "ForgingScreenHandlerAccessor",
         "BlockBehaviourDropMixin",
         "BlockDropMixin",
         "EntityDropMixin",
