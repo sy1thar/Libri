@@ -71,7 +71,7 @@ public class LibriMod implements ModInitializer {
 
         Registry.register(BuiltInRegistries.BLOCK, COOLED_OBSIDIAN_BLOCK_KEY, COOLED_OBSIDIAN);
 
-        LOGGER.info("Libri mod initialized with 20 enchantments");
+        LOGGER.info("Libri mod initialized with 21 enchantments");
     }
 
     private void registerParalysisEvent() {

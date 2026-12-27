@@ -48,6 +48,7 @@ public class ModCreativeTab {
                                 addEnchantedBook(entries, registry, ModEnchantments.SNOW_WALKER);
                                 addEnchantedBook(entries, registry, ModEnchantments.NIGHT_VISION);
                                 addEnchantedBook(entries, registry, ModEnchantments.LAVA_WALKER);
+                                addEnchantedBook(entries, registry, ModEnchantments.WISDOM);
                             });
                         })
                         .build()

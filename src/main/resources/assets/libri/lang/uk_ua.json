@@ -44,6 +44,8 @@
     "enchantment.libri.night_vision.desc": "Надає нескінченний нічний зір, поки надітий шолом",
     "enchantment.libri.lava_walker": "Лавохід",
     "enchantment.libri.lava_walker.desc": "Перетворює лаву під ногами на тимчасовий охолоджений обсидіан і захищає від гарячих блоків",
+    "enchantment.libri.wisdom": "Мудрість",
+    "enchantment.libri.wisdom.desc": "Збільшує досвід за видобуток руд і вбивство мобів без втрати дропу",
     "block.libri.cooled_obsidian": "Охолоджений обсидіан",
 
     "config.libri.title": "Налаштування Libri",

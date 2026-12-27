@@ -45,6 +45,8 @@
     "enchantment.libri.night_vision.desc": "Grants permanent night vision while worn on a helmet",
     "enchantment.libri.lava_walker": "Lava Walker",
     "enchantment.libri.lava_walker.desc": "Turns lava into temporary cooled obsidian beneath your feet and protects from hot blocks",
+    "enchantment.libri.wisdom": "Wisdom",
+    "enchantment.libri.wisdom.desc": "Multiplies experience gained from mining ores and killing mobs without destroying drops",
     "block.libri.cooled_obsidian": "Cooled Obsidian",
 
     "config.libri.title": "Libri Config",

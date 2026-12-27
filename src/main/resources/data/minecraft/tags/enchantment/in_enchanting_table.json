@@ -17,6 +17,7 @@
         "libri:lumberjack",
         "libri:snow_walker",
         "libri:night_vision",
-        "libri:lava_walker"
+        "libri:lava_walker",
+        "libri:wisdom"
     ]
 }

@@ -44,6 +44,8 @@
     "enchantment.libri.night_vision.desc": "Даёт бесконечное ночное зрение, пока надет шлем",
     "enchantment.libri.lava_walker": "Лавоход",
     "enchantment.libri.lava_walker.desc": "Превращает лаву под ногами во временный остывший обсидиан и защищает от горячих блоков",
+    "enchantment.libri.wisdom": "Мудрость",
+    "enchantment.libri.wisdom.desc": "Увеличивает опыт за добычу руд и убийство мобов без потери дропа",
     "block.libri.cooled_obsidian": "Остывший обсидиан",
 
     "config.libri.title": "Настройки Libri",

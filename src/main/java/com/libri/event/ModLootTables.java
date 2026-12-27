@@ -81,7 +81,8 @@ public class ModLootTables {
                 ModEnchantments.LUMBERJACK,
                 ModEnchantments.SNOW_WALKER,
                 ModEnchantments.NIGHT_VISION,
-                ModEnchantments.LAVA_WALKER
+                ModEnchantments.LAVA_WALKER,
+                ModEnchantments.WISDOM
         }) {
             try {
                 builder.withEnchantment(registry.getOrThrow(key));
