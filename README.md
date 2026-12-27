@@ -117,7 +117,7 @@ Clubbers, swordsmen, shieldbearers and runts appear in groups of at least 7. The
 
 To run **Libri**, ensure you have the following installed:
 
-* **Minecraft:** `26.3` for the current version; `1.20.1 – 26.2` are covered by the older `1.7.7` builds
+* **Minecraft:** `26.3`
 * **Mod Loader:** [Fabric Loader](https://fabricmc.net/) `>= 0.16.0` (`>= 0.20.1` for `26.3`)
 * **Dependencies:**
   * [Fabric API](https://modrinth.com/mod/fabric-api)
@@ -235,7 +235,7 @@ To run **Libri**, ensure you have the following installed:
 
 Для работы мода **Libri** убедитесь, что у вас установлено следующее:
 
-* **Minecraft:** `26.3` для текущей версии; для `1.20.1 – 26.2` есть старые сборки `1.7.7`
+* **Minecraft:** `26.3`
 * **Загрузчик модов:** [Fabric Loader](https://fabricmc.net/) `>= 0.16.0` (`>= 0.20.1` для `26.3`)
 * **Зависимости:**
   * [Fabric API](https://modrinth.com/mod/fabric-api)
