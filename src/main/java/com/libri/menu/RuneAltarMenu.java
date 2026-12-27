@@ -103,10 +103,10 @@ public class RuneAltarMenu extends AbstractContainerMenu {
         return Math.min(MAX_EXPERIENCE, Math.round(level * (level + 5) / 2.5f));
     }
 
-    /** Level of a book that can be raised, otherwise 0. The book must hold exactly one enchantment that has levels. */
+    /** Level of a book that can be raised, otherwise 0. The book must hold exactly one enchantment, whichever it is. */
     public static int upgradableLevel(ItemStack stack) {
         Holder<Enchantment> enchantment = enchantment(stack);
-        if (enchantment == null || enchantment.value().getMaxLevel() < 2) return 0;
+        if (enchantment == null) return 0;
         int level = stack.get(DataComponents.STORED_ENCHANTMENTS).getLevel(enchantment);
         return level < MAX_LEVEL ? level : 0;
     }

@@ -22,6 +22,8 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.BlockHitResult;
@@ -140,6 +142,20 @@ public class LibriClientGameTest implements FabricClientGameTest {
         check(context.computeOnClient(client -> !client.player.containerMenu.getSlot(1).hasItem()), "the client must see the ingredients spent");
         closeScreen(context);
         runeAltar(context, server);
+        String books = context.computeOnClient(client -> {
+            CreativeModeTabs.tryRebuildTabContents(client.level.enabledFeatures(), true, client.level.registryAccess());
+            int count = 0;
+            for (ItemStack stack : CreativeModeTabs.searchTab().getDisplayItems()) {
+                var stored = stack.get(DataComponents.STORED_ENCHANTMENTS);
+                if (!stack.is(Items.ENCHANTED_BOOK) || stored == null) continue;
+                for (var entry : stored.entrySet()) {
+                    if (entry.getIntValue() != 1) return entry.getKey().getRegisteredName() + " " + entry.getIntValue();
+                    count++;
+                }
+            }
+            return Integer.toString(count);
+        });
+        check(books.equals("64"), "the creative list must hold 64 books of level I, got " + books);
     }
 
     private static void runeAltar(ClientGameTestContext context, TestServerContext server) {

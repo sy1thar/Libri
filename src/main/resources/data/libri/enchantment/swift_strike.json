@@ -5,7 +5,7 @@
     "supported_items": "#minecraft:enchantable/sharp_weapon",
     "primary_items": "#minecraft:enchantable/sharp_weapon",
     "weight": 4,
-    "max_level": 2,
+    "max_level": 1,
     "min_cost": {
         "base": 8,
         "per_level_above_first": 4

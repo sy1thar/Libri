@@ -12,7 +12,7 @@
 <a name="english"></a>
 ## 🇬🇧 English
 
-> **Libri** is a magic mod for Minecraft: enchanted books brewed at an alchemy table, runes that raise them without a limit, artifacts, and a meteorite whose infection turns the living into savages.
+> **Libri** is a magic mod.
 
 ### ✨ Features
 
@@ -27,7 +27,7 @@
 
 ### 🔮 Enchantments (21 Unique Enchantments)
 
-Every book is made at level `I`. Enchantments marked **`I` and up** are then raised at the Rune Altar to any level you want: 3, 10, 100. The others do the same thing at every level, so they stay at `I`.
+Every book has level `I`. You raise it yourself at the Rune Altar to any level you want: 3, 10, 100.
 
 #### 🛡️ Durability & Maintenance
 | Enchantment | Level | Effect |
@@ -44,8 +44,8 @@ Every book is made at level `I`. Enchantments marked **`I` and up** are then rai
 | **Telekinesis** | `I` | Mined blocks and drops go directly into your inventory. |
 | **Smelting Touch** | `I` | Automatically smelts mined ores only (e.g., Iron Ore drops Iron Ingot; does not smelt stone/wood). |
 | **Kiln Touch** | `I` | Automatically smelts everything smeltable except ores (e.g., Cobblestone → Stone, Sand → Glass, Logs → Charcoal). |
-| **Smelting Speed** | `I` and up | Speeds up furnace smelting time per level. |
-| **Fuel Efficiency** | `I` and up | Increases fuel burn time per level. |
+| **Smelting Speed** | `I` | Speeds up furnace smelting time per level. |
+| **Fuel Efficiency** | `I` | Increases fuel burn time per level. |
 | **Sifting** | `I` | Automatically destroys junk blocks like cobblestone and diorite while mining. |
 | **Resonance** | `I` | Vein mines identical ores in a chain reaction and perfectly stacks the drops. |
 | **Hush** | `I` | Makes block breaking completely silent and hides footsteps from sculk sensors. |
@@ -53,18 +53,18 @@ Every book is made at level `I`. Enchantments marked **`I` and up** are then rai
 #### ⚔️ Combat & Hunting
 | Enchantment | Level | Effect |
 | :--- | :---: | :--- |
-| **Sacrifice** | `I` and up | Converts mob drops directly into extra XP (+50% per level above I, +50% per *Looting* level). |
-| **Swift Strike** | `I` and up | Increases your weapon's attack speed. |
+| **Sacrifice** | `I` | Converts mob drops directly into extra XP (+50% per level above I, +50% per *Looting* level). |
+| **Swift Strike** | `I` | Increases your weapon's attack speed. |
 | **Trophy** | `I` | Increases the chance of dropping mob and player heads and rarely drops spawn eggs. |
 | **Paralysis** | `I` | Immobilizes targets hit by arrows shot from a bow/crossbow and prevents paralyzed attackers from dealing damage. |
-| **Wisdom** | `I` and up | Multiplies experience gained from mining ores and killing mobs (`×2` at level I, one more per level) while keeping all item drops. |
+| **Wisdom** | `I` | Multiplies experience gained from mining ores and killing mobs (`×2` at level I, one more per level) while keeping all item drops. |
 
 #### 🛡️ Armor & Mobility
 | Enchantment | Level | Effect |
 | :--- | :---: | :--- |
 | **Snow Walker** | `I` | Allows walking on powder snow without sinking while wearing any boots. |
 | **Night Vision** | `I` | Grants permanent Night Vision while wearing the enchanted helmet. |
-| **Lava Walker** | `I` and up | Turns lava beneath your feet into temporary Cooled Obsidian and grants immunity to magma/campfire stepping damage. |
+| **Lava Walker** | `I` | Turns lava beneath your feet into temporary Cooled Obsidian and grants immunity to magma/campfire stepping damage. |
 
 ### 💍 Artifacts, Belts and Workstations
 
@@ -106,7 +106,7 @@ Crafting the workstations (three rows, top to bottom):
 
 - **Forge:** combines items like an anvil (without wearing out), removes enchantments like a grindstone, and has a tab prepared for future gems.
 - **Alchemy Table:** the only source of enchantments. A book, four ingredients and experience levels make a level I book; there is a recipe for each of the 21 Libri and 43 vanilla enchantments.
-- **Rune Altar:** raises an enchanted book by one level. Put in a book with a single enchantment and acheronite, and pay with experience. Enchantments that have only level I cannot be raised. The anvil and the forge keep high levels but no longer raise them.
+- **Rune Altar:** raises an enchanted book by one level. Put in a book with a single enchantment and acheronite, and pay with experience. Any enchantment can be raised. The anvil and the forge keep high levels but no longer raise them.
 - **No other sources:** the enchanting table is removed, and chests, fishing, bartering, mobs and villagers no longer give enchantments. Villagers still sell the gear itself.
 
 | Rune Altar step | Acheronite | Levels |
@@ -146,7 +146,7 @@ To run **Libri**, ensure you have the following installed:
 <a name="русский"></a>
 ## 🇷🇺 Русский
 
-> **Libri** — это магический мод для Minecraft: книги чар, которые создаются в алхимическом столе, руны, поднимающие их уровень без предела, артефакты и метеорит, чья зараза превращает живых в дикарей.
+> **Libri** — магический мод.
 
 ### ✨ Особенности
 
@@ -161,7 +161,7 @@ To run **Libri**, ensure you have the following installed:
 
 ### 🔮 Зачарования (21 уникальное зачарование)
 
-Любая книга создаётся с уровнем `I`. Чары с пометкой **от `I`** вы сами поднимаете на рунном алтаре до любого уровня: хоть 3, хоть 10, хоть 100. Остальные на любом уровне действуют одинаково, поэтому у них всегда `I`.
+У любой книги уровень `I`. Дальше вы сами поднимаете её на рунном алтаре до любого уровня: хоть 3, хоть 10, хоть 100.
 
 #### 🛡️ Прочность и обслуживание
 | Зачарование | Уровень | Эффект |
@@ -178,8 +178,8 @@ To run **Libri**, ensure you have the following installed:
 | **Telekinesis (Телекинез)** | `I` | Добытые блоки и лут попадают сразу к вам в инвентарь. |
 | **Smelting Touch (Автоплавка)** | `I` | Автоматически переплавляет **только добытую руду** (булыжник, песок и прочее не плавит). |
 | **Kiln Touch (Обжиг)** | `I` | Автоматически переплавляет **всё добытое, кроме руды** (булыжник → камень, песок → стекло, брёвна → уголь и т.д.). |
-| **Smelting Speed (Скорость переплавки)** | от `I` | Ускоряет процесс переплавки в печи с каждым уровнем. |
-| **Fuel Efficiency (Эффективность топлива)** | от `I` | Увеличивает время горения топлива с каждым уровнем. |
+| **Smelting Speed (Скорость переплавки)** | `I` | Ускоряет процесс переплавки в печи с каждым уровнем. |
+| **Fuel Efficiency (Эффективность топлива)** | `I` | Увеличивает время горения топлива с каждым уровнем. |
 | **Sifting (Просеивание)** | `I` | Автоматически удаляет мусорные блоки (булыжник, диорит и др.) при копании. |
 | **Resonance (Резонанс)** | `I` | Ломает цепочку из одинаковых руд за один удар и собирает лут в один стак. |
 | **Hush (Тишина)** | `I` | Ломание блоков становится полностью бесшумным, а скалк-сенсоры больше не чувствуют ваши шаги. |
@@ -187,18 +187,18 @@ To run **Libri**, ensure you have the following installed:
 #### ⚔️ Бой и охота
 | Зачарование | Уровень | Эффект |
 | :--- | :---: | :--- |
-| **Sacrifice (Жертвоприношение)** | от `I` | Превращает лут из мобов напрямую в дополнительный опыт (+50% за каждый уровень выше I, +50% за каждый уровень *Добычи / Looting*). |
-| **Swift Strike (Быстрый удар)** | от `I` | Увеличивает скорость атаки вашим оружием. |
+| **Sacrifice (Жертвоприношение)** | `I` | Превращает лут из мобов напрямую в дополнительный опыт (+50% за каждый уровень выше I, +50% за каждый уровень *Добычи / Looting*). |
+| **Swift Strike (Быстрый удар)** | `I` | Увеличивает скорость атаки вашим оружием. |
 | **Trophy (Трофей)** | `I` | Повышает шанс выбить голову моба или игрока и с небольшим шансом выбивает яйцо призыва. |
 | **Paralysis (Паралич)** | `I` | Обездвиживает цель при попадании стрелой и не даёт парализованным атаковать. |
-| **Wisdom (Мудрость)** | от `I` | Умножает опыт, получаемый за добычу руд и убийство мобов (`×2` на уровне I, ещё +1 за каждый следующий), не уничтожая дроп предметов. |
+| **Wisdom (Мудрость)** | `I` | Умножает опыт, получаемый за добычу руд и убийство мобов (`×2` на уровне I, ещё +1 за каждый следующий), не уничтожая дроп предметов. |
 
 #### 🛡️ Броня и передвижение
 | Зачарование | Уровень | Эффект |
 | :--- | :---: | :--- |
 | **Snow Walker (Снегоступ)** | `I` | Позволяет ходить по рыхлому снегу не проваливаясь в любых ботинках. |
 | **Night Vision (Ночное зрение)** | `I` | Даёт постоянное ночное зрение, пока надет зачарованный шлем. |
-| **Lava Walker (Лавоход)** | от `I` | Замораживает лаву под ногами во временный остывший обсидиан и защищает от ожогов при ходьбе по магме. |
+| **Lava Walker (Лавоход)** | `I` | Замораживает лаву под ногами во временный остывший обсидиан и защищает от ожогов при ходьбе по магме. |
 
 ### 💍 Артефакты, пояса и рабочие блоки
 
@@ -240,7 +240,7 @@ To run **Libri**, ensure you have the following installed:
 
 - **Кузня:** объединяет предметы как наковальня (но не изнашивается), снимает чары как точило; вкладка самоцветов подготовлена на будущее.
 - **Алхимический стол:** единственный источник зачарований. Книга, четыре ингредиента и уровни опыта дают книгу I уровня; рецепт есть у каждого из 21 зачарования Libri и 43 ванильных.
-- **Рунный алтарь:** поднимает уровень зачарованной книги на один. Нужны книга с одним зачарованием, ахеронит и опыт. Чары, у которых есть только I уровень, не повышаются. Наковальня и кузня сохраняют высокие уровни, но сами их больше не поднимают.
+- **Рунный алтарь:** поднимает уровень зачарованной книги на один. Нужны книга с одним зачарованием, ахеронит и опыт. Поднять можно любые чары. Наковальня и кузня сохраняют высокие уровни, но сами их больше не поднимают.
 - **Других источников нет:** стол зачарований убран, а сундуки, рыбалка, обмен с пиглинами, мобы и жители больше не дают чар. Само снаряжение жители продают.
 
 | Шаг на алтаре | Ахеронит | Уровни опыта |

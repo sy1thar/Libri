@@ -82,10 +82,9 @@ public class ModCreativeTab {
     private static void addEnchantedBook(CreativeModeTab.Output entries, HolderLookup.RegistryLookup<net.minecraft.world.item.enchantment.Enchantment> registry,
                                           net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.Enchantment> key) {
         registry.get(key).ifPresent(entry -> {
-            int maxLevel = entry.value().getMaxLevel();
             ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
             var builder = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-            builder.upgrade(entry, maxLevel);
+            builder.upgrade(entry, 1);
             book.set(DataComponents.STORED_ENCHANTMENTS, builder.toImmutable());
             ModEnchantmentHelper.applyCustomBookModel(book);
             entries.accept(book);

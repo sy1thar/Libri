@@ -1,6 +1,7 @@
 package com.libri.mixin;
 
 import com.libri.config.ModConfig;
+import com.libri.menu.RuneAltarMenu;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.Holder;
@@ -45,8 +46,7 @@ public class AnvilScreenHandlerMixin {
     @WrapOperation(method = "createResult", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/enchantment/Enchantment;getMaxLevel()I"))
     private int libri$keepHighLevels(Enchantment enchantment, Operation<Integer> original) {
-        int max = original.call(enchantment);
-        return max > 1 ? 255 : max;
+        return RuneAltarMenu.MAX_LEVEL;
     }
 
     @Inject(method = "createResult", at = @At("RETURN"))

@@ -77,6 +77,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
@@ -108,12 +109,12 @@ public class LibriGameTests {
             Map.entry(ModEnchantments.SMELTING_TOUCH, 1), Map.entry(ModEnchantments.KILN_TOUCH, 1),
             Map.entry(ModEnchantments.RESONANCE, 1), Map.entry(ModEnchantments.SIFTING, 1),
             Map.entry(ModEnchantments.CRUSHER, 1), Map.entry(ModEnchantments.LUMBERJACK, 1),
-            Map.entry(ModEnchantments.SWIFT_STRIKE, 2), Map.entry(ModEnchantments.SACRIFICE, 2),
-            Map.entry(ModEnchantments.WISDOM, 3), Map.entry(ModEnchantments.PARALYSIS, 1),
+            Map.entry(ModEnchantments.SWIFT_STRIKE, 1), Map.entry(ModEnchantments.SACRIFICE, 1),
+            Map.entry(ModEnchantments.WISDOM, 1), Map.entry(ModEnchantments.PARALYSIS, 1),
             Map.entry(ModEnchantments.HUSH, 1), Map.entry(ModEnchantments.SNOW_WALKER, 1),
-            Map.entry(ModEnchantments.NIGHT_VISION, 1), Map.entry(ModEnchantments.LAVA_WALKER, 2),
-            Map.entry(ModEnchantments.SOULBOUND, 1), Map.entry(ModEnchantments.SMELTING_SPEED, 5),
-            Map.entry(ModEnchantments.FUEL_EFFICIENCY, 5));
+            Map.entry(ModEnchantments.NIGHT_VISION, 1), Map.entry(ModEnchantments.LAVA_WALKER, 1),
+            Map.entry(ModEnchantments.SOULBOUND, 1), Map.entry(ModEnchantments.SMELTING_SPEED, 1),
+            Map.entry(ModEnchantments.FUEL_EFFICIENCY, 1));
 
     // ---------- helpers ----------
 
@@ -1201,11 +1202,16 @@ public class LibriGameTests {
         RuneAltarMenu menu = new RuneAltarMenu(1, player.getInventory(), station(h, LibriMod.RUNE_ALTAR));
         h.assertTrue(menu.stillValid(player), "the menu belongs to the altar");
         eq(h, 39, menu.slots.size(), "three slots and the inventory");
-        for (ItemStack wrong : List.of(new ItemStack(Items.BOOK), with(h, Items.DIAMOND_SWORD, Enchantments.SHARPNESS, 1), with(h, Items.ENCHANTED_BOOK, Enchantments.MENDING, 1),
-                with(h, Items.ENCHANTED_BOOK, ModEnchantments.PHOENIX, 1), with(h, Items.ENCHANTED_BOOK, Enchantments.SHARPNESS, 1, Enchantments.LOOTING, 1), with(h, Items.ENCHANTED_BOOK, Enchantments.SHARPNESS, 255))) {
+        for (ItemStack wrong : List.of(new ItemStack(Items.BOOK), with(h, Items.DIAMOND_SWORD, Enchantments.SHARPNESS, 1),
+                with(h, Items.ENCHANTED_BOOK, Enchantments.SHARPNESS, 1, Enchantments.LOOTING, 1), with(h, Items.ENCHANTED_BOOK, Enchantments.SHARPNESS, 255))) {
             h.assertTrue(!menu.getSlot(0).mayPlace(wrong), wrong + " cannot be raised");
         }
         h.assertTrue(!menu.getSlot(1).mayPlace(new ItemStack(Items.AMETHYST_SHARD)) && menu.getSlot(1).mayPlace(new ItemStack(LibriMod.ACHERONITE)), "only acheronite");
+
+        h.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements().forEach(any -> {
+            ItemStack book = EnchantmentHelper.createBook(new EnchantmentInstance(any, 1));
+            h.assertTrue(menu.getSlot(0).mayPlace(book), any.key().identifier() + " can be raised");
+        });
 
         menu.getSlot(0).set(with(h, Items.ENCHANTED_BOOK, ModEnchantments.WISDOM, 1));
         menu.getSlot(1).set(new ItemStack(LibriMod.ACHERONITE));
@@ -1252,6 +1258,9 @@ public class LibriGameTests {
             ItemStack out = menu.getSlot(2).getItem();
             eq(h, c[2], out.isEmpty() ? -1 : ModEnchantmentHelper.getLevel(Enchantments.SHARPNESS, out), c[0] + " with " + c[1]);
         }
+        menu.getSlot(0).set(new ItemStack(Items.DIAMOND_PICKAXE));
+        menu.getSlot(1).set(with(h, Items.ENCHANTED_BOOK, ModEnchantments.CRUSHER, 3));
+        eq(h, 3, ModEnchantmentHelper.getLevel(ModEnchantments.CRUSHER, menu.getSlot(2).getItem()), "raised single-level enchantment");
         eq(h, 5, ench(h, Enchantments.SHARPNESS).value().getMaxLevel(), "vanilla maximum");
         String name = Enchantment.getFullname(ench(h, Enchantments.SHARPNESS), 37).getString();
         h.assertTrue(name.endsWith(" 37"), "name of a high level: " + name);
