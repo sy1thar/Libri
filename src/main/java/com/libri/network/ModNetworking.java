@@ -4,7 +4,7 @@ import com.libri.LibriMod;
 import com.libri.artifact.ArtifactContainer;
 import com.libri.artifact.ArtifactEffects;
 import com.libri.artifact.ArtifactHolder;
-import com.libri.artifact.ArtifactSlotType;
+import com.libri.menu.ForgeMenu;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -13,6 +13,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
@@ -26,6 +27,11 @@ public final class ModNetworking {
         PayloadTypeRegistry.serverboundPlay().register(ArtifactSlotClickPayload.TYPE, ArtifactSlotClickPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ArtifactQuickEquipPayload.TYPE, ArtifactQuickEquipPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ArtifactCreativeSetPayload.TYPE, ArtifactCreativeSetPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(ForgeTabPayload.TYPE, ForgeTabPayload.CODEC);
+
+        ServerPlayNetworking.registerGlobalReceiver(ForgeTabPayload.TYPE, (payload, context) ->
+                context.server().execute(() -> ForgeMenu.switchTab(context.player(), payload.tab()))
+        );
 
         ServerPlayNetworking.registerGlobalReceiver(ArtifactSlotClickPayload.TYPE, (payload, context) ->
                 context.server().execute(() -> handleSurvivalSlotClick(context.player(), payload))
@@ -45,44 +51,52 @@ public final class ModNetworking {
         ServerPlayNetworking.send(player, new ArtifactSyncPayload(artifacts.toSyncList()));
     }
 
+    /** Call after any change of worn artifacts: returns items a smaller belt no longer holds, then updates effects and client. */
+    public static void onArtifactsChanged(ServerPlayer player) {
+        for (ItemStack stack : ((ArtifactHolder) player).libri$getArtifacts().takeOutOfClosedSlots()) {
+            player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
+        }
+        ArtifactEffects.refresh(player);
+        syncToClient(player);
+    }
+
     private static void handleSurvivalSlotClick(ServerPlayer player, ArtifactSlotClickPayload payload) {
-        ArtifactSlotType type = ArtifactSlotType.byIndex(payload.slotIndex());
-        if (type == null || player.isCreative()) {
+        int slot = payload.slotIndex();
+        ArtifactContainer artifacts = ((ArtifactHolder) player).libri$getArtifacts();
+        if (!artifacts.isOpen(slot) || player.isCreative()) {
             return;
         }
 
-        ArtifactContainer artifacts = ((ArtifactHolder) player).libri$getArtifacts();
-        ItemStack current = artifacts.getItem(type.index());
+        ItemStack current = artifacts.getItem(slot);
         ItemStack carried = player.containerMenu.getCarried();
 
         if (payload.shiftClick()) {
             if (!current.isEmpty()) {
                 ItemStack moving = current.copy();
                 if (player.getInventory().add(moving)) {
-                    artifacts.setItem(type.index(), ItemStack.EMPTY);
+                    artifacts.setItem(slot, ItemStack.EMPTY);
                 } else if (moving.getCount() != current.getCount()) {
-                    artifacts.setItem(type.index(), moving);
+                    artifacts.setItem(slot, moving);
                 }
             }
         } else if (carried.isEmpty()) {
             if (!current.isEmpty()) {
                 player.containerMenu.setCarried(current.copy());
-                artifacts.setItem(type.index(), ItemStack.EMPTY);
+                artifacts.setItem(slot, ItemStack.EMPTY);
             }
-        } else if (type.accepts(carried)) {
+        } else if (artifacts.canPlaceItem(slot, carried)) {
             if (current.isEmpty()) {
                 ItemStack one = carried.split(1);
-                artifacts.setItem(type.index(), one);
+                artifacts.setItem(slot, one);
                 player.containerMenu.setCarried(carried.isEmpty() ? ItemStack.EMPTY : carried);
             } else if (carried.getCount() == 1) {
-                artifacts.setItem(type.index(), carried.copy());
+                artifacts.setItem(slot, carried.copy());
                 player.containerMenu.setCarried(current.copy());
             }
         }
 
         player.containerMenu.broadcastChanges();
-        ArtifactEffects.syncFlight(player);
-        syncToClient(player);
+        onArtifactsChanged(player);
     }
 
     private static void handleQuickEquip(ServerPlayer player, int invSlot) {
@@ -97,7 +111,7 @@ public final class ModNetworking {
         }
 
         ArtifactContainer artifacts = ((ArtifactHolder) player).libri$getArtifacts();
-        int targetSlot = ArtifactSlotType.findCompatibleSlot(artifacts, stack);
+        int targetSlot = artifacts.findFreeSlot(stack);
         if (targetSlot < 0) {
             return;
         }
@@ -106,8 +120,7 @@ public final class ModNetworking {
         artifacts.setItem(targetSlot, one);
         inv.setChanged();
         player.containerMenu.broadcastChanges();
-        ArtifactEffects.syncFlight(player);
-        syncToClient(player);
+        onArtifactsChanged(player);
     }
 
     private static void handleCreativeSet(ServerPlayer player, ArtifactCreativeSetPayload payload) {
@@ -115,14 +128,15 @@ public final class ModNetworking {
             return;
         }
 
-        ArtifactSlotType type = ArtifactSlotType.byIndex(payload.slotIndex());
-        if (type == null) {
+        int slot = payload.slotIndex();
+        ArtifactContainer artifacts = ((ArtifactHolder) player).libri$getArtifacts();
+        if (!artifacts.isOpen(slot)) {
             return;
         }
 
         ItemStack incoming = payload.stack();
         if (!incoming.isEmpty()) {
-            if (!type.accepts(incoming)) {
+            if (!artifacts.canPlaceItem(slot, incoming)) {
                 return;
             }
             if (incoming.getCount() > 1) {
@@ -130,10 +144,8 @@ public final class ModNetworking {
             }
         }
 
-        ArtifactContainer artifacts = ((ArtifactHolder) player).libri$getArtifacts();
-        artifacts.setItem(type.index(), incoming);
-        ArtifactEffects.syncFlight(player);
-        syncToClient(player);
+        artifacts.setItem(slot, incoming);
+        onArtifactsChanged(player);
     }
 
     public record ArtifactSyncPayload(List<ItemStack> items) implements CustomPacketPayload {
@@ -191,6 +203,21 @@ public final class ModNetworking {
                         ByteBufCodecs.VAR_INT, ArtifactCreativeSetPayload::slotIndex,
                         ItemStack.OPTIONAL_STREAM_CODEC, ArtifactCreativeSetPayload::stack,
                         ArtifactCreativeSetPayload::new
+                );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record ForgeTabPayload(int tab) implements CustomPacketPayload {
+        public static final Type<ForgeTabPayload> TYPE =
+                new Type<>(Identifier.fromNamespaceAndPath(LibriMod.MOD_ID, "forge_tab"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, ForgeTabPayload> CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.VAR_INT, ForgeTabPayload::tab,
+                        ForgeTabPayload::new
                 );
 
         @Override

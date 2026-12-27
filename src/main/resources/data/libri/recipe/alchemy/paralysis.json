@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:cobweb",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:fermented_spider_eye",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:slime_ball",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "libri:paralysis",
+  "cost": 14
+}

@@ -1,42 +1,22 @@
 package com.libri.event;
 
-import com.libri.LibriMod;
-import com.libri.enchantment.ModEnchantments;
+import com.libri.artifact.ModArtifacts;
+import com.libri.mixin.LootTableBuilderAccessor;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderSet;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ConstantValue;
 
-import java.util.List;
+import java.util.regex.Pattern;
 
 public class ModLootTables {
-    private static final Identifier[] CHEST_TABLES = {
-            Identifier.fromNamespaceAndPath("minecraft", "chests/simple_dungeon"),
-            Identifier.fromNamespaceAndPath("minecraft", "chests/abandoned_mineshaft"),
-            Identifier.fromNamespaceAndPath("minecraft", "chests/stronghold_library"),
-            Identifier.fromNamespaceAndPath("minecraft", "chests/stronghold_corridor"),
-            Identifier.fromNamespaceAndPath("minecraft", "chests/desert_pyramid"),
-            Identifier.fromNamespaceAndPath("minecraft", "chests/jungle_temple"),
-            Identifier.fromNamespaceAndPath("minecraft", "chests/woodland_mansion"),
-            Identifier.fromNamespaceAndPath("minecraft", "chests/ancient_city"),
-            Identifier.fromNamespaceAndPath("minecraft", "chests/end_city_treasure"),
-            Identifier.fromNamespaceAndPath("minecraft", "chests/bastion_treasure"),
-            Identifier.fromNamespaceAndPath("minecraft", "chests/pillager_outpost"),
-            Identifier.fromNamespaceAndPath("minecraft", "chests/nether_bridge"),
-            Identifier.fromNamespaceAndPath("minecraft", "chests/trial_chambers/reward")
-    };
-
     private static final Identifier NETHER_BRIDGE = Identifier.fromNamespaceAndPath("minecraft", "chests/nether_bridge");
     private static final Identifier BASTION_TREASURE = Identifier.fromNamespaceAndPath("minecraft", "chests/bastion_treasure");
     private static final Identifier[] BASTION_COMMON_TABLES = {
@@ -45,15 +25,14 @@ public class ModLootTables {
             Identifier.fromNamespaceAndPath("minecraft", "chests/bastion_hoglin_stable")
     };
 
+    public static final float ARTIFACT_CHANCE = 0.05f;
+    // These are rolled through chests/trial_chambers/reward and reward_ominous; counting them too would multiply the chance.
+    private static final Pattern NESTED_REWARD = Pattern.compile("chests/trial_chambers/reward(_ominous)?_(common|rare|unique)");
+
     public static void register() {
         LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
-            // The source is not checked on purpose: vanilla's own trade_rebalance pack counts as a data pack
-            // and replaces several of these tables, which would make Soulbound impossible to find.
-            if (isChestTable(key)) {
-                tableBuilder.withPool(createBookPool(registries, 0.15f, CHEST_ENCHANTMENTS));
-            }
-            if (key.identifier().equals(Identifier.fromNamespaceAndPath("minecraft", "chests/ancient_city"))) {
-                tableBuilder.withPool(createBookPool(registries, 0.05f, List.of(ModEnchantments.SOULBOUND)));
+            if (isArtifactChest(key, tableBuilder)) {
+                tableBuilder.withPool(createArtifactPool());
             }
 
             float angelRingChance = getAngelRingNetherChance(key);
@@ -61,6 +40,30 @@ public class ModLootTables {
                 tableBuilder.withPool(createAngelRingPool(angelRingChance));
             }
         });
+    }
+
+    /** Any structure chest, from the base game or another mod. */
+    private static boolean isArtifactChest(ResourceKey<LootTable> key, LootTable.Builder table) {
+        String path = key.identifier().getPath();
+        if (path.contains("dispenser") || NESTED_REWARD.matcher(path).matches()) {
+            return false;
+        }
+        if (path.startsWith("chests/")) {
+            return true;
+        }
+        return !key.identifier().getNamespace().equals("minecraft")
+                && ((LootTableBuilderAccessor) table).libri$getParamSet() == LootContextParamSets.CHEST;
+    }
+
+    private static LootPool.Builder createArtifactPool() {
+        LootPool.Builder pool = LootPool.lootPool()
+                .setRolls(Holder.direct(new ConstantValue(1)))
+                .when(LootItemRandomChanceCondition.randomChance(ARTIFACT_CHANCE));
+        for (Item artifact : ModArtifacts.artifacts()) {
+            // Flight is far stronger than the rest, so the Angel Ring stays ten times rarer.
+            pool.add(LootItem.lootTableItem(artifact).setWeight(artifact == ModArtifacts.ANGEL_RING ? 1 : 10));
+        }
+        return pool;
     }
 
     private static float getAngelRingNetherChance(ResourceKey<LootTable> key) {
@@ -83,51 +86,7 @@ public class ModLootTables {
         return LootPool.lootPool()
                 .setRolls(Holder.direct(new ConstantValue(1)))
                 .when(LootItemRandomChanceCondition.randomChance(chance))
-                .add(LootItem.lootTableItem(LibriMod.ANGEL_RING));
+                .add(LootItem.lootTableItem(ModArtifacts.ANGEL_RING));
     }
 
-    private static boolean isChestTable(ResourceKey<LootTable> key) {
-        for (Identifier id : CHEST_TABLES) {
-            if (key.identifier().equals(id)) return true;
-        }
-        return false;
-    }
-
-    private static final List<ResourceKey<Enchantment>> CHEST_ENCHANTMENTS = List.of(
-            ModEnchantments.ETERNITY,
-            ModEnchantments.TELEKINESIS,
-            ModEnchantments.PHOENIX,
-            ModEnchantments.SACRIFICE,
-            ModEnchantments.SWIFT_STRIKE,
-            ModEnchantments.SMELTING_SPEED,
-            ModEnchantments.FUEL_EFFICIENCY,
-            ModEnchantments.SMELTING_TOUCH,
-            ModEnchantments.KILN_TOUCH,
-            ModEnchantments.HUSH,
-            ModEnchantments.SIFTING,
-            ModEnchantments.RESONANCE,
-            ModEnchantments.TROPHY,
-            ModEnchantments.PARALYSIS,
-            ModEnchantments.CRUSHER,
-            ModEnchantments.LUMBERJACK,
-            ModEnchantments.SNOW_WALKER,
-            ModEnchantments.NIGHT_VISION,
-            ModEnchantments.LAVA_WALKER,
-            ModEnchantments.WISDOM
-    );
-
-    private static LootPool.Builder createBookPool(HolderLookup.Provider registries, float chance, List<ResourceKey<Enchantment>> keys) {
-        HolderLookup.RegistryLookup<Enchantment> registry = registries.lookupOrThrow(Registries.ENCHANTMENT);
-        List<Holder.Reference<Enchantment>> options = keys.stream().map(registry::getOrThrow).toList();
-
-        // Start from a plain book: the function turns it into an enchanted one. An enchanted book as
-        // input fails the compatibility check for every enchantment and stays empty.
-        return LootPool.lootPool()
-                .setRolls(Holder.direct(new ConstantValue(1)))
-                .when(LootItemRandomChanceCondition.randomChance(chance))
-                .add(LootItem.lootTableItem(Items.BOOK))
-                .apply(EnchantRandomlyFunction.randomEnchantment()
-                        .withOneOf(HolderSet.direct(options))
-                        .allowingIncompatibleEnchantments());
-    }
 }

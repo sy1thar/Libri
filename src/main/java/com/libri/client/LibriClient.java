@@ -1,6 +1,15 @@
 package com.libri.client;
 
+import com.libri.client.gui.AlchemyTableScreen;
+import com.libri.client.gui.ForgeCombineScreen;
+import com.libri.client.gui.ForgeDisenchantScreen;
+import com.libri.client.gui.ForgeGemsScreen;
+import com.libri.client.gui.RuneAltarScreen;
+import com.libri.client.savage.SavageRenderer;
+import com.libri.item.ArtifactItem;
+import com.libri.item.BeltItem;
 import com.libri.LibriMod;
+import com.libri.menu.ModMenus;
 import com.libri.artifact.ArtifactHolder;
 import com.libri.client.gui.ArtifactsButton;
 import com.libri.client.gui.ArtifactsTabOverlay;
@@ -25,6 +34,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
@@ -55,6 +66,13 @@ public class LibriClient implements ClientModInitializer {
                 })
         );
 
+        MenuScreens.register(ModMenus.ALCHEMY_TABLE, AlchemyTableScreen::new);
+        MenuScreens.register(ModMenus.FORGE_COMBINE, ForgeCombineScreen::new);
+        MenuScreens.register(ModMenus.FORGE_DISENCHANT, ForgeDisenchantScreen::new);
+        MenuScreens.register(ModMenus.FORGE_GEMS, ForgeGemsScreen::new);
+        MenuScreens.register(ModMenus.RUNE_ALTAR, RuneAltarScreen::new);
+        SavageRenderer.register();
+
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (screen instanceof InventoryScreen inventoryScreen) {
                 if (ArtifactsTabOverlay.isOpen()) {
@@ -72,11 +90,16 @@ public class LibriClient implements ClientModInitializer {
         });
 
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
-            if (stack.is(LibriMod.ANGEL_RING)) {
-                addWrappedTooltip(lines, Component.translatable("item.libri.angel_ring.lore"),
-                        Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true), 155);
-                addWrappedTooltip(lines, Component.translatable("item.libri.angel_ring.desc"),
-                        Style.EMPTY.withColor(ChatFormatting.AQUA), 155);
+            if (stack.getItem() instanceof ArtifactItem artifact) {
+                lines.add(artifact.type().tooltip().copy().withStyle(ChatFormatting.DARK_GRAY));
+                addArtifactText(stack, lines);
+            } else if (stack.getItem() instanceof BeltItem) {
+                lines.add(Component.translatable("tooltip.libri.belt").withStyle(ChatFormatting.DARK_GRAY));
+                addArtifactText(stack, lines);
+            }
+
+            if (stack.is(LibriMod.ACHERONITE)) {
+                addArtifactText(stack, lines);
             }
 
             Set<String> added = new HashSet<>();
@@ -104,6 +127,14 @@ public class LibriClient implements ClientModInitializer {
             lines.add(Component.translatable("tooltip.libri.sharpness_damage", String.format("%.1f", totalDamage))
                     .withStyle(ChatFormatting.GRAY));
         });
+    }
+
+    private static void addArtifactText(ItemStack stack, List<Component> lines) {
+        String key = stack.getItem().getDescriptionId();
+        addWrappedTooltip(lines, Component.translatable(key + ".lore"),
+                Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true), 155);
+        addWrappedTooltip(lines, Component.translatable(key + ".desc"),
+                Style.EMPTY.withColor(ChatFormatting.AQUA), 155);
     }
 
     private static void addWrappedTooltip(List<Component> lines, Component text, Style style, int maxWidthPx) {

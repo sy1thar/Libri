@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:iron_ingot",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:gunpowder",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:obsidian",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:blast_protection",
+  "cost": 5
+}

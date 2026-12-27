@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:brick",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:magma_cream",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:smooth_stone",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "libri:kiln_touch",
+  "cost": 14
+}

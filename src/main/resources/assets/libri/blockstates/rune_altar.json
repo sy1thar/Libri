@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "libri:block/rune_altar"
+    },
+    "facing=east": {
+      "model": "libri:block/rune_altar",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "libri:block/rune_altar",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "libri:block/rune_altar",
+      "y": 270
+    }
+  }
+}

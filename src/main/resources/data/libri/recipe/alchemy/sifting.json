@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:flint",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:sand",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:iron_bars",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "libri:sifting",
+  "cost": 10
+}

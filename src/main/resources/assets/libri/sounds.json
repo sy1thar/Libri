@@ -1,0 +1,59 @@
+{
+  "entity.savage.idle": {
+    "subtitle": "subtitles.libri.savage.idle",
+    "sounds": [
+      "libri:savage/idle_1",
+      "libri:savage/idle_2",
+      "libri:savage/idle_3"
+    ]
+  },
+  "entity.savage.hurt": {
+    "subtitle": "subtitles.libri.savage.hurt",
+    "sounds": [
+      "libri:savage/hurt_1",
+      "libri:savage/hurt_2"
+    ]
+  },
+  "entity.savage.death": {
+    "subtitle": "subtitles.libri.savage.death",
+    "sounds": [
+      "libri:savage/death"
+    ]
+  },
+  "entity.savage.roar": {
+    "subtitle": "subtitles.libri.savage.roar",
+    "sounds": [
+      "libri:savage/roar_2_mild"
+    ]
+  },
+  "entity.savage.attack": {
+    "subtitle": "subtitles.libri.savage.attack",
+    "sounds": [
+      "libri:savage/attack"
+    ]
+  },
+  "entity.savage.hit": {
+    "subtitle": "subtitles.libri.savage.hit",
+    "sounds": [
+      "libri:savage/hit"
+    ]
+  },
+  "entity.savage.slash": {
+    "subtitle": "subtitles.libri.savage.slash",
+    "sounds": [
+      "libri:savage/slash"
+    ]
+  },
+  "entity.savage.bash": {
+    "subtitle": "subtitles.libri.savage.bash",
+    "sounds": [
+      "libri:savage/bash"
+    ]
+  },
+  "entity.savage.fall": {
+    "subtitle": "subtitles.libri.savage.fall",
+    "sounds": [
+      "libri:savage/fall"
+    ]
+  }
+}

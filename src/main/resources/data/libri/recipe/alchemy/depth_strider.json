@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:prismarine_shard",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:kelp",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:leather",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:depth_strider",
+  "cost": 6
+}

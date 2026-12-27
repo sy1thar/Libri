@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:white_wool",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:slime_ball",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:diamond",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "minecraft:silk_touch",
+  "cost": 15
+}

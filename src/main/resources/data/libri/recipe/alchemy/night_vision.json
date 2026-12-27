@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:golden_carrot",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:glowstone_dust",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:spider_eye",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "libri:night_vision",
+  "cost": 12
+}

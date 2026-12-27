@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:blue_ice",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:snowball",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:leather",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "minecraft:frost_walker",
+  "cost": 10
+}

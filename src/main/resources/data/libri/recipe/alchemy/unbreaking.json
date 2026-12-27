@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:iron_ingot",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:obsidian",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:unbreaking",
+  "cost": 6
+}

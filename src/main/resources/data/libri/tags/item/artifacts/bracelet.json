@@ -1,4 +1,8 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "libri:titan_bracelet",
+    "libri:thunder_bracelet",
+    "libri:miner_bracelet"
+  ]
 }

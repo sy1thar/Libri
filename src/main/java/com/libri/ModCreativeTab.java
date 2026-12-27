@@ -1,6 +1,10 @@
 package com.libri;
 
+import com.libri.artifact.ModArtifacts;
 import com.libri.enchantment.ModEnchantmentHelper;
+import com.libri.meteorite.ModMeteorite;
+import com.libri.savage.ModSavages;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import com.libri.enchantment.ModEnchantments;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.HolderLookup;
@@ -16,8 +20,18 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 public class ModCreativeTab {
+    private static CreativeModeTab tab;
+
+    public static boolean isLibriTab(CreativeModeTab other) {
+        return other == tab;
+    }
+
     public static void register() {
-        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
+        CreativeModeTabEvents.MODIFY_OUTPUT_ALL.register((other, entries) -> {
+            entries.getDisplayStacks().removeIf(stack -> stack.is(Items.ENCHANTING_TABLE));
+            entries.getSearchTabStacks().removeIf(stack -> stack.is(Items.ENCHANTING_TABLE));
+        });
+        tab = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
                 Identifier.fromNamespaceAndPath("libri", "main"),
                 FabricCreativeModeTab.builder()
                         .icon(() -> {
@@ -26,6 +40,7 @@ public class ModCreativeTab {
                             return iconStack;
                         })
                         .title(Component.translatable("itemGroup.libri"))
+                        .backgroundTexture(Identifier.fromNamespaceAndPath("libri", "textures/gui/creative_tab.png"))
                         .displayItems((context, entries) -> {
                             context.holders().lookup(Registries.ENCHANTMENT).ifPresent(registry -> {
                                 addEnchantedBook(entries, registry, ModEnchantments.ETERNITY);
@@ -52,7 +67,13 @@ public class ModCreativeTab {
                             });
                             entries.accept(LibriMod.ALCHEMY_TABLE_ITEM);
                             entries.accept(LibriMod.FORGE_ITEM);
-                            entries.accept(LibriMod.ANGEL_RING);
+                            entries.accept(LibriMod.RUNE_ALTAR_ITEM);
+                            entries.accept(LibriMod.ACHERONITE);
+                            entries.accept(ModMeteorite.METEORITE_ITEM);
+                            entries.accept(ModMeteorite.CRYSTAL_ITEM);
+                            ModSavages.SPAWN_EGGS.values().forEach(entries::accept);
+                            ModArtifacts.artifacts().forEach(entries::accept);
+                            ModArtifacts.belts().forEach(entries::accept);
                         })
                         .build()
         );

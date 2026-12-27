@@ -1,7 +1,10 @@
 {
-    "replace": false,
-    "values": [
-        "libri:cooled_obsidian",
-        "libri:forge"
-    ]
+  "replace": false,
+  "values": [
+    "libri:cooled_obsidian",
+    "libri:forge",
+    "libri:rune_altar",
+    "libri:meteorite",
+    "libri:meteor_crystal"
+  ]
 }

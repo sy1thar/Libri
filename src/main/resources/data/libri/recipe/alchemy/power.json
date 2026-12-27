@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:bow",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:flint",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:string",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:power",
+  "cost": 5
+}

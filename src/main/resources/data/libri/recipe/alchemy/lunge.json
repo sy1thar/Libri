@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:iron_spear",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:sugar",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:feather",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:lunge",
+  "cost": 5
+}

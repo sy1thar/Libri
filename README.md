@@ -16,10 +16,12 @@
 
 ### ✨ Features
 
-- **📕 Custom Libri Enchanted Books:** All Libri enchantments feature their own distinctive book textures, glowing gold tooltip titles, and full compatibility with **JEI**, **REI**, and **EMI**.
+- **📕 Custom Libri Enchanted Books:** All Libri enchantments feature their own distinctive book textures, glowing gold tooltip titles, and every alchemy recipe is shown in **JEI**, **REI** and **Reliable Recipe Viewer**.
 - **🪄 Balanced Disenchantment:** Place an enchanted item and a regular book into a **Grindstone** to safely extract enchantments into an enchanted book.
 - **🛠️ Anvil & Level Control:** Completely remove or adjust the vanilla anvil level cap ("Too Expensive!").
-- **⚙️ Deep Customization & Per-World Configs:** Choose between vanilla caps or extended maximum enchantment levels (from `1` up to `255`) independently for vanilla and mod enchantments, and save separate settings per world (`serverconfig/libri.json`).
+- **☄️ The Meteorite:** One meteorite lies 1,700–3,500 blocks from the centre of every world. Its infection turns the living into savages that hunt in groups.
+- **⬆️ Unlimited Levels:** The Rune Altar raises the level of a book for acheronite and experience, for as long as you can pay (the game stores up to `255`).
+- **⚙️ Per-World Configs:** Save separate settings per world (`serverconfig/libri.json`).
 - **🖥️ Universal Compatibility:** Fully friendly for both singleplayer worlds and multiplayer servers.
 - **🎨 In-Game Config:** Seamlessly integrated with ModMenu and Cloth Config for real-time adjustments.
 
@@ -62,6 +64,55 @@
 | **Night Vision** | `I` | Grants permanent Night Vision while wearing the enchanted helmet. |
 | **Lava Walker** | `II` | Turns lava beneath your feet into temporary Cooled Obsidian and grants immunity to magma/campfire stepping damage. |
 
+### 💍 Artifacts, Belts and Workstations
+
+Artifacts are worn in a panel next to the inventory (ring, necklace, pendant, bracelet, charm). Any structure chest, including chests of other mods, has a 5% chance to hold one.
+
+| Artifact | Effect |
+| :--- | :--- |
+| **Angel Ring** | When worn: flight and no fall damage. |
+| **Salamander Ring** | Fire deals no damage, lava burns half as much. |
+| **Tide Ring** | Breathe underwater and swim fast. |
+| **Blood Ring** | 10% of melee damage dealt returns as health. |
+| **Dragon Necklace** | +15% damage, dragon breath does no harm. |
+| **Wolf Pack Necklace** | +10% speed. Your wolves nearby hit 30% harder. |
+| **Phoenix Pendant** | Once every 10 minutes saves you from death, leaving 4 hearts and fire resistance. |
+| **Moon Pendant** | Grants Night Vision and Speed I at night. |
+| **Guiding Star Pendant** | Pulls items and experience from 6 blocks away. Sneak to pause. |
+| **Titan Bracelet** | +4 hearts, half the knockback. |
+| **Thunder Bracelet** | Every fifth hit strikes the target with lightning. Lightning does not harm you. |
+| **Miner Bracelet** | Blocks break 25% faster. |
+| **Lucky Clover** | Luck I, 20% chance of double loot from mobs. |
+| **Eye of the Abyss** | Sneak to see mobs within 16 blocks outlined. Immune to Darkness. |
+| **Alchemist's Hourglass** | Helpful potions last 50% longer. |
+
+Belts are not artifacts: they have a slot of their own and only open universal artifact slots. Each one is crafted from the previous one.
+
+| Belt | Effect |
+| :--- | :--- |
+| **Wanderer Belt** | +5 artifact slots. |
+| **Guard Belt** | +10 artifact slots. |
+| **Keeper Belt** | +15 artifact slots. |
+
+- **Forge:** combines items like an anvil (without wearing out), removes enchantments like a grindstone, and has a tab prepared for future gems.
+- **Alchemy Table:** the only source of enchantments. A book, four ingredients and experience levels make a level I book; there is a recipe for each of the 21 Libri and 43 vanilla enchantments.
+- **Rune Altar:** raises an enchanted book by one level. Put in a book with a single enchantment and acheronite, and pay with experience. Enchantments that have only level I cannot be raised. The anvil and the forge keep high levels but no longer raise them.
+- **No other sources:** the enchanting table is removed, and chests, fishing, bartering, mobs and villagers no longer give enchantments. Villagers still sell the gear itself.
+
+| Rune Altar step | Acheronite | Levels |
+| :--- | :---: | :---: |
+| I → II | 2 | 2 |
+| II → III | 5 | 6 |
+| III → IV | 9 | 10 |
+| IV → V | 14 | 14 |
+| V → VI | 20 | 20 |
+| IX → X | 54 | 50 |
+| far beyond X | 64 | 100 |
+
+### ☄️ Infected Savages
+
+Clubbers, swordsmen, shieldbearers and runts appear in groups of at least 7. The closer the meteorite, the larger the groups (20–24 beside it) and the more often they come. Far away they appear only at night, within 1,000 blocks of the meteorite at any time. A shield stops most of the damage from the front, so go around it. Savages drop **acheronite**, and meteor crystals contain it too. `/locate structure libri:meteorite` shows the way.
+
 ### 📦 Requirements & Dependencies
 
 To run **Libri**, ensure you have the following installed:
@@ -73,7 +124,7 @@ To run **Libri**, ensure you have the following installed:
   * [Cloth Config API](https://modrinth.com/mod/cloth-config) (matching your Minecraft version)
 * **Optional (Recommended):**
   * [ModMenu](https://modrinth.com/mod/modmenu) *(for accessing the in-game configuration screen)*
-  * [JEI](https://modrinth.com/mod/jei) / [REI](https://modrinth.com/mod/rei) / [EMI](https://modrinth.com/mod/emi) *(for recipe & enchanted book lookup)*
+  * [JEI](https://modrinth.com/mod/jei) / [REI](https://modrinth.com/mod/rei) / [RRV](https://modrinth.com/mod/rrv) *(for recipe & enchanted book lookup)*
 
 ---
 
@@ -84,10 +135,12 @@ To run **Libri**, ensure you have the following installed:
 
 ### ✨ Особенности
 
-- **📕 Уникальные книги зачарований Libri:** Все чары мода имеют собственные текстуры книг, золотое свечение названий и полную поддержку **JEI**, **REI** и **EMI**.
+- **📕 Уникальные книги зачарований Libri:** Все чары мода имеют собственные текстуры книг, золотое свечение названий и все рецепты алхимического стола видны в **JEI**, **REI** и **Reliable Recipe Viewer**.
 - **🪄 Сбалансированное снятие чар:** Положите зачарованный предмет и обычную книгу в **точило (Grindstone)**, чтобы безопасно перенести зачарования в книгу.
 - **🛠️ Контроль наковальни:** Полное отключение или настройка стандартного лимита уровней наковальни («Слишком дорого!»).
-- **⚙️ Глубокая настройка и по-мировые конфиги:** Возможность раздельно выбирать ванильные лимиты или кастомные уровни (`1–255`) для ванильных и модовых чар, а также сохранять отдельные настройки для каждого мира (`serverconfig/libri.json`).
+- **☄️ Метеорит:** в каждом мире на расстоянии 1700–3500 блоков от центра лежит один метеорит. Его зараза превращает живых в дикарей, которые охотятся группами.
+- **⬆️ Уровни без предела:** рунный алтарь поднимает уровень книги за ахеронит и опыт, пока хватает ресурсов (игра хранит до `255`).
+- **⚙️ Настройки для каждого мира:** отдельные настройки сохраняются в `serverconfig/libri.json`.
 - **🎨 Внутриигровое меню:** Полная интеграция с ModMenu и Cloth Config для удобного изменения настроек прямо в игре.
 
 ### 🔮 Зачарования (21 уникальное зачарование)
@@ -129,6 +182,55 @@ To run **Libri**, ensure you have the following installed:
 | **Night Vision (Ночное зрение)** | `I` | Даёт постоянное ночное зрение, пока надет зачарованный шлем. |
 | **Lava Walker (Лавоход)** | `II` | Замораживает лаву под ногами во временный остывший обсидиан и защищает от ожогов при ходьбе по магме. |
 
+### 💍 Артефакты, пояса и рабочие блоки
+
+Артефакты надеваются в панели рядом с инвентарём (кольцо, ожерелье, кулон, браслет, талисман). В любом сундуке структуры, в том числе из других модов, артефакт лежит с шансом 5%.
+
+| Артефакт | Эффект |
+| :--- | :--- |
+| **Кольцо ангела** | При ношении: полёт и отсутствие урона от падения. |
+| **Кольцо саламандры** | Огонь не наносит урона, лава жжёт вдвое слабее. |
+| **Кольцо приливов** | Дыхание под водой и быстрое плавание. |
+| **Кольцо крови** | 10% урона в ближнем бою возвращается здоровьем. |
+| **Ожерелье дракона** | +15% урона, дыхание дракона не вредит. |
+| **Ожерелье волчьей стаи** | +10% скорости. Твои волки рядом бьют на 30% сильнее. |
+| **Кулон феникса** | Раз в 10 минут спасает от смерти: оставляет 4 сердца и защиту от огня. |
+| **Лунный кулон** | Ночью даёт ночное зрение и Скорость I. |
+| **Кулон путеводной звезды** | Притягивает предметы и опыт в радиусе 6 блоков. Присядь, чтобы остановить. |
+| **Браслет титана** | +4 сердца, отбрасывание вдвое слабее. |
+| **Браслет громовержца** | Каждый пятый удар бьёт цель молнией. Тебе молнии не вредят. |
+| **Браслет рудокопа** | Блоки ломаются на 25% быстрее. |
+| **Клевер удачи** | Удача I, шанс 20% на двойную добычу с мобов. |
+| **Око бездны** | Присядь, и мобы в радиусе 16 блоков подсветятся. Эффект «Тьма» не действует. |
+| **Песочные часы алхимика** | Полезные зелья действуют на 50% дольше. |
+
+Пояс не артефакт: у него отдельный слот, и он только открывает универсальные слоты под артефакты. Каждый следующий пояс крафтится из предыдущего.
+
+| Пояс | Эффект |
+| :--- | :--- |
+| **Пояс странника** | +5 мест под артефакты. |
+| **Пояс стража** | +10 мест под артефакты. |
+| **Пояс хранителя** | +15 мест под артефакты. |
+
+- **Кузня:** объединяет предметы как наковальня (но не изнашивается), снимает чары как точило; вкладка самоцветов подготовлена на будущее.
+- **Алхимический стол:** единственный источник зачарований. Книга, четыре ингредиента и уровни опыта дают книгу I уровня; рецепт есть у каждого из 21 зачарования Libri и 43 ванильных.
+- **Рунный алтарь:** поднимает уровень зачарованной книги на один. Нужны книга с одним зачарованием, ахеронит и опыт. Чары, у которых есть только I уровень, не повышаются. Наковальня и кузня сохраняют высокие уровни, но сами их больше не поднимают.
+- **Других источников нет:** стол зачарований убран, а сундуки, рыбалка, обмен с пиглинами, мобы и жители больше не дают чар. Само снаряжение жители продают.
+
+| Шаг на алтаре | Ахеронит | Уровни опыта |
+| :--- | :---: | :---: |
+| I → II | 2 | 2 |
+| II → III | 5 | 6 |
+| III → IV | 9 | 10 |
+| IV → V | 14 | 14 |
+| V → VI | 20 | 20 |
+| IX → X | 54 | 50 |
+| далеко за X | 64 | 100 |
+
+### ☄️ Заражённые дикари
+
+Дубинщики, мечники, щитоносцы и мелкие появляются группами не меньше 7. Чем ближе метеорит, тем больше группы (рядом с ним 20–24) и тем чаще они приходят. Вдали они появляются только ночью, ближе 1000 блоков от метеорита в любое время. Щит гасит большую часть урона спереди, поэтому щитоносца лучше обходить. Из дикарей выпадает **ахеронит**, он же есть в метеоритных кристаллах. Дорогу покажет `/locate structure libri:meteorite`.
+
 ### 📦 Требования и зависимости
 
 Для работы мода **Libri** убедитесь, что у вас установлено следующее:
@@ -140,7 +242,7 @@ To run **Libri**, ensure you have the following installed:
   * [Cloth Config API](https://modrinth.com/mod/cloth-config) (под вашу версию Minecraft)
 * **Опционально (Рекомендуется):**
   * [ModMenu](https://modrinth.com/mod/modmenu) *(для доступа к экрану конфигурации внутри игры)*
-  * [JEI](https://modrinth.com/mod/jei) / [REI](https://modrinth.com/mod/rei) / [EMI](https://modrinth.com/mod/emi) *(для поиска рецептов и просмотра зачарованных книг)*
+  * [JEI](https://modrinth.com/mod/jei) / [REI](https://modrinth.com/mod/rei) / [RRV](https://modrinth.com/mod/rrv) *(для поиска рецептов и просмотра зачарованных книг)*
 
 ---
 

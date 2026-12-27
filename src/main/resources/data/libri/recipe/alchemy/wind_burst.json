@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:breeze_rod",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:wind_charge",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:phantom_membrane",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "minecraft:wind_burst",
+  "cost": 10
+}

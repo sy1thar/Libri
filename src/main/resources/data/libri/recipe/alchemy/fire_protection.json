@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:iron_ingot",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:magma_cream",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:blaze_powder",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:fire_protection",
+  "cost": 5
+}

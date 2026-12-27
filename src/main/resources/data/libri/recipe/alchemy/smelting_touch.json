@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:blaze_rod",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:raw_iron",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:raw_gold",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "libri:smelting_touch",
+  "cost": 14
+}

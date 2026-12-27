@@ -1,6 +1,41 @@
 package com.libri.test;
 
 import com.libri.LibriMod;
+import com.libri.artifact.ArtifactCombat;
+import com.libri.artifact.ArtifactContainer;
+import com.libri.artifact.ArtifactEffects;
+import com.libri.artifact.ArtifactHolder;
+import com.libri.artifact.ArtifactSlotType;
+import com.libri.artifact.ModArtifacts;
+import com.libri.menu.AlchemyTableMenu;
+import com.libri.menu.ForgeCombineMenu;
+import com.libri.menu.ForgeDisenchantMenu;
+import com.libri.menu.ForgeGemsMenu;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.item.trading.MerchantOffers;
+import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.item.trading.ItemCost;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.Difficulty;
+import com.libri.menu.RuneAltarMenu;
+import com.libri.savage.InfectedSavage;
+import com.libri.savage.ModSavages;
+import com.libri.savage.SavageGroups;
+import com.libri.savage.SavageKind;
+import com.libri.recipe.AlchemyRecipe;
 import com.libri.config.ModConfig;
 import com.libri.enchantment.ModEnchantmentHelper;
 import com.libri.enchantment.ModEnchantments;
@@ -172,10 +207,8 @@ public class LibriGameTests {
             Holder<Enchantment> holder = ench(h, key);
             String name = key.identifier().getPath();
             eq(h, max, holder.value().getMaxLevel(), name + " max level");
-            h.assertTrue(holder.is(EnchantmentTags.TRADEABLE), name + " must be tradeable");
             boolean treasure = holder.is(EnchantmentTags.TREASURE);
             h.assertTrue(treasure != holder.is(tag("non_treasure")), name + " must be either treasure or non-treasure");
-            h.assertTrue(treasure != holder.is(tag("in_enchanting_table")), name + " treasure must not be in the enchanting table");
         });
         h.succeed();
     }
@@ -189,36 +222,98 @@ public class LibriGameTests {
         h.succeed();
     }
 
+    private static boolean enchanted(ItemStack stack) {
+        return stack.isEnchanted() || stack.is(Items.ENCHANTED_BOOK);
+    }
+
     @GameTest
-    public void chestLoot(GameTestHelper h) {
-        int dungeon = 0;
-        Set<ResourceKey<Enchantment>> kinds = new HashSet<>();
-        int soulboundInDungeon = 0;
-        int soulboundInCity = 0;
-        for (int i = 0; i < 1500; i++) {
-            for (ItemStack stack : chest(h, "chests/simple_dungeon")) {
-                h.assertTrue(!stack.is(Items.ENCHANTED_BOOK) || !EnchantmentHelper.getEnchantmentsForCrafting(stack).isEmpty(), "empty enchanted book in a chest");
-                if (!ModEnchantmentHelper.hasModEnchantment(stack)) continue;
-                dungeon++;
-                EnchantmentHelper.getEnchantmentsForCrafting(stack).keySet().forEach(e -> e.unwrapKey().ifPresent(kinds::add));
-                if (ModEnchantmentHelper.getLevel(ModEnchantments.SOULBOUND, stack) > 0) soulboundInDungeon++;
-            }
-            for (ItemStack stack : chest(h, "chests/ancient_city")) {
-                if (stack.is(Items.ENCHANTED_BOOK) && ModEnchantmentHelper.getLevel(ModEnchantments.SOULBOUND, stack) > 0) soulboundInCity++;
+    public void lootHasNoEnchantments(GameTestHelper h) {
+        int books = 0;
+        for (String table : List.of("chests/simple_dungeon", "chests/ancient_city", "chests/end_city_treasure", "chests/stronghold_library",
+                "chests/bastion_treasure", "chests/trial_chambers/reward_ominous", "chests/woodland_mansion")) {
+            for (int i = 0; i < 300; i++) {
+                for (ItemStack stack : chest(h, table)) {
+                    h.assertTrue(!enchanted(stack), "enchanted " + stack + " in " + table);
+                    if (stack.is(Items.BOOK)) books++;
+                }
             }
         }
-        h.assertTrue(dungeon > 180, "dungeon chests must contain Libri books, got " + dungeon);
-        for (ResourceKey<Enchantment> key : MAX_LEVELS.keySet()) {
-            h.assertTrue(key == ModEnchantments.SOULBOUND || kinds.contains(key), "dungeons never contain " + key.identifier());
+        h.assertTrue(books > 0, "former enchanted books become plain ones");
+        var fishing = h.getLevel().getServer().reloadableRegistries().getLootTable(BuiltInLootTables.FISHING_TREASURE);
+        for (int i = 0; i < 500; i++) {
+            for (ItemStack stack : fishing.getRandomItems(new LootParams.Builder(h.getLevel())
+                    .withParameter(LootContextParams.ORIGIN, Vec3.ZERO).withParameter(LootContextParams.TOOL, new ItemStack(Items.FISHING_ROD))
+                    .create(LootContextParamSets.FISHING))) {
+                h.assertTrue(!enchanted(stack), "fished " + stack);
+            }
         }
-        eq(h, 0, soulboundInDungeon, "Soulbound books in dungeons");
-        h.assertTrue(soulboundInCity > 30, "ancient city must contain Soulbound, got " + soulboundInCity);
+        h.succeed();
+    }
+
+    @GameTest
+    public void mobsSpawnWithoutEnchantments(GameTestHelper h) {
+        var hard = new DifficultyInstance(Difficulty.HARD, 10_000_000L, 10_000_000L, 1.0f);
+        int armed = 0;
+        for (int i = 0; i < 200; i++) {
+            Mob skeleton = EntityTypes.SKELETON.create(h.getLevel(), EntitySpawnReason.NATURAL);
+            skeleton.finalizeSpawn(h.getLevel(), hard, EntitySpawnReason.NATURAL, null);
+            for (EquipmentSlot slot : EquipmentSlot.values()) {
+                ItemStack stack = skeleton.getItemBySlot(slot);
+                if (!stack.isEmpty()) armed++;
+                h.assertTrue(!stack.isEnchanted(), "a skeleton spawned with " + stack);
+            }
+        }
+        h.assertTrue(armed >= 200, "skeletons still carry bows");
+        h.succeed();
+    }
+
+    @GameTest
+    public void villagersSellNoEnchantments(GameTestHelper h) {
+        int gear = 0;
+        for (var profession : List.of(VillagerProfession.LIBRARIAN, VillagerProfession.ARMORER, VillagerProfession.WEAPONSMITH,
+                VillagerProfession.TOOLSMITH, VillagerProfession.FLETCHER, VillagerProfession.FISHERMAN)) {
+            for (int i = 0; i < 20; i++) {
+                Villager villager = h.spawn(EntityTypes.VILLAGER, CENTER);
+                var professions = h.getLevel().registryAccess().lookupOrThrow(Registries.VILLAGER_PROFESSION);
+                for (int level = 1; level <= 5; level++) {
+                    villager.setVillagerData(villager.getVillagerData().withProfession(professions.getOrThrow(profession)).withLevel(level));
+                    villager.setOffers(null);
+                    var offers = villager.getOffers();
+                    h.assertTrue(!offers.isEmpty(), profession.identifier() + " of level " + level + " must still trade");
+                    for (var offer : offers) {
+                        h.assertTrue(!enchanted(offer.getResult()), profession.identifier() + " sells " + offer.getResult());
+                        if (offer.getResult().is(Items.DIAMOND_CHESTPLATE) || offer.getResult().is(Items.DIAMOND_SWORD)) gear++;
+                    }
+                }
+                // Trades saved before the change.
+                var old = new MerchantOffers();
+                old.add(new MerchantOffer(new ItemCost(Items.EMERALD), with(h, Items.ENCHANTED_BOOK, Enchantments.MENDING, 1), 1, 1, 1));
+                old.add(new MerchantOffer(new ItemCost(Items.EMERALD), with(h, Items.IRON_SWORD, Enchantments.SHARPNESS, 1), 1, 1, 1));
+                villager.setOffers(old);
+                eq(h, 1, villager.getOffers().size(), "old book offers disappear");
+                h.assertTrue(!villager.getOffers().getFirst().getResult().isEnchanted(), "old gear offers lose enchantments");
+                villager.discard();
+            }
+        }
+        h.assertTrue(gear > 0, "diamond gear is still sold");
+        h.succeed();
+    }
+
+    @GameTest
+    public void enchantingTableIsRemoved(GameTestHelper h) {
+        var key = ResourceKey.create(Registries.RECIPE, Identifier.withDefaultNamespace("enchanting_table"));
+        h.assertTrue(h.getLevel().getServer().getRecipeManager().byKey(key).isEmpty(), "the table must not be craftable");
+        h.setBlock(CENTER, Blocks.ENCHANTING_TABLE);
+        ServerPlayer player = player(h, ItemStack.EMPTY);
+        BlockPos pos = h.absolutePos(CENTER);
+        h.getLevel().getBlockState(pos).useWithoutItem(h.getLevel(), player, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+        h.assertTrue(player.containerMenu == player.inventoryMenu, "an old table must not open");
         h.succeed();
     }
 
     private static List<ItemStack> chest(GameTestHelper h, String table) {
         LootTable loot = h.getLevel().getServer().reloadableRegistries()
-                .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace(table)));
+                .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, Identifier.parse(table)));
         return loot.getRandomItems(new LootParams.Builder(h.getLevel())
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(h.absolutePos(CENTER))).create(LootContextParamSets.CHEST));
     }
@@ -639,14 +734,531 @@ public class LibriGameTests {
     }
 
     @GameTest
-    public void angelRingIsFoundOnlyInNetherChests(GameTestHelper h) {
+    public void artifactsAreFoundInAnyChest(GameTestHelper h) {
+        for (String table : List.of("minecraft:chests/village/village_plains_house", "minecraft:chests/simple_dungeon",
+                "minecraft:chests/shipwreck_supply", "minecraft:chests/trial_chambers/reward", "othermod:treasure/crate")) {
+            int found = 0;
+            for (int i = 0; i < 3000; i++) {
+                found += (int) chest(h, table).stream().filter(ArtifactSlotType::isArtifact).count();
+            }
+            // 5% of 3000 is 150; six standard deviations are about 72.
+            h.assertTrue(found > 78 && found < 222, "artifacts in 3000 chests of " + table + ": " + found);
+        }
         int bastion = 0;
         int dungeon = 0;
-        for (int i = 0; i < 1500; i++) {
-            bastion += (int) chest(h, "chests/bastion_treasure").stream().filter(s -> s.is(LibriMod.ANGEL_RING)).count();
-            dungeon += (int) chest(h, "chests/simple_dungeon").stream().filter(s -> s.is(LibriMod.ANGEL_RING)).count();
+        for (int i = 0; i < 3000; i++) {
+            bastion += (int) chest(h, "chests/bastion_treasure").stream().filter(s -> s.is(ModArtifacts.ANGEL_RING)).count();
+            dungeon += (int) chest(h, "chests/simple_dungeon").stream().filter(s -> s.is(ModArtifacts.ANGEL_RING)).count();
         }
-        h.assertTrue(bastion > 25 && dungeon == 0, "Angel Rings: bastion " + bastion + ", dungeon " + dungeon);
+        h.assertTrue(bastion > 60 && dungeon < 12, "Angel Rings: bastion " + bastion + ", dungeon " + dungeon);
         h.succeed();
+    }
+
+    /** A player that, unlike FakePlayer, can be hurt. */
+    private static ServerPlayer mortal(GameTestHelper h, Item... worn) {
+        ServerPlayer player = new FakePlayer(h.getLevel(), new GameProfile(UUID.randomUUID(), "libri_mortal")) {
+            @Override
+            public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
+                return false;
+            }
+        };
+        Vec3 pos = Vec3.atBottomCenterOf(h.absolutePos(CENTER));
+        player.setPos(pos.x, pos.y, pos.z);
+        player.setGameMode(GameType.SURVIVAL);
+        for (Item item : worn) wear(player, item);
+        ArtifactEffects.refresh(player);
+        return player;
+    }
+
+    private static ArtifactContainer artifacts(ServerPlayer player) {
+        return ((ArtifactHolder) player).libri$getArtifacts();
+    }
+
+    private static void wear(ServerPlayer player, Item item) {
+        int slot = artifacts(player).findFreeSlot(new ItemStack(item));
+        if (slot < 0) throw new IllegalStateException("no slot for " + item);
+        artifacts(player).setItem(slot, new ItemStack(item));
+    }
+
+    private static float hurt(ServerPlayer player, DamageSource source, float amount) {
+        player.setHealth(player.getMaxHealth());
+        player.damageCooldownTime = 0;
+        float before = player.getHealth();
+        player.hurtServer(player.level(), source, amount);
+        return before - player.getHealth();
+    }
+
+    @GameTest
+    public void beltsOnlyAddSlots(GameTestHelper h) {
+        h.assertTrue(ModArtifacts.artifacts().size() == 15 && ModArtifacts.belts().size() == 3, "15 artifacts and 3 belts");
+        for (Item belt : ModArtifacts.belts()) {
+            h.assertTrue(!ArtifactSlotType.isArtifact(new ItemStack(belt)), "a belt is not an artifact");
+        }
+        ServerPlayer player = player(h, ItemStack.EMPTY);
+        ArtifactContainer worn = artifacts(player);
+        int free = ArtifactContainer.BASE_SLOTS;
+        h.assertTrue(!worn.canPlaceItem(free, new ItemStack(ModArtifacts.TIDE_RING)), "without a belt only the typed slots are open");
+        int[] expected = {5, 10, 15};
+        for (int i = 0; i < 3; i++) {
+            worn.setItem(ArtifactSlotType.BELT.index(), new ItemStack(ModArtifacts.belts().get(i)));
+            eq(h, expected[i], worn.extraSlots(), "slots of belt " + (i + 1));
+            h.assertTrue(worn.isOpen(free + expected[i] - 1) && !worn.isOpen(free + expected[i]), "exactly these slots are open");
+        }
+        h.assertTrue(!worn.canPlaceItem(free, new ItemStack(ModArtifacts.WANDERER_BELT)), "belts do not fit universal slots");
+        h.assertTrue(!worn.canPlaceItem(free, new ItemStack(Items.DIAMOND)), "other items do not fit");
+        for (Item artifact : ModArtifacts.artifacts()) wear(player, artifact);
+
+        // A smaller belt keeps what still fits and returns the rest.
+        worn.setItem(ArtifactSlotType.BELT.index(), new ItemStack(ModArtifacts.WANDERER_BELT));
+        List<ItemStack> returned = worn.takeOutOfClosedSlots();
+        eq(h, 5, returned.size(), "15 artifacts, 10 places left");
+        for (Item artifact : ModArtifacts.artifacts()) {
+            h.assertTrue(worn.hasItem(artifact) || returned.stream().anyMatch(s -> s.is(artifact)), artifact + " must not vanish");
+        }
+        h.succeed();
+    }
+
+    @GameTest
+    public void artifactsProtectFromDamage(GameTestHelper h) {
+        var sources = h.getLevel().damageSources();
+        ServerPlayer plain = mortal(h);
+        near(h, 4, hurt(plain, sources.onFire(), 4), "fire hurts without artifacts");
+        near(h, 4, hurt(plain, sources.lava(), 4), "lava hurts without artifacts");
+        ServerPlayer salamander = mortal(h, ModArtifacts.SALAMANDER_RING);
+        near(h, 0, hurt(salamander, sources.onFire(), 4), "Salamander Ring: fire");
+        near(h, 2, hurt(salamander, sources.lava(), 4), "Salamander Ring: lava");
+        near(h, 4, hurt(plain, sources.lightningBolt(), 4), "lightning hurts without artifacts");
+        near(h, 0, hurt(mortal(h, ModArtifacts.THUNDER_BRACELET), sources.lightningBolt(), 4), "Thunder Bracelet: lightning");
+
+        ServerPlayer phoenix = mortal(h, ModArtifacts.PHOENIX_PENDANT);
+        phoenix.hurtServer(h.getLevel(), sources.magic(), 100);
+        near(h, 8, phoenix.getHealth(), "Phoenix Pendant saves once");
+        h.assertTrue(phoenix.hasEffect(MobEffects.FIRE_RESISTANCE), "and grants fire resistance");
+        phoenix.damageCooldownTime = 0;
+        h.assertTrue(((ArtifactHolder) phoenix).libri$getPhoenixReadyAt() == h.getLevel().getGameTime() + ArtifactCombat.PHOENIX_COOLDOWN, "cooldown is 10 minutes");
+        h.assertTrue(!ServerLivingEntityEvents.ALLOW_DEATH.invoker().allowDeath(mortal(h, ModArtifacts.PHOENIX_PENDANT), sources.magic(), 1), "a fresh pendant works");
+        h.assertTrue(ServerLivingEntityEvents.ALLOW_DEATH.invoker().allowDeath(phoenix, sources.magic(), 1), "a used one does not");
+        h.succeed();
+    }
+
+    @GameTest
+    public void artifactsChangeCombat(GameTestHelper h) {
+        near(h, 10, attack(h, mortal(h), 10), "plain hit");
+        near(h, 11.5f, attack(h, mortal(h, ModArtifacts.DRAGON_NECKLACE), 10), "Dragon Necklace");
+        ServerPlayer vampire = mortal(h, ModArtifacts.BLOOD_RING);
+        vampire.setHealth(5);
+        attack(h, vampire, 10);
+        near(h, 6, vampire.getHealth(), "Blood Ring heals 10%");
+
+        ServerPlayer thunder = mortal(h, ModArtifacts.THUNDER_BRACELET);
+        for (int i = 1; i <= 10; i++) {
+            near(h, i % 5 == 0 ? 15 : 10, attack(h, thunder, 10), "Thunder Bracelet, hit " + i);
+        }
+
+        for (Item necklace : List.of(Items.AIR, ModArtifacts.WOLF_NECKLACE)) {
+            ServerPlayer owner = necklace == Items.AIR ? mortal(h) : mortal(h, necklace);
+            Wolf wolf = h.spawn(EntityTypes.WOLF, CENTER);
+            wolf.tame(owner);
+            LivingEntity target = h.spawn(EntityTypes.IRON_GOLEM, CENTER);
+            // Test players do not join the level, but the wolf looks its owner up there.
+            h.getLevel().players().add(owner);
+            float dealt = ArtifactCombat.modifyDamage(target, h.getLevel().damageSources().mobAttack(wolf), 10);
+            boolean found = wolf.getOwner() == owner;
+            h.getLevel().players().remove(owner);
+            h.assertTrue(found, "the wolf must know its owner");
+            near(h, necklace == Items.AIR ? 10 : 13, dealt, "wolf damage");
+        }
+        clear(h);
+        h.succeed();
+    }
+
+    private static float attack(GameTestHelper h, ServerPlayer attacker, float amount) {
+        LivingEntity golem = h.spawn(EntityTypes.IRON_GOLEM, CENTER);
+        float before = golem.getHealth();
+        golem.hurtServer(h.getLevel(), h.getLevel().damageSources().playerAttack(attacker), amount);
+        float dealt = before - golem.getHealth();
+        golem.discard();
+        return dealt;
+    }
+
+    @GameTest
+    public void artifactsGrantPassiveBonuses(GameTestHelper h) {
+        ServerPlayer player = mortal(h, ModArtifacts.TITAN_BRACELET, ModArtifacts.WOLF_NECKLACE, ModArtifacts.CLOVER_CHARM);
+        near(h, 28, player.getMaxHealth(), "Titan Bracelet health");
+        near(h, 0.5f, (float) player.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), "Titan Bracelet knockback");
+        near(h, 0.11f, (float) player.getAttributeValue(Attributes.MOVEMENT_SPEED), "Wolf Necklace speed");
+        near(h, 1, (float) player.getAttributeValue(Attributes.LUCK), "Lucky Clover luck");
+        near(h, 1.25f, (float) mortal(h, ModArtifacts.MINER_BRACELET).getAttributeValue(Attributes.BLOCK_BREAK_SPEED), "Miner Bracelet speed");
+        near(h, 1, (float) mortal(h, ModArtifacts.TIDE_RING).getAttributeValue(Attributes.WATER_MOVEMENT_EFFICIENCY), "Tide Ring swimming");
+        player.setHealth(28);
+        artifacts(player).clearContent();
+        ArtifactEffects.refresh(player);
+        near(h, 20, player.getHealth(), "taking the bracelet off removes the extra hearts");
+        near(h, 0.1f, (float) player.getAttributeValue(Attributes.MOVEMENT_SPEED), "and the speed");
+
+        ServerPlayer diver = mortal(h, ModArtifacts.TIDE_RING);
+        diver.setAirSupply(5);
+        ArtifactEffects.tick(diver);
+        eq(h, diver.getMaxAirSupply(), diver.getAirSupply(), "Tide Ring air");
+
+        ServerPlayer eye = mortal(h, ModArtifacts.ABYSS_EYE);
+        eye.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 200));
+        h.assertTrue(!eye.hasEffect(MobEffects.DARKNESS), "Eye of the Abyss ignores Darkness");
+
+        ServerPlayer alchemist = mortal(h, ModArtifacts.ALCHEMIST_HOURGLASS);
+        PotionContents.createItemStack(Items.POTION, Potions.SWIFTNESS).get(DataComponents.POTION_CONTENTS).applyToLivingEntity(alchemist, 1);
+        PotionContents.createItemStack(Items.POTION, Potions.POISON).get(DataComponents.POTION_CONTENTS).applyToLivingEntity(alchemist, 1);
+        eq(h, 5400, alchemist.getEffect(MobEffects.SPEED).getDuration(), "3 minutes of Swiftness become 4.5");
+        eq(h, 900, alchemist.getEffect(MobEffects.POISON).getDuration(), "harmful effects are not extended");
+
+        ServerPlayer moon = mortal(h, ModArtifacts.MOON_PENDANT);
+        ArtifactEffects.tick(moon);
+        eq(h, h.getLevel().isDarkOutside(), moon.hasEffect(MobEffects.NIGHT_VISION), "Moon Pendant works at night only");
+        h.succeed();
+    }
+
+    @GameTest
+    public void starPendantPullsItems(GameTestHelper h) {
+        ServerPlayer player = mortal(h, ModArtifacts.STAR_PENDANT);
+        Vec3 pos = player.position().add(4, 0, 0);
+        ItemEntity item = new ItemEntity(h.getLevel(), pos.x, pos.y, pos.z, new ItemStack(Items.DIAMOND), 0, 0, 0);
+        h.getLevel().addFreshEntity(item);
+        ArtifactEffects.tick(player);
+        h.assertTrue(item.getDeltaMovement().x < -0.3, "the item must fly to the player: " + item.getDeltaMovement());
+        item.setDeltaMovement(Vec3.ZERO);
+        player.setShiftKeyDown(true);
+        ArtifactEffects.tick(player);
+        h.assertTrue(item.getDeltaMovement().equals(Vec3.ZERO), "sneaking pauses the pendant");
+        clear(h);
+        h.succeed();
+    }
+
+    @GameTest
+    public void cloverDoublesLoot(GameTestHelper h) {
+        int plain = 0;
+        int lucky = 0;
+        for (int i = 0; i < 400; i++) {
+            plain += steaks(h, mortal(h));
+            lucky += steaks(h, mortal(h, ModArtifacts.CLOVER_CHARM));
+        }
+        double ratio = (double) lucky / plain;
+        h.assertTrue(ratio > 1.08 && ratio < 1.35, "loot with the clover: x" + ratio);
+        h.succeed();
+    }
+
+    private static int steaks(GameTestHelper h, ServerPlayer killer) {
+        LivingEntity cow = h.spawn(EntityTypes.COW, CENTER);
+        cow.hurtServer(h.getLevel(), h.getLevel().damageSources().playerAttack(killer), 1000);
+        int count = dropped(h, Items.BEEF);
+        clear(h);
+        return count;
+    }
+
+    // ---------- alchemy table and forge menus ----------
+
+    private static ContainerLevelAccess station(GameTestHelper h, Block block) {
+        h.setBlock(CENTER, block);
+        return ContainerLevelAccess.create(h.getLevel(), h.absolutePos(CENTER));
+    }
+
+    @GameTest
+    public void forgeCombinesLikeAnvil(GameTestHelper h) {
+        ServerPlayer player = player(h, ItemStack.EMPTY);
+        player.giveExperienceLevels(30);
+        AnvilMenu anvil = new AnvilMenu(1, player.getInventory(), ContainerLevelAccess.create(h.getLevel(), h.absolutePos(CENTER)));
+        ForgeCombineMenu forge = new ForgeCombineMenu(2, player.getInventory(), station(h, LibriMod.FORGE));
+        for (AnvilMenu menu : List.of(anvil, forge)) {
+            menu.getSlot(0).set(new ItemStack(Items.DIAMOND_SWORD));
+            menu.getSlot(1).set(with(h, Items.ENCHANTED_BOOK, Enchantments.SHARPNESS, 3));
+            menu.setItemName("Dawn");
+        }
+        eq(h, anvil.getCost(), forge.getCost(), "same price as the anvil");
+        h.assertTrue(ItemStack.matches(anvil.getSlot(2).getItem(), forge.getSlot(2).getItem()) && !forge.getSlot(2).getItem().isEmpty(), "same result as the anvil");
+        h.assertTrue(forge.stillValid(player) && !anvil.stillValid(player), "the forge menu belongs to the forge");
+        forge.getSlot(2).onTake(player, forge.getSlot(2).getItem());
+        h.assertTrue(forge.getSlot(0).getItem().isEmpty() && forge.getSlot(1).getItem().isEmpty(), "taking the result spends the inputs");
+        h.assertBlockPresent(LibriMod.FORGE, CENTER);
+        h.succeed();
+    }
+
+    @GameTest
+    public void forgeDisenchantsLikeGrindstone(GameTestHelper h) {
+        ServerPlayer player = player(h, ItemStack.EMPTY);
+        ForgeDisenchantMenu menu = new ForgeDisenchantMenu(1, player.getInventory(), station(h, LibriMod.FORGE));
+        h.assertTrue(menu.stillValid(player), "the menu belongs to the forge");
+        menu.getSlot(0).set(with(h, Items.DIAMOND_PICKAXE, Enchantments.EFFICIENCY, 4));
+        h.assertTrue(menu.getSlot(2).getItem().is(Items.DIAMOND_PICKAXE) && !menu.getSlot(2).getItem().isEnchanted(), "enchantments are removed");
+        menu.getSlot(1).set(new ItemStack(Items.BOOK));
+        h.assertTrue(menu.getSlot(2).getItem().is(Items.ENCHANTED_BOOK), "with a book the enchantment moves onto it");
+        h.succeed();
+    }
+
+    @GameTest
+    public void gemSocketsAcceptNothing(GameTestHelper h) {
+        ServerPlayer player = player(h, ItemStack.EMPTY);
+        ForgeGemsMenu menu = new ForgeGemsMenu(1, player.getInventory(), station(h, LibriMod.FORGE));
+        for (Item item : List.of(Items.EMERALD, Items.DIAMOND, Items.AMETHYST_SHARD, Items.DIAMOND_SWORD, ModArtifacts.TIDE_RING)) {
+            for (int slot = 1; slot <= 3; slot++) {
+                h.assertTrue(!menu.getSlot(slot).mayPlace(new ItemStack(item)), item + " must not fit a gem socket");
+            }
+        }
+        for (Item gear : List.of(Items.DIAMOND_SWORD, Items.IRON_PICKAXE, Items.BOW, Items.LEATHER_BOOTS, Items.SHIELD, Items.MACE)) {
+            h.assertTrue(menu.getSlot(0).mayPlace(new ItemStack(gear)), gear + " is gear");
+        }
+        for (Item other : List.of(Items.EMERALD, Items.BOOK, Items.STICK, Items.CARVED_PUMPKIN)) {
+            h.assertTrue(!menu.getSlot(0).mayPlace(new ItemStack(other)), other + " is not gear");
+        }
+        // Shift-click: gear goes in, an emerald stays.
+        player.getInventory().setItem(9, new ItemStack(Items.EMERALD, 5));
+        player.getInventory().setItem(10, new ItemStack(Items.DIAMOND_SWORD));
+        menu.quickMoveStack(player, 4);
+        menu.quickMoveStack(player, 5);
+        h.assertTrue(menu.getSlot(0).getItem().is(Items.DIAMOND_SWORD) && carried(player, Items.EMERALD) == 5, "shift-click");
+        menu.removed(player);
+        h.assertTrue(carried(player, Items.DIAMOND_SWORD) + dropped(h, Items.DIAMOND_SWORD) == 1, "closing returns the item");
+        clear(h);
+        h.succeed();
+    }
+
+    private static List<AlchemyRecipe> alchemyRecipes(GameTestHelper h) {
+        return h.getLevel().getServer().getRecipeManager().getRecipes().stream().map(RecipeHolder::value)
+                .filter(AlchemyRecipe.class::isInstance).map(AlchemyRecipe.class::cast).toList();
+    }
+
+    @GameTest
+    public void everyEnchantmentIsCraftable(GameTestHelper h) {
+        ServerPlayer player = player(h, ItemStack.EMPTY);
+        List<AlchemyRecipe> recipes = alchemyRecipes(h);
+        h.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements()
+                .filter(e -> List.of("minecraft", "libri").contains(e.key().identifier().getNamespace()))
+                .forEach(e -> eq(h, 1L, recipes.stream().filter(r -> r.enchantment().is(e.key())).count(), "recipes of " + e.key().identifier()));
+        eq(h, 64, recipes.size(), "recipe count");
+        for (AlchemyRecipe recipe : recipes) {
+            String name = recipe.enchantment().getRegisteredName();
+            AlchemyTableMenu menu = new AlchemyTableMenu(1, player.getInventory(), station(h, LibriMod.ALCHEMY_TABLE));
+            menu.getSlot(0).set(new ItemStack(Items.BOOK, 2));
+            for (int i = 0; i < 4; i++) {
+                // Reversed on purpose: the order must not matter.
+                var part = recipe.ingredients().get(3 - i);
+                ItemStack stack = new ItemStack(part.ingredient().items().findFirst().orElseThrow(), part.count());
+                h.assertTrue(stack.getCount() <= stack.getMaxStackSize(), name + " asks for more " + stack + " than fits a slot");
+                menu.getSlot(1 + i).set(stack);
+            }
+            ItemStack book = menu.getSlot(5).getItem();
+            h.assertTrue(book.is(Items.ENCHANTED_BOOK), name + " makes no book");
+            eq(h, 1, EnchantmentHelper.getEnchantmentsForCrafting(book).getLevel(recipe.enchantment()), name + " level");
+            eq(h, recipe.cost(), menu.cost(), name + " price");
+        }
+        h.succeed();
+    }
+
+    @GameTest
+    public void alchemyTableSpendsIngredientsAndLevels(GameTestHelper h) {
+        ServerPlayer player = player(h, ItemStack.EMPTY);
+        AlchemyTableMenu menu = new AlchemyTableMenu(1, player.getInventory(), station(h, LibriMod.ALCHEMY_TABLE));
+        h.assertTrue(menu.stillValid(player), "the menu belongs to the table");
+        h.assertTrue(!menu.getSlot(0).mayPlace(new ItemStack(Items.DIRT)) && !menu.getSlot(5).mayPlace(new ItemStack(Items.BOOK)), "slot rules");
+        menu.getSlot(0).set(new ItemStack(Items.BOOK, 3));
+        menu.getSlot(1).set(new ItemStack(Items.SLIME_BALL, 9));
+        menu.getSlot(2).set(new ItemStack(Items.STICK, 16));
+        menu.getSlot(3).set(new ItemStack(Items.PISTON, 2));
+        h.assertTrue(menu.getSlot(5).getItem().isEmpty(), "three ingredients are not enough");
+        menu.getSlot(4).set(new ItemStack(Items.LAPIS_LAZULI, 3));
+        h.assertTrue(menu.getSlot(5).getItem().isEmpty(), "too little lapis");
+        menu.getSlot(4).set(new ItemStack(Items.LAPIS_LAZULI, 12));
+        h.assertTrue(menu.getSlot(5).hasItem(), "Knockback");
+
+        player.setExperienceLevels(3);
+        h.assertTrue(!menu.getSlot(5).mayPickup(player), "4 levels are needed");
+        h.assertTrue(menu.quickMoveStack(player, 5).isEmpty(), "shift-click must not bypass the price");
+        player.setExperienceLevels(5);
+        menu.clicked(5, 0, ContainerInput.QUICK_MOVE, player);
+        eq(h, 1, carried(player, Items.ENCHANTED_BOOK), "5 levels pay for one book only");
+        eq(h, 1, player.experienceLevel, "levels left");
+        eq(h, 2, menu.getSlot(0).getItem().getCount(), "books left");
+        eq(h, 5, menu.getSlot(1).getItem().getCount(), "slime left");
+        eq(h, 8, menu.getSlot(2).getItem().getCount(), "sticks left");
+        eq(h, 1, menu.getSlot(3).getItem().getCount(), "pistons left");
+        eq(h, 8, menu.getSlot(4).getItem().getCount(), "lapis left");
+
+        player.setExperienceLevels(10);
+        menu.clicked(5, 0, ContainerInput.PICKUP, player);
+        h.assertTrue(menu.getCarried().is(Items.ENCHANTED_BOOK) && player.experienceLevel == 6, "a normal click works too");
+        h.assertTrue(menu.getSlot(5).getItem().isEmpty(), "nothing left to craft");
+        menu.removed(player);
+        eq(h, 4, carried(player, Items.LAPIS_LAZULI) + dropped(h, Items.LAPIS_LAZULI), "closing returns the rest");
+        clear(h);
+        h.succeed();
+    }
+
+    @GameTest
+    public void stationsAndBeltsAreCraftable(GameTestHelper h) {
+        for (String name : List.of("alchemy_table", "forge", "rune_altar", "wanderer_belt", "guard_belt", "keeper_belt")) {
+            var key = ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath("libri", name));
+            h.assertTrue(h.getLevel().getServer().getRecipeManager().byKey(key).isPresent(), "recipe of " + name);
+        }
+        h.succeed();
+    }
+
+    // ---------- savages, acheronite and the rune altar ----------
+
+    private static InfectedSavage savage(GameTestHelper h, SavageKind kind, double x, double z) {
+        InfectedSavage savage = ModSavages.TYPES.get(kind).create(h.getLevel(), EntitySpawnReason.EVENT);
+        Vec3 pos = h.absoluteVec(new Vec3(x, 2, z));
+        savage.snapTo(pos.x, pos.y, pos.z);
+        h.getLevel().addFreshEntity(savage);
+        return savage;
+    }
+
+    private static void floor(GameTestHelper h) {
+        for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) {
+            h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            if (x == 0 || z == 0 || x == 7 || z == 7) for (int y = 2; y < 5; y++) h.setBlock(new BlockPos(x, y, z), Blocks.GLASS);
+        }
+    }
+
+    @GameTest(maxTicks = 300)
+    public void savagesStrikeEachAtItsOwnTime(GameTestHelper h) {
+        floor(h);
+        LivingEntity victim = h.spawn(EntityTypes.IRON_GOLEM, new BlockPos(3, 2, 3));
+        ((Mob) victim).setNoAi(true);
+        List<InfectedSavage> group = java.util.Arrays.stream(SavageKind.values())
+                .map(kind -> savage(h, kind, kind.ordinal() % 2 == 0 ? 1.7 : 6.3, kind.ordinal() < 2 ? 1.7 : 6.3)).toList();
+        Set<Long> starts = new HashSet<>();
+        h.onEachTick(() -> {
+            victim.setHealth(Math.max(victim.getHealth(), 60));
+            for (InfectedSavage savage : group) if (savage.attackAge() == 0) starts.add(h.getTick() * 10 + savage.kind.ordinal());
+        });
+        h.succeedWhen(() -> {
+            for (SavageKind kind : SavageKind.values()) {
+                h.assertTrue(starts.stream().anyMatch(start -> start % 10 == kind.ordinal()), kind + " never attacked");
+            }
+            h.assertTrue(victim.getHealth() < victim.getMaxHealth(), "nobody hurt the victim");
+            h.assertTrue(starts.stream().map(start -> start / 10).distinct().count() >= 3, "the attacks are synchronous: " + starts);
+            group.forEach(savage -> eq(h, savage.getMaxHealth(), savage.getHealth(), "savages must not hurt each other"));
+        });
+    }
+
+    @GameTest
+    public void shieldStopsBlowsFromTheFront(GameTestHelper h) {
+        float[] lost = new float[2];
+        for (int side = 0; side < 2; side++) {
+            InfectedSavage savage = savage(h, SavageKind.SHIELD, 3.5, 3.5);
+            savage.setYBodyRot(0); // looks to +z
+            Zombie attacker = EntityTypes.ZOMBIE.create(h.getLevel(), EntitySpawnReason.EVENT);
+            attacker.snapTo(savage.getX(), savage.getY(), savage.getZ() + (side == 0 ? 2 : -2));
+            savage.hurtServer(h.getLevel(), h.getLevel().damageSources().mobAttack(attacker), 10);
+            lost[side] = savage.getMaxHealth() - savage.getHealth();
+            savage.discard();
+        }
+        h.assertTrue(lost[0] > 0 && lost[0] < lost[1] * 0.5f, "front " + lost[0] + ", back " + lost[1]);
+        h.succeed();
+    }
+
+    @GameTest
+    public void savagesDropAcheronite(GameTestHelper h) {
+        ServerPlayer player = player(h, new ItemStack(Items.DIAMOND_SWORD));
+        for (SavageKind kind : SavageKind.values()) {
+            clear(h);
+            for (int i = 0; i < 40; i++) kill(h, player, savage(h, kind, 3.5, 3.5));
+            int count = dropped(h, LibriMod.ACHERONITE);
+            int low = kind == SavageKind.SHIELD ? 60 : kind == SavageKind.SMALL ? 8 : 20, high = kind == SavageKind.SHIELD ? 100 : kind == SavageKind.SMALL ? 32 : 60;
+            h.assertTrue(count >= low && count <= high, kind + " dropped " + count + " from 40");
+            eq(h, ModSavages.TYPES.get(kind), net.minecraft.world.item.SpawnEggItem.getType(new ItemStack(ModSavages.SPAWN_EGGS.get(kind))), "egg of " + kind);
+        }
+        clear(h);
+        h.succeed();
+    }
+
+    @GameTest(maxTicks = 80)
+    public void savageBodyStaysForItsAnimation(GameTestHelper h) {
+        floor(h);
+        InfectedSavage savage = savage(h, SavageKind.CLUB, 3.5, 3.5);
+        kill(h, player(h, ItemStack.EMPTY), savage);
+        h.runAfterDelay(InfectedSavage.DEATH_TICKS - 6, () -> h.assertTrue(!savage.isRemoved(), "the body vanished too early"));
+        h.runAfterDelay(InfectedSavage.DEATH_TICKS + 6, () -> {
+            h.assertTrue(savage.isRemoved(), "the body must vanish");
+            clear(h);
+            h.succeed();
+        });
+    }
+
+    @GameTest
+    public void groupsGrowTowardsTheMeteorite(GameTestHelper h) {
+        var random = h.getLevel().getRandom();
+        for (double[] expected : new double[][] {{Double.MAX_VALUE, 7, 8}, {2500, 7, 8}, {1500, 9, 10}, {1000, 12, 14}, {500, 15, 18}, {0, 20, 24}}) {
+            for (int i = 0; i < 200; i++) {
+                int size = SavageGroups.size(expected[0], random);
+                h.assertTrue(size >= expected[1] && size <= expected[2], size + " savages at " + expected[0]);
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest
+    public void runeAltarRaisesBooks(GameTestHelper h) {
+        ServerPlayer player = player(h, ItemStack.EMPTY);
+        RuneAltarMenu menu = new RuneAltarMenu(1, player.getInventory(), station(h, LibriMod.RUNE_ALTAR));
+        h.assertTrue(menu.stillValid(player), "the menu belongs to the altar");
+        eq(h, 39, menu.slots.size(), "three slots and the inventory");
+        for (ItemStack wrong : List.of(new ItemStack(Items.BOOK), with(h, Items.DIAMOND_SWORD, Enchantments.SHARPNESS, 1), with(h, Items.ENCHANTED_BOOK, Enchantments.MENDING, 1),
+                with(h, Items.ENCHANTED_BOOK, ModEnchantments.PHOENIX, 1), with(h, Items.ENCHANTED_BOOK, Enchantments.SHARPNESS, 1, Enchantments.LOOTING, 1), with(h, Items.ENCHANTED_BOOK, Enchantments.SHARPNESS, 255))) {
+            h.assertTrue(!menu.getSlot(0).mayPlace(wrong), wrong + " cannot be raised");
+        }
+        h.assertTrue(!menu.getSlot(1).mayPlace(new ItemStack(Items.AMETHYST_SHARD)) && menu.getSlot(1).mayPlace(new ItemStack(LibriMod.ACHERONITE)), "only acheronite");
+
+        menu.getSlot(0).set(with(h, Items.ENCHANTED_BOOK, ModEnchantments.WISDOM, 1));
+        menu.getSlot(1).set(new ItemStack(LibriMod.ACHERONITE));
+        h.assertTrue(menu.getSlot(2).getItem().isEmpty() && menu.shardCost() == 2 && menu.experienceCost() == 2, "one shard is not enough");
+        menu.getSlot(1).set(new ItemStack(LibriMod.ACHERONITE, 9));
+        player.setExperienceLevels(1);
+        h.assertTrue(menu.quickMoveStack(player, 2).isEmpty(), "too little experience");
+        player.setExperienceLevels(10);
+        menu.clicked(2, 0, ContainerInput.PICKUP, player);
+        ItemStack book = menu.getCarried();
+        eq(h, 2, ModEnchantmentHelper.getLevel(ModEnchantments.WISDOM, book), "level");
+        eq(h, ModEnchantmentHelper.BOOK_MODEL_ID, book.get(DataComponents.ITEM_MODEL), "book model");
+        h.assertTrue(player.experienceLevel == 8 && menu.getSlot(1).getItem().getCount() == 7 && !menu.getSlot(0).hasItem() && !menu.getSlot(2).hasItem(), "price");
+
+        // far beyond the vanilla limit; every step must fit one stack of shards
+        player.setExperienceLevels(100000);
+        book = with(h, Items.ENCHANTED_BOOK, Enchantments.SHARPNESS, 1);
+        int spent = 0;
+        for (int level = 1; level < 255; level++) {
+            menu.getSlot(0).set(book);
+            menu.getSlot(1).set(new ItemStack(LibriMod.ACHERONITE, 64));
+            if (level < 10) spent += menu.shardCost();
+            menu.setCarried(ItemStack.EMPTY);
+            menu.clicked(2, 0, ContainerInput.PICKUP, player);
+            book = menu.getCarried();
+            eq(h, level + 1, ModEnchantmentHelper.getLevel(Enchantments.SHARPNESS, book), "level");
+        }
+        eq(h, 210, spent, "shards up to the tenth level");
+        menu.setCarried(ItemStack.EMPTY);
+        menu.removed(player);
+        clear(h);
+        h.succeed();
+    }
+
+    @GameTest
+    public void anvilKeepsLevelsButNeverRaisesThem(GameTestHelper h) {
+        ServerPlayer player = player(h, ItemStack.EMPTY);
+        player.setExperienceLevels(1000);
+        AnvilMenu menu = new AnvilMenu(1, player.getInventory(), ContainerLevelAccess.create(h.getLevel(), h.absolutePos(CENTER)));
+        int[][] cases = {{3, 3, -1}, {2, 4, 4}, {4, 2, -1}, {0, 5, 5}, {0, 37, 37}, {37, 5, -1}, {12, 40, 40}, {255, 255, -1}};
+        for (int[] c : cases) {
+            menu.getSlot(0).set(c[0] == 0 ? new ItemStack(Items.DIAMOND_SWORD) : with(h, Items.DIAMOND_SWORD, Enchantments.SHARPNESS, c[0]));
+            menu.getSlot(1).set(with(h, Items.ENCHANTED_BOOK, Enchantments.SHARPNESS, c[1]));
+            ItemStack out = menu.getSlot(2).getItem();
+            eq(h, c[2], out.isEmpty() ? -1 : ModEnchantmentHelper.getLevel(Enchantments.SHARPNESS, out), c[0] + " with " + c[1]);
+        }
+        eq(h, 5, ench(h, Enchantments.SHARPNESS).value().getMaxLevel(), "vanilla maximum");
+        String name = Enchantment.getFullname(ench(h, Enchantments.SHARPNESS), 37).getString();
+        h.assertTrue(name.endsWith(" 37"), "name of a high level: " + name);
+        h.succeed();
+    }
+
+    private static void near(GameTestHelper h, float expected, float actual, String what) {
+        h.assertTrue(Math.abs(expected - actual) < 0.01f, what + ": expected " + expected + ", got " + actual);
     }
 }

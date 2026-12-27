@@ -1,4 +1,8 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "libri:phoenix_pendant",
+    "libri:moon_pendant",
+    "libri:star_pendant"
+  ]
 }

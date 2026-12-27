@@ -1,4 +1,7 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "libri:dragon_necklace",
+    "libri:wolf_necklace"
+  ]
 }

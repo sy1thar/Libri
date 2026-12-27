@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:prismarine_shard",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:pointed_dripstone",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:flint",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:impaling",
+  "cost": 5
+}

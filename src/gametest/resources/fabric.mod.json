@@ -5,6 +5,6 @@
   "environment": "*",
   "entrypoints": {
     "fabric-gametest": ["com.libri.test.LibriGameTests"],
-    "fabric-client-gametest": ["com.libri.test.LibriClientGameTest"]
+    "fabric-client-gametest": ["com.libri.test.LibriClientGameTest", "com.libri.test.MeteoriteClientGameTest", "com.libri.test.RecipeViewerClientGameTest"]
   }
 }

@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:bow",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:arrow",
+      "count": 64
+    },
+    {
+      "ingredient": "minecraft:ender_pearl",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "minecraft:infinity",
+  "cost": 20
+}

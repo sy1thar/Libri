@@ -12,3 +12,10 @@ out/
 remappedSrc/
 run/
 releases/
+# Preview folders: only the scripts are kept, everything else is made by them
+/design-preview/**
+/model-preview/**
+/mob-preview/**
+!/design-preview/*.py
+!/model-preview/*.py
+!/mob-preview/*.py

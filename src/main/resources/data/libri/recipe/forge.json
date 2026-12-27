@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:anvil",
+    "B": "minecraft:stone_bricks",
+    "F": "minecraft:blast_furnace"
+  },
+  "pattern": [
+    "BAB",
+    "BFB",
+    "BBB"
+  ],
+  "result": {
+    "id": "libri:forge"
+  }
+}

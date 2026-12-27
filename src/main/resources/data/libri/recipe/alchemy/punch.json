@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:bow",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:slime_ball",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:piston",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:punch",
+  "cost": 5
+}

@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:leather",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:snowball",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:rabbit_hide",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "libri:snow_walker",
+  "cost": 8
+}

@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:fermented_spider_eye",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:string",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:bone",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:binding_curse",
+  "cost": 3
+}

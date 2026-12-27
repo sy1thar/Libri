@@ -20,7 +20,7 @@ public class ContainerScreenArtifactsMixin {
         ArtifactsTabOverlay.renderPanelItems((AbstractContainerScreen<?>) (Object) this, graphics, mouseX, mouseY);
     }
 
-    @Inject(method = "extractTooltip", at = @At("TAIL"))
+    @Inject(method = "extractTooltip", at = @At("RETURN"))
     private void libri$drawArtifactSlotTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY, CallbackInfo ci) {
         ArtifactsTabOverlay.renderTooltip((AbstractContainerScreen<?>) (Object) this, graphics, mouseX, mouseY);
     }

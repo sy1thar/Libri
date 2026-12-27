@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:experience_bottle",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:emerald",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:bookshelf",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "libri:wisdom",
+  "cost": 14
+}

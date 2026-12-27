@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:iron_sword",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:blaze_powder",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:fire_charge",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:fire_aspect",
+  "cost": 8
+}

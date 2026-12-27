@@ -7,7 +7,8 @@
         "EnchantmentHelperMixin",
         "ItemStackMixin",
         "CreativeModeTabsMixin",
-        "EnchantmentLevelMixin",
+        "EnchantmentNameMixin",
+        "MeteoritePlaceMixin",
         "AnvilScreenHandlerMixin",
         "BlockBehaviourDropMixin",
         "BlockDropMixin",
@@ -31,7 +32,16 @@
         "PowderSnowBlockMixin",
         "ParalysisLivingEntityMixin",
         "ParalysisCreeperMixin",
-        "ParalysisEndermanMixin"
+        "ParalysisEndermanMixin",
+        "LivingEntityArtifactMixin",
+        "LootTableBuilderAccessor",
+        "PotionContentsMixin",
+        "SlotAccessor",
+        "ThrownPotionMixin",
+        "AbstractVillagerMixin",
+        "EnchantingTableBlockMixin",
+        "LootEnchantmentMixin",
+        "VillagerTradeMixin"
     ],
     "injectors": {
         "defaultRequire": 1
@@ -47,6 +57,8 @@
         "CreativeModeTabsAccessor",
         "HushClientLevelMixin",
         "CustomModelDataPropertyMixin",
-        "ItemModelResolverMixin"
+        "ItemModelResolverMixin",
+        "CreativeTabLookMixin",
+        "MinecraftGlowMixin"
     ]
 }

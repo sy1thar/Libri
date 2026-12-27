@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "D": "minecraft:diamond",
+    "B": "libri:wanderer_belt"
+  },
+  "pattern": [
+    "III",
+    "DBD",
+    "III"
+  ],
+  "result": {
+    "id": "libri:guard_belt"
+  }
+}

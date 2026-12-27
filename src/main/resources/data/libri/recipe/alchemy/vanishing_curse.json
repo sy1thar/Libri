@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:fermented_spider_eye",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:ender_pearl",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:rotten_flesh",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:vanishing_curse",
+  "cost": 3
+}

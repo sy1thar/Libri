@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:flint",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:breeze_rod",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:breach",
+  "cost": 6
+}

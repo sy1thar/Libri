@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "libri:angel_ring"
+    "libri:angel_ring",
+    "libri:salamander_ring",
+    "libri:tide_ring",
+    "libri:blood_ring"
   ]
 }

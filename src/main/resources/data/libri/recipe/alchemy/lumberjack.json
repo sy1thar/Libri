@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:iron_axe",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:oak_sapling",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:emerald",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "libri:lumberjack",
+  "cost": 14
+}

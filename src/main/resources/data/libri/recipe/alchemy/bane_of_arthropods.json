@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:spider_eye",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:string",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:sugar",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:bane_of_arthropods",
+  "cost": 3
+}

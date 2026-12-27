@@ -36,10 +36,6 @@ public class ModConfig {
     }
 
     public boolean removeAnvilCap = true;
-    public EnchantmentMaxLevelMode enchantmentMaxLevelMode = EnchantmentMaxLevelMode.VANILLA;
-    public int enchantmentCustomMaxLevel = 10;
-    public EnchantmentMaxLevelMode modEnchantmentMaxLevelMode = EnchantmentMaxLevelMode.VANILLA;
-    public int modEnchantmentCustomMaxLevel = 5;
     public int resonanceMaxBlocks = 16;
     public static List<String> getDefaultSiftingJunkBlocks() {
         return new ArrayList<>(Arrays.asList(
@@ -60,11 +56,6 @@ public class ModConfig {
     public float trophyHeadLevelMultiplier = 0.0f;
     public int trophyEggMinLevel = 1;
     public float trophyEggChance = 0.02f;
-
-    public enum EnchantmentMaxLevelMode {
-        VANILLA,
-        CUSTOM
-    }
 
     public static ModConfig get() {
         if (REMOTE_INSTANCE != null) return REMOTE_INSTANCE;
@@ -198,10 +189,6 @@ public class ModConfig {
     }
 
     private static ModConfig sanitize(ModConfig cfg) {
-        if (cfg.enchantmentMaxLevelMode == null) cfg.enchantmentMaxLevelMode = EnchantmentMaxLevelMode.VANILLA;
-        if (cfg.modEnchantmentMaxLevelMode == null) cfg.modEnchantmentMaxLevelMode = EnchantmentMaxLevelMode.VANILLA;
-        cfg.enchantmentCustomMaxLevel = Math.clamp(cfg.enchantmentCustomMaxLevel, 1, 255);
-        cfg.modEnchantmentCustomMaxLevel = Math.clamp(cfg.modEnchantmentCustomMaxLevel, 1, 255);
         cfg.resonanceMaxBlocks = Math.clamp(cfg.resonanceMaxBlocks, 1, 512);
         if (cfg.siftingJunkBlocks == null) {
             cfg.siftingJunkBlocks = getDefaultSiftingJunkBlocks();

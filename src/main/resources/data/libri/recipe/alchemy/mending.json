@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:experience_bottle",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:diamond",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:echo_shard",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 16
+    }
+  ],
+  "enchantment": "minecraft:mending",
+  "cost": 30
+}

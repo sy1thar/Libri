@@ -12,8 +12,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 public class ArtifactsButton extends Button {
-    private static final Identifier ICON_TEXTURE =
-            Identifier.fromNamespaceAndPath(LibriMod.MOD_ID, "textures/gui/artifact_button.png");
+    private static final Identifier NORMAL = texture("normal");
+    private static final Identifier HOVERED = texture("hover");
+    private static final Identifier OPEN = texture("open");
 
     private final AbstractContainerScreen<?> parent;
     private final int offsetX;
@@ -36,6 +37,10 @@ public class ArtifactsButton extends Button {
         syncState();
     }
 
+    private static Identifier texture(String state) {
+        return Identifier.fromNamespaceAndPath(LibriMod.MOD_ID, "textures/gui/artifact_button_" + state + ".png");
+    }
+
     public void syncState() {
         boolean supported = ArtifactsTabOverlay.isSupportedScreen(parent);
         this.visible = supported;
@@ -55,13 +60,7 @@ public class ArtifactsButton extends Button {
         if (!this.visible) {
             return;
         }
-        this.extractDefaultSprite(graphics);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, ICON_TEXTURE, this.getX() + 2, this.getY() + 2, 0.0f, 0.0f, 10, 10, 10, 10);
-        if (ArtifactsTabOverlay.isOpenFor(parent)) {
-            graphics.fill(this.getX(), this.getY(), this.getX() + this.width, this.getY() + 1, 0xFFE6C24C);
-            graphics.fill(this.getX(), this.getY() + this.height - 1, this.getX() + this.width, this.getY() + this.height, 0xFFE6C24C);
-            graphics.fill(this.getX(), this.getY(), this.getX() + 1, this.getY() + this.height, 0xFFE6C24C);
-            graphics.fill(this.getX() + this.width - 1, this.getY(), this.getX() + this.width, this.getY() + this.height, 0xFFE6C24C);
-        }
+        Identifier texture = ArtifactsTabOverlay.isOpenFor(parent) ? OPEN : isHoveredOrFocused() ? HOVERED : NORMAL;
+        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, getX(), getY(), 0.0f, 0.0f, width, height, width, height);
     }
 }

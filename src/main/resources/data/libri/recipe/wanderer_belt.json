@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": "minecraft:leather",
+    "C": "minecraft:chest",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "LLL",
+    "CGC",
+    "LLL"
+  ],
+  "result": {
+    "id": "libri:wanderer_belt"
+  }
+}

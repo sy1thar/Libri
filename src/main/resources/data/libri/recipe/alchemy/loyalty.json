@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:ender_pearl",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:string",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:prismarine_shard",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:loyalty",
+  "cost": 6
+}

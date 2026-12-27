@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "minecraft:gold_block",
+    "E": "minecraft:emerald_block",
+    "A": "minecraft:amethyst_block",
+    "N": "minecraft:netherite_ingot",
+    "B": "libri:guard_belt"
+  },
+  "pattern": [
+    "GEG",
+    "ABA",
+    "GNG"
+  ],
+  "result": {
+    "id": "libri:keeper_belt"
+  }
+}

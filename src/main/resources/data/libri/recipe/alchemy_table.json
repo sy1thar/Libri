@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "B": "minecraft:book",
+    "G": "minecraft:gold_ingot",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "ABA",
+    "GPG",
+    "P P"
+  ],
+  "result": {
+    "id": "libri:alchemy_table"
+  }
+}

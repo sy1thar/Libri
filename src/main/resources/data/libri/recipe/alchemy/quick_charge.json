@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:crossbow",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:sugar",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:string",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:quick_charge",
+  "cost": 5
+}

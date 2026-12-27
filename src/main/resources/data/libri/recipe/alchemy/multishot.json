@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:crossbow",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:arrow",
+      "count": 32
+    },
+    {
+      "ingredient": "minecraft:redstone",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "minecraft:multishot",
+  "cost": 15
+}

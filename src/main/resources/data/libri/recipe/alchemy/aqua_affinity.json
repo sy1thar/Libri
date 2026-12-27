@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:turtle_scute",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:nautilus_shell",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:prismarine_crystals",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "minecraft:aqua_affinity",
+  "cost": 8
+}

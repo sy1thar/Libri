@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:soul_sand",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:gold_ingot",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:leather",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:soul_speed",
+  "cost": 8
+}

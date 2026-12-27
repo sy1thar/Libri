@@ -62,27 +62,13 @@ public enum ArtifactSlotType {
         return values[index];
     }
 
-    public static boolean isAnyArtifact(ItemStack stack) {
-        if (stack.isEmpty()) {
-            return false;
-        }
+    /** True for everything that fits an artifact slot. Belts only add slots, so they do not count. */
+    public static boolean isArtifact(ItemStack stack) {
         for (ArtifactSlotType type : values()) {
-            if (stack.is(type.itemTag)) {
+            if (type != BELT && type.accepts(stack)) {
                 return true;
             }
         }
         return false;
-    }
-
-    public static int findCompatibleSlot(ArtifactContainer container, ItemStack stack) {
-        if (stack.isEmpty()) {
-            return -1;
-        }
-        for (ArtifactSlotType type : values()) {
-            if (type.accepts(stack) && container.getItem(type.index).isEmpty()) {
-                return type.index;
-            }
-        }
-        return -1;
     }
 }

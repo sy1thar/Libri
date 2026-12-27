@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:fishing_rod",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:gold_nugget",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:nautilus_shell",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:luck_of_the_sea",
+  "cost": 6
+}

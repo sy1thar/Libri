@@ -1,11 +1,19 @@
 package com.libri;
 
 import com.libri.block.WorkstationBlock;
-import com.libri.item.AngelRingItem;
+import com.libri.artifact.ArtifactCombat;
+import com.libri.artifact.ModArtifacts;
+import com.libri.menu.AlchemyTableMenu;
+import com.libri.menu.ForgeMenu;
+import com.libri.menu.ModMenus;
+import com.libri.menu.RuneAltarMenu;
+import com.libri.meteorite.ModMeteorite;
+import com.libri.savage.ModSavages;
+import com.libri.savage.SavageGroups;
+import com.libri.recipe.ModRecipes;
 import com.libri.network.ModNetworking;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Rarity;
 import com.libri.config.ModConfig;
 import com.libri.enchantment.ParalysisEffect;
 import com.libri.event.ModEventHandlers;
@@ -29,6 +37,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.Block;
@@ -59,7 +68,6 @@ public class LibriMod implements ModInitializer {
     public static final ResourceKey<Item> ALCHEMY_TABLE_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "alchemy_table"));
     public static final ResourceKey<Block> FORGE_BLOCK_KEY = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, "forge"));
     public static final ResourceKey<Item> FORGE_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "forge"));
-    public static final ResourceKey<Item> ANGEL_RING_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "angel_ring"));
 
     public static final Block ALCHEMY_TABLE = new WorkstationBlock(BlockBehaviour.Properties.of()
             .mapColor(MapColor.WOOD)
@@ -67,7 +75,7 @@ public class LibriMod implements ModInitializer {
             .sound(SoundType.WOOD)
             .lightLevel(state -> 7)
             .noOcclusion()
-            .setId(ALCHEMY_TABLE_BLOCK_KEY), Block.box(1, 0, 1, 15, 13, 15));
+            .setId(ALCHEMY_TABLE_BLOCK_KEY), Block.box(1, 0, 1, 15, 13, 15), AlchemyTableMenu::open);
     public static final Item ALCHEMY_TABLE_ITEM = new BlockItem(ALCHEMY_TABLE, new Item.Properties().setId(ALCHEMY_TABLE_ITEM_KEY).useBlockDescriptionPrefix());
     public static final Block FORGE = new WorkstationBlock(BlockBehaviour.Properties.of()
             .mapColor(MapColor.STONE)
@@ -76,9 +84,24 @@ public class LibriMod implements ModInitializer {
             .sound(SoundType.STONE)
             .lightLevel(state -> 13)
             .noOcclusion()
-            .setId(FORGE_BLOCK_KEY), Block.box(0, 0, 0, 16, 13, 16));
+            .setId(FORGE_BLOCK_KEY), Block.box(0, 0, 0, 16, 13, 16), ForgeMenu::open);
     public static final Item FORGE_ITEM = new BlockItem(FORGE, new Item.Properties().setId(FORGE_ITEM_KEY).useBlockDescriptionPrefix());
-    public static final Item ANGEL_RING = new AngelRingItem(new Item.Properties().setId(ANGEL_RING_KEY).stacksTo(1).rarity(Rarity.EPIC));
+
+    public static final ResourceKey<Block> RUNE_ALTAR_BLOCK_KEY = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, "rune_altar"));
+    public static final ResourceKey<Item> RUNE_ALTAR_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "rune_altar"));
+    public static final ResourceKey<Item> ACHERONITE_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "acheronite"));
+
+    public static final Block RUNE_ALTAR = new WorkstationBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_PURPLE)
+            .requiresCorrectToolForDrops()
+            .strength(3.5f)
+            .sound(SoundType.DEEPSLATE)
+            .lightLevel(state -> 9)
+            .noOcclusion()
+            .setId(RUNE_ALTAR_BLOCK_KEY), Block.box(0, 0, 0, 16, 13, 16), RuneAltarMenu::open);
+    public static final Item RUNE_ALTAR_ITEM = new BlockItem(RUNE_ALTAR, new Item.Properties().setId(RUNE_ALTAR_ITEM_KEY).useBlockDescriptionPrefix());
+    /** The solidified soul of an infected savage, the price of higher enchantment levels. */
+    public static final Item ACHERONITE = new Item(new Item.Properties().setId(ACHERONITE_KEY).rarity(Rarity.RARE));
 
     public static MobEffect PARALYSIS_EFFECT;
     public static Holder<MobEffect> PARALYSIS_EFFECT_HOLDER;
@@ -105,7 +128,16 @@ public class LibriMod implements ModInitializer {
         Registry.register(BuiltInRegistries.ITEM, ALCHEMY_TABLE_ITEM_KEY, ALCHEMY_TABLE_ITEM);
         Registry.register(BuiltInRegistries.BLOCK, FORGE_BLOCK_KEY, FORGE);
         Registry.register(BuiltInRegistries.ITEM, FORGE_ITEM_KEY, FORGE_ITEM);
-        Registry.register(BuiltInRegistries.ITEM, ANGEL_RING_KEY, ANGEL_RING);
+        Registry.register(BuiltInRegistries.BLOCK, RUNE_ALTAR_BLOCK_KEY, RUNE_ALTAR);
+        Registry.register(BuiltInRegistries.ITEM, RUNE_ALTAR_ITEM_KEY, RUNE_ALTAR_ITEM);
+        Registry.register(BuiltInRegistries.ITEM, ACHERONITE_KEY, ACHERONITE);
+        ModMeteorite.register();
+        ModSavages.register();
+        SavageGroups.register();
+        ModArtifacts.register();
+        ArtifactCombat.register();
+        ModMenus.register();
+        ModRecipes.register();
         ModNetworking.register();
 
         LOGGER.info("Libri mod initialized with 21 enchantments and artifact slots");

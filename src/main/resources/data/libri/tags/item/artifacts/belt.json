@@ -1,4 +1,8 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "libri:wanderer_belt",
+    "libri:guard_belt",
+    "libri:keeper_belt"
+  ]
 }

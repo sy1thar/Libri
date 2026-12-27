@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:prismarine_crystals",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:nautilus_shell",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:feather",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:riptide",
+  "cost": 8
+}

@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:coal_block",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:blast_furnace",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:blaze_powder",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "libri:smelting_speed",
+  "cost": 8
+}

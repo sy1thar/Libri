@@ -52,6 +52,9 @@ public class ModEventHandlers {
             var oldArtifacts = ((com.libri.artifact.ArtifactHolder) oldPlayer).libri$getArtifacts();
             var newArtifacts = ((com.libri.artifact.ArtifactHolder) newPlayer).libri$getArtifacts();
 
+            ((com.libri.artifact.ArtifactHolder) newPlayer).libri$setPhoenixReadyAt(
+                    ((com.libri.artifact.ArtifactHolder) oldPlayer).libri$getPhoenixReadyAt());
+
             if (alive || newPlayer.level().getGameRules().get(net.minecraft.world.level.gamerules.GameRules.KEEP_INVENTORY) || oldPlayer.isSpectator()) {
                 newArtifacts.copyFrom(oldArtifacts);
             } else {
@@ -114,19 +117,18 @@ public class ModEventHandlers {
         });
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-            com.libri.artifact.ArtifactEffects.syncFlight(handler.getPlayer());
-            com.libri.network.ModNetworking.syncToClient(handler.getPlayer());
+            com.libri.network.ModNetworking.onArtifactsChanged(handler.getPlayer());
         });
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             UUID id = handler.getPlayer().getUUID();
             SWIFT_LEVEL_CACHE.remove(id);
             NIGHT_VISION_ACTIVE.remove(id);
+            com.libri.artifact.ArtifactEffects.forget(id);
         });
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
             SWIFT_LEVEL_CACHE.remove(oldPlayer.getUUID());
             NIGHT_VISION_ACTIVE.remove(oldPlayer.getUUID());
-            com.libri.artifact.ArtifactEffects.syncFlight(newPlayer);
-            com.libri.network.ModNetworking.syncToClient(newPlayer);
+            com.libri.network.ModNetworking.onArtifactsChanged(newPlayer);
         });
     }
 
@@ -390,7 +392,7 @@ public class ModEventHandlers {
             handleWeaponEffects(player);
             handleArmorEffects(player);
             handlePhoenix(player);
-            com.libri.artifact.ArtifactEffects.syncFlight(player);
+            com.libri.artifact.ArtifactEffects.tick(player);
         }
     }
 

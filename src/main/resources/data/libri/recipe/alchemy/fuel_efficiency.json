@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:coal_block",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:magma_block",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:blaze_rod",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "libri:fuel_efficiency",
+  "cost": 8
+}

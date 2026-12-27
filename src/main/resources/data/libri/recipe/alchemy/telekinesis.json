@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:ender_pearl",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:hopper",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:amethyst_shard",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "libri:telekinesis",
+  "cost": 15
+}

@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:crossbow",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:flint",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:quartz",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:piercing",
+  "cost": 4
+}

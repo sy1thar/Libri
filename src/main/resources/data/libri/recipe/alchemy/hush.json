@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:white_wool",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:sculk_sensor",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:phantom_membrane",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "libri:hush",
+  "cost": 14
+}

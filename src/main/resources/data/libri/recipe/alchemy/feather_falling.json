@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:feather",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:slime_ball",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:white_wool",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:feather_falling",
+  "cost": 5
+}

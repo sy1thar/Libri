@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:obsidian",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:magma_cream",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:blue_ice",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "libri:lava_walker",
+  "cost": 16
+}

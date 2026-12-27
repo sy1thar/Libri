@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:iron_ingot",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:obsidian",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:breeze_rod",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:density",
+  "cost": 6
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "libri:acheronite",
+    "B": "minecraft:book",
+    "D": "minecraft:diamond",
+    "O": "minecraft:obsidian"
+  },
+  "pattern": [
+    "ABA",
+    "DOD",
+    "OOO"
+  ],
+  "result": {
+    "id": "libri:rune_altar"
+  }
+}

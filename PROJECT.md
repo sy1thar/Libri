@@ -1,7 +1,7 @@
 # Libri — паспорт проекта (для контекста ИИ)
 
 Fabric-мод, оверхоул зачарований и механик снаряжения.
-**Актуальная версия (`main`):** `1.8.8+26.3` | **MC:** `26.3` | **Java:** `25` | **Fabric Loader:** `≥0.20.1` | **Fabric API:** `0.166.0+26.3` | **Cloth Config:** `26.3.159` | **ModMenu:** `21.0.0` (опционально).
+**Актуальная версия (`main`):** `1.12.0+26.3` | **MC:** `26.3` | **Java:** `25` | **Fabric Loader:** `≥0.20.1` | **Fabric API:** `0.166.0+26.3` | **Cloth Config:** `26.3.159` | **ModMenu:** `21.0.0` (опционально).
 **MOD_ID:** `libri`. Серверно-клиентский мод (тултипы и локализация в `LibriClient`, экран наковальни `AnvilScreenMixin`).
 **Ветки:** только `main` (`26.3`), вся разработка идёт в ней. Старые порты `1.7.7` для `1.20.1`–`26.2` лежат в тегах `v1.7.7+<mc>`. Последняя сборка всегда одна, в `releases/`.
 
@@ -15,8 +15,8 @@ Fabric-мод, оверхоул зачарований и механик сна�
 - **`client/LibriClient`**: Клиентская точка входа (`ItemTooltipCallback.EVENT`):
   - Выводит `.desc`-описания для зачарований `libri` как на обычных/экипированных предметах (`stack.getEnchantments()`), так и на зачарованных книгах (`DataComponents.STORED_ENCHANTMENTS`).
   - Локализованный предпросмотр урона для `Sharpness` (`tooltip.libri.sharpness_damage`).
-- **`client/ModMenuIntegration`**, **`config/ModConfigScreen`**: Экран Cloth Config через ModMenu (редактирует `removeAnvilCap`, `enchantmentMaxLevelMode`, `enchantmentCustomMaxLevel` в диапазоне 1–255).
-- **`config/ModConfig`**: GSON-конфигурация (`config/libri.json`): `removeAnvilCap` (`true`), `enchantmentMaxLevelMode` (`CUSTOM`), `enchantmentCustomMaxLevel` (`10`, clamp `1..255`), `resonanceMaxBlocks` (`16`), `siftingJunkBlocks`, настройки `Trophy`.
+- **`client/ModMenuIntegration`**, **`config/ModConfigScreen`**: Экран Cloth Config через ModMenu (настроек уровней нет: предел чар снят, уровни поднимает рунный алтарь).
+- **`config/ModConfig`**: GSON-конфигурация (`config/libri.json`): `removeAnvilCap` (`true`), `resonanceMaxBlocks` (`16`), `siftingJunkBlocks`, настройки `Trophy`.
 - **`config/FurnaceEnchantmentData`**: Duck-интерфейс для `AbstractFurnaceBlockEntity` (`smeltingSpeed`, `fuelEfficiency`, `baseCookTimeTotal`).
 - **`enchantment/ModEnchantments`**, **`ModEnchantmentHelper`**, **`ParalysisEffect`**: 21 зачарование + статус-эффект паралича.
 - **`event/ModEventHandlers`**:
@@ -24,8 +24,17 @@ Fabric-мод, оверхоул зачарований и механик сна�
   - `Phoenix` (пассивный ремонт всех слотов инвентаря);
   - `Soulbound` (`COPY_FROM` при возрождении);
   - `Resonance` (цепочечная добыча руд через BFS с проверкой тега `ores`, сбором в `TelepathyHelper.RESONANCE_DROPS`).
-- **`event/ModLootTables`**: Лут-таблицы сундуков подземелий и Древнего города (26.3 Loot API).
-- **`ModCreativeTab`**: Вкладка `libri:main` с зачарованными книгами.
+- **`event/ModLootTables`**: Артефакты в сундуках. Книг в луте нет.
+- **`recipe/`**: Тип рецепта `libri:alchemy` (книга + 4 ингредиента). Файлы `data/libri/recipe/alchemy/*.json` создаёт `design-preview/recipes.py`, он же рисует картинки: править рецепты в нём.
+- **`viewer/`**: рецепты алхимического стола в JEI (`JeiIntegration`), REI (`ReiIntegration`, `ReiClientIntegration`, `AlchemyDisplay`) и RRV (`RrvIntegration`). Общий вид в `AlchemyRecipeLayout`, фон `textures/gui/alchemy_recipe.png` вырезан из окна стола. Моды необязательные (`compileOnly`), классы грузятся только через точки входа. Рецепты попадают на клиент через `RecipeSynchronization`. Версии EMI для 26.3 нет. Проверка: `RecipeViewerClientGameTest` с `-Dlibri.test.part=viewer` и модом в папке `mods`.
+- **Источник чар только один, алхимический стол.** Остальные закрыты: `LootEnchantmentMixin` (лут), `EnchantmentHelperMixin` (снаряжение мобов), `VillagerTradeMixin` + `AbstractVillagerMixin` (торговля), `EnchantingTableBlockMixin` (старые столы), рецепт стола отключён через `fabric:load_conditions`.
+- **`ModCreativeTab`** + `CreativeTabLookMixin`: Вкладка `libri:main` с собственным фоном, ярлыком и ползунком.
+- **`artifact/`**: `ModArtifacts` (15 артефактов и 3 пояса), `ArtifactContainer` (слоты 0–5 типизированные, 6–20 открывает пояс; индексы сохраняются, менять нельзя), `ArtifactEffects` (пассивные эффекты), `ArtifactCombat` (урон, Феникс, молния).
+- **`menu/`**, **`client/gui/`**: Алхимический стол и кузня. Каждая вкладка кузни — отдельное меню: `ForgeCombineMenu` наследует наковальню, `ForgeDisenchantMenu` — точило, `ForgeGemsMenu` принимает только снаряжение, гнёзда самоцветов закрыты до появления своих самоцветов.
+- **`savage/`**, **`client/savage/`**: четыре дикаря одним классом `InfectedSavage` + `SavageKind` (характеристики, тики ударов и звуков). Модели и анимации лежат в `assets/libri/savage/*.json`; их, текстуры, звуки, осколок, яйца и окно алтаря создаёт `mob-preview/export.py`: править там. `SavageGroups` отправляет группы к игрокам, размер и частота зависят от расстояния до метеорита.
+- **`meteorite/`**: единственный метеорит мира. Структура `libri:meteorite`, размещение `concentric_rings` (`data/libri/worldgen`), блоки и поиск места `ModMeteorite.find`. Чанк выбирает `MeteoritePlace` (через `MeteoritePlaceMixin`): всегда суша, 1700–3500 блоков от центра.
+- **`menu/RuneAltarMenu`**: три слота (книга, ахеронит, результат), +1 уровень. Цена: `n(n+3)/2` осколков (не больше 64) и `n(n+5)/2.5` уровней опыта (не больше 100).
+- Артефакты лежат в любых сундуках структур, включая другие моды (`ModLootTables`, 5%).
 
 ---
 
@@ -33,34 +42,34 @@ Fabric-мод, оверхоул зачарований и механик сна�
 
 | Чара | Макс. уровень | Реализация | Допустимые предметы / слоты | Способ получения |
 | :--- | :---: | :--- | :--- | :--- |
-| **Eternity** | 1 | `ItemStackMixin` (`applyDamage`) | `#minecraft:enchantable/durability` | Сундуки (15%), вкладка |
-| **Phoenix** | 1 | `ModEventHandlers` (пассивный тик ремонта) | `#minecraft:enchantable/durability` | Сундуки (15%), вкладка |
-| **Telekinesis** | 1 | `BlockDropMixin` + `EntityDropMixin` + `TelepathyHelper` | `#libri:enchantable/telekinesis` | Сундуки (15%), вкладка |
-| **Smelting Touch** | 1 | `BlockDropMixin` (переплавка с поддержкой multi-stack) | `#libri:enchantable/smelting_touch` | Вкладка, лут, торговля |
-| **Smelting Speed** | 5 | `FurnaceBlockEntityMixin` | `#libri:enchantable/furnace` | Случайный лут, торговля |
-| **Fuel Efficiency** | 5 | `FurnaceBlockEntityMixin` | `#libri:enchantable/furnace` | Случайный лут, торговля |
-| **Sacrifice** | 2 | `SacrificeMixin` + `EntityDropMixin` | Оружие (`mainhand`) | Сундуки (15%), вкладка |
-| **Swift Strike** | 2 | `ModEventHandlers` | Оружие (`mainhand`) | Сундуки (15%), вкладка |
-| **Hush** | 1 | `HushMixin` (сервер: `GameEvent.STEP`, `HIT_GROUND`, `BLOCK_DESTROY`, `levelEvent` 2001) + `HushClientLevelMixin` (звуки самого игрока) | Поножи | Вкладка, лут, торговля, стол |
-| **Soulbound** | 1 | `PlayerDropMixin` + `COPY_FROM` | Любые с прочностью/предметы | Древний город (5%), торговля, вкладка |
-| **Sifting** | 1 | `BlockDropMixin` (`siftingJunkBlocks`) | `#libri:enchantable/sifting` | Вкладка, лут, торговля |
-| **Resonance** | 1 | `ModEventHandlers` + `TelepathyHelper` | `#libri:enchantable/resonance` | Вкладка, лут, торговля |
-| **Trophy** | 1 | `LivingEntityDropMixin` (головы и спавн-яйца) | `#libri:enchantable/trophy` | Вкладка, лут, торговля |
-| **Paralysis** | 1 | `LibriMod` + `ParalysisEffect` | Луки и арбалеты | Сундуки (15%), вкладка |
-| **Kiln Touch** | 1 | `BlockDropMixin` | Инструменты добычи | Лут, торговля, стол |
-| **Crusher** | 1 | `ModEventHandlers` (3x3) | Кирки, лопаты, топоры | Лут, торговля, стол |
-| **Lumberjack** | 1 | `ModEventHandlers` | Топоры | Лут, торговля, стол |
-| **Wisdom** | 3 | JSON-эффекты `block_experience`, `mob_experience` | Инструменты и оружие | Лут, торговля, стол |
-| **Snow Walker** | 1 | `PowderSnowBlockMixin` | Ботинки | Лут, торговля, стол |
-| **Night Vision** | 1 | `ModEventHandlers` | Шлемы | Лут, торговля, стол |
-| **Lava Walker** | 2 | JSON `replace_disk` + `CooledObsidianBlock` | Ботинки | Лут, торговля, стол |
+| **Eternity** | 1 | `ItemStackMixin` (`applyDamage`) | `#minecraft:enchantable/durability` | Алхимический стол |
+| **Phoenix** | 1 | `ModEventHandlers` (пассивный тик ремонта) | `#minecraft:enchantable/durability` | Алхимический стол |
+| **Telekinesis** | 1 | `BlockDropMixin` + `EntityDropMixin` + `TelepathyHelper` | `#libri:enchantable/telekinesis` | Алхимический стол |
+| **Smelting Touch** | 1 | `BlockDropMixin` (переплавка с поддержкой multi-stack) | `#libri:enchantable/smelting_touch` | Алхимический стол |
+| **Smelting Speed** | 5 | `FurnaceBlockEntityMixin` | `#libri:enchantable/furnace` | Алхимический стол |
+| **Fuel Efficiency** | 5 | `FurnaceBlockEntityMixin` | `#libri:enchantable/furnace` | Алхимический стол |
+| **Sacrifice** | 2 | `SacrificeMixin` + `EntityDropMixin` | Оружие (`mainhand`) | Алхимический стол |
+| **Swift Strike** | 2 | `ModEventHandlers` | Оружие (`mainhand`) | Алхимический стол |
+| **Hush** | 1 | `HushMixin` (сервер: `GameEvent.STEP`, `HIT_GROUND`, `BLOCK_DESTROY`, `levelEvent` 2001) + `HushClientLevelMixin` (звуки самого игрока) | Поножи | Алхимический стол |
+| **Soulbound** | 1 | `PlayerDropMixin` + `COPY_FROM` | Любые с прочностью/предметы | Алхимический стол |
+| **Sifting** | 1 | `BlockDropMixin` (`siftingJunkBlocks`) | `#libri:enchantable/sifting` | Алхимический стол |
+| **Resonance** | 1 | `ModEventHandlers` + `TelepathyHelper` | `#libri:enchantable/resonance` | Алхимический стол |
+| **Trophy** | 1 | `LivingEntityDropMixin` (головы и спавн-яйца) | `#libri:enchantable/trophy` | Алхимический стол |
+| **Paralysis** | 1 | `LibriMod` + `ParalysisEffect` | Луки и арбалеты | Алхимический стол |
+| **Kiln Touch** | 1 | `BlockDropMixin` | Инструменты добычи | Алхимический стол |
+| **Crusher** | 1 | `ModEventHandlers` (3x3) | Кирки, лопаты, топоры | Алхимический стол |
+| **Lumberjack** | 1 | `ModEventHandlers` | Топоры | Алхимический стол |
+| **Wisdom** | 3 | JSON-эффекты `block_experience`, `mob_experience` | Инструменты и оружие | Алхимический стол |
+| **Snow Walker** | 1 | `PowderSnowBlockMixin` | Ботинки | Алхимический стол |
+| **Night Vision** | 1 | `ModEventHandlers` | Шлемы | Алхимический стол |
+| **Lava Walker** | 2 | JSON `replace_disk` + `CooledObsidianBlock` | Ботинки | Алхимический стол |
 
 ---
 
 ## Миксины
 
-- **Уровни и баланс:** `EnchantmentLevelMixin`, `EnchantmentMixin` (`areCompatible`), `EnchantmentIsAcceptableMixin` (`canEnchant`/`isSupportedItem`), `EnchantmentHelperMixin` (`canStoreEnchantments`), `SharpnessMixin` (`modifyDamage`), `LootingMixin`.
-- **Наковальня:** `AnvilScreenHandlerMixin` (`createResult`), `AnvilScreenMixin` (Client, `extractLabels`), `ForgingScreenHandlerAccessor` (`access`, зарегистрирован в `libri.mixins.json`). Оба миксина снимают лимит 40 при `ModConfig.get().removeAnvilCap`.
+- **Уровни и баланс:** `EnchantmentNameMixin` (уровни выше X пишутся числом), `EnchantmentMixin` (`areCompatible`), `EnchantmentIsAcceptableMixin` (`canEnchant`/`isSupportedItem`), `EnchantmentHelperMixin` (`canStoreEnchantments`), `SharpnessMixin` (`modifyDamage`), `LootingMixin`.
+- **Наковальня:** `AnvilScreenHandlerMixin` (`createResult`), `AnvilScreenMixin` (Client, `extractLabels`), `ForgingScreenHandlerAccessor` (`access`, зарегистрирован в `libri.mixins.json`). Оба миксина снимают лимит 40 при `ModConfig.get().removeAnvilCap`. Первый также не даёт складывать равные уровни и сохраняет уровни выше ванильных.
 - **Точило:** `GrindstoneSlotMixin` (`GrindstoneMenu$2`, `$3`), `GrindstoneDisenchantMixin`, `GrindstoneTakeMixin` (`GrindstoneMenu$4`), `GrindstoneScreenHandlerAccessor`.
 - **Печи:** `FurnaceBlockEntityMixin` (`ValueInput`/`ValueOutput`/`serverTick`), `FurnaceBlockEntityAccessor`, `BlockItemMixin`.
 - **Дроп и сущности:** `BlockDropMixin`, `EntityDropMixin`, `LivingEntityDropMixin`, `SacrificeMixin`, `PlayerDropMixin`, `ItemStackMixin`, `HushMixin`.

@@ -18,6 +18,18 @@
         ],
         "modmenu": [
             "com.libri.client.ModMenuIntegration"
+        ],
+        "jei_mod_plugin": [
+            "com.libri.viewer.JeiIntegration"
+        ],
+        "rei_common": [
+            "com.libri.viewer.ReiIntegration"
+        ],
+        "rei_client": [
+            "com.libri.viewer.ReiClientIntegration"
+        ],
+        "rrv_client": [
+            "com.libri.viewer.RrvIntegration"
         ]
     },
     "mixins": [

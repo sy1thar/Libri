@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:copper_ingot",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:prismarine_shard",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:amethyst_shard",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "enchantment": "minecraft:channeling",
+  "cost": 15
+}

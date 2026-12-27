@@ -44,16 +44,31 @@ public abstract class PlayerArtifactMixin implements ArtifactHolder {
         this.libri$flightGrantedByRing = granted;
     }
 
+    @Unique
+    private long libri$phoenixReadyAt = 0L;
+
+    @Override
+    public long libri$getPhoenixReadyAt() {
+        return libri$phoenixReadyAt;
+    }
+
+    @Override
+    public void libri$setPhoenixReadyAt(long gameTime) {
+        this.libri$phoenixReadyAt = gameTime;
+    }
+
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void libri$saveArtifacts(ValueOutput output, CallbackInfo ci) {
         libri$artifacts.save(output.child("LibriArtifacts"));
         output.putBoolean("LibriRingFlight", libri$flightGrantedByRing);
+        output.putLong("LibriPhoenixReadyAt", libri$phoenixReadyAt);
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void libri$loadArtifacts(ValueInput input, CallbackInfo ci) {
         input.child("LibriArtifacts").ifPresent(libri$artifacts::load);
         libri$flightGrantedByRing = input.getBooleanOr("LibriRingFlight", false);
+        libri$phoenixReadyAt = input.getLongOr("LibriPhoenixReadyAt", 0L);
     }
 
     @Inject(method = "dropEquipment", at = @At("TAIL"))

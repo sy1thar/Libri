@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:netherite_ingot",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:nether_star",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:obsidian",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 16
+    }
+  ],
+  "enchantment": "libri:eternity",
+  "cost": 30
+}

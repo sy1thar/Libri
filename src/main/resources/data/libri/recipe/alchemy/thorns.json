@@ -1,0 +1,23 @@
+{
+  "type": "libri:alchemy",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:sweet_berries",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:pointed_dripstone",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:iron_nugget",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:lapis_lazuli",
+      "count": 4
+    }
+  ],
+  "enchantment": "minecraft:thorns",
+  "cost": 6
+}

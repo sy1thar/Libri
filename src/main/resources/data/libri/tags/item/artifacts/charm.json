@@ -1,4 +1,8 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "libri:clover_charm",
+    "libri:abyss_eye",
+    "libri:alchemist_hourglass"
+  ]
 }

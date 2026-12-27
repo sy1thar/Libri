@@ -1,5 +1,8 @@
 package com.libri.client.gui;
 
+import com.libri.LibriMod;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import com.libri.artifact.ArtifactContainer;
 import com.libri.artifact.ArtifactHolder;
 import com.libri.artifact.ArtifactSlotType;
@@ -20,13 +23,75 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public final class ArtifactsTabOverlay {
-    public static final int PANEL_OFFSET_X = -26;
-    public static final int PANEL_OFFSET_Y = 4;
-    public static final int PANEL_WIDTH = 28;
-    public static final int PANEL_HEIGHT = 120;
-    public static final int SLOT_BOX_OFFSET_X = 5;
-    public static final int SLOT_BOX_OFFSET_Y = 6;
-    public static final int SLOT_STEP_Y = 18;
+    // Measured on textures/gui/artifact_panel_<belt columns>.png. The main column touches the inventory on its left side.
+    private static final int MAIN_WIDTH = 30;
+    private static final int PANEL_OVERLAP = 2;
+    private static final int PANEL_OFFSET_Y = 4;
+    private static final int PANEL_HEIGHT = 146;
+    private static final int COLUMN_HEIGHT = 114;
+    private static final int SLOT_X = 6;
+    private static final int SLOT_Y = 12;
+    private static final int BELT_SLOT_Y = 122;
+    private static final int SLOT_STEP = 18;
+    private static final Identifier[] PANELS = new Identifier[ArtifactContainer.MAX_BELT_COLUMNS + 1];
+
+    static {
+        for (int i = 0; i < PANELS.length; i++) {
+            PANELS[i] = Identifier.fromNamespaceAndPath(LibriMod.MOD_ID, "textures/gui/artifact_panel_" + i + ".png");
+        }
+    }
+
+    /** Place of the panel for the belt that is worn right now. */
+    private record Layout(int x, int y, int columns) {
+        static Layout of(AbstractContainerScreen<?> screen, ArtifactContainer artifacts) {
+            AbstractContainerScreenAccessor accessor = (AbstractContainerScreenAccessor) screen;
+            int columns = artifacts.extraSlots() / ArtifactContainer.SLOTS_PER_COLUMN;
+            int x = accessor.libri$getLeftPos() + PANEL_OVERLAP - MAIN_WIDTH - extraWidth(columns);
+            return new Layout(x, accessor.libri$getTopPos() + PANEL_OFFSET_Y, columns);
+        }
+
+        private static int extraWidth(int columns) {
+            return columns == 0 ? 0 : columns * SLOT_STEP + 8;
+        }
+
+        int width() {
+            return MAIN_WIDTH + extraWidth(columns);
+        }
+
+        int slotCount() {
+            return ArtifactContainer.BASE_SLOTS + columns * ArtifactContainer.SLOTS_PER_COLUMN;
+        }
+
+        int slotX(int slot) {
+            if (slot < ArtifactContainer.BASE_SLOTS) {
+                return x + extraWidth(columns) + SLOT_X;
+            }
+            // The first belt column lies next to the main one.
+            int column = (slot - ArtifactContainer.BASE_SLOTS) / ArtifactContainer.SLOTS_PER_COLUMN;
+            return x + SLOT_X + (columns - 1 - column) * SLOT_STEP;
+        }
+
+        int slotY(int slot) {
+            if (slot == ArtifactSlotType.BELT.index()) {
+                return y + BELT_SLOT_Y;
+            }
+            int row = slot < ArtifactContainer.BASE_SLOTS
+                    ? (slot > ArtifactSlotType.BELT.index() ? slot - 1 : slot)
+                    : (slot - ArtifactContainer.BASE_SLOTS) % ArtifactContainer.SLOTS_PER_COLUMN;
+            return y + SLOT_Y + row * SLOT_STEP;
+        }
+
+        boolean contains(double mouseX, double mouseY) {
+            int mainX = x + extraWidth(columns);
+            return mouseY >= y && mouseX < x + width()
+                    && (mouseX >= mainX ? mouseY < y + PANEL_HEIGHT : mouseX >= x && mouseY < y + COLUMN_HEIGHT);
+        }
+    }
+
+    private static ArtifactContainer artifacts() {
+        Player player = Minecraft.getInstance().player;
+        return player == null ? null : ((ArtifactHolder) player).libri$getArtifacts();
+    }
 
     private static boolean open = false;
 
@@ -73,28 +138,20 @@ public final class ArtifactsTabOverlay {
     }
 
     public static boolean isInsidePanel(AbstractContainerScreen<?> screen, double mouseX, double mouseY) {
-        if (!isOpenFor(screen)) {
-            return false;
-        }
-        AbstractContainerScreenAccessor accessor = (AbstractContainerScreenAccessor) screen;
-        int panelX = accessor.libri$getLeftPos() + PANEL_OFFSET_X;
-        int panelY = accessor.libri$getTopPos() + PANEL_OFFSET_Y;
-        return mouseX >= panelX && mouseX < panelX + PANEL_WIDTH
-                && mouseY >= panelY && mouseY < panelY + PANEL_HEIGHT;
+        ArtifactContainer artifacts = artifacts();
+        return artifacts != null && isOpenFor(screen) && Layout.of(screen, artifacts).contains(mouseX, mouseY);
     }
 
     public static int getHoveredSlot(AbstractContainerScreen<?> screen, double mouseX, double mouseY) {
-        if (!isOpenFor(screen)) {
+        ArtifactContainer artifacts = artifacts();
+        if (artifacts == null || !isOpenFor(screen)) {
             return -1;
         }
-        AbstractContainerScreenAccessor accessor = (AbstractContainerScreenAccessor) screen;
-        int panelX = accessor.libri$getLeftPos() + PANEL_OFFSET_X;
-        int panelY = accessor.libri$getTopPos() + PANEL_OFFSET_Y;
-
-        for (int i = 0; i < ArtifactContainer.SLOT_COUNT; i++) {
-            int sx = panelX + SLOT_BOX_OFFSET_X;
-            int sy = panelY + SLOT_BOX_OFFSET_Y + i * SLOT_STEP_Y;
-            if (mouseX >= sx && mouseX < sx + 18 && mouseY >= sy && mouseY < sy + 18) {
+        Layout layout = Layout.of(screen, artifacts);
+        for (int i = 0; i < layout.slotCount(); i++) {
+            int x = layout.slotX(i);
+            int y = layout.slotY(i);
+            if (mouseX >= x && mouseX < x + SLOT_STEP && mouseY >= y && mouseY < y + SLOT_STEP) {
                 return i;
             }
         }
@@ -102,90 +159,57 @@ public final class ArtifactsTabOverlay {
     }
 
     public static void renderPanelBackground(AbstractContainerScreen<?> screen, GuiGraphicsExtractor graphics) {
-        if (!isOpenFor(screen)) {
+        ArtifactContainer artifacts = artifacts();
+        if (artifacts == null || !isOpenFor(screen)) {
             return;
         }
-
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null) {
-            return;
-        }
-        ArtifactContainer artifacts = ((ArtifactHolder) mc.player).libri$getArtifacts();
-        AbstractContainerScreenAccessor accessor = (AbstractContainerScreenAccessor) screen;
-        int x = accessor.libri$getLeftPos() + PANEL_OFFSET_X;
-        int y = accessor.libri$getTopPos() + PANEL_OFFSET_Y;
-        int w = PANEL_WIDTH;
-        int h = PANEL_HEIGHT;
-
-        drawAttachedLeftPanel(graphics, x, y, w, h);
-
-        for (int i = 0; i < ArtifactContainer.SLOT_COUNT; i++) {
-            int sx = x + SLOT_BOX_OFFSET_X;
-            int sy = y + SLOT_BOX_OFFSET_Y + i * SLOT_STEP_Y;
-            drawSlotBox(graphics, sx, sy);
-
-            if (artifacts.getItem(i).isEmpty()) {
-                ArtifactSlotType type = ArtifactSlotType.byIndex(i);
-                if (type != null) {
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, type.emptySlotTexture(), sx + 1, sy + 1, 0.0f, 0.0f, 16, 16, 16, 16);
-                }
+        Layout layout = Layout.of(screen, artifacts);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, PANELS[layout.columns()], layout.x(), layout.y(), 0.0f, 0.0f,
+                layout.width(), PANEL_HEIGHT, layout.width(), PANEL_HEIGHT);
+        for (ArtifactSlotType type : ArtifactSlotType.values()) {
+            if (artifacts.getItem(type.index()).isEmpty()) {
+                graphics.blit(RenderPipelines.GUI_TEXTURED, type.emptySlotTexture(),
+                        layout.slotX(type.index()) + 1, layout.slotY(type.index()) + 1, 0.0f, 0.0f, 16, 16, 16, 16);
             }
         }
     }
 
     public static void renderPanelItems(AbstractContainerScreen<?> screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        if (!isOpenFor(screen)) {
+        ArtifactContainer artifacts = artifacts();
+        if (artifacts == null || !isOpenFor(screen)) {
             return;
         }
-
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null) {
-            return;
-        }
-        ArtifactContainer artifacts = ((ArtifactHolder) mc.player).libri$getArtifacts();
-        Font font = mc.font;
-        AbstractContainerScreenAccessor accessor = (AbstractContainerScreenAccessor) screen;
-        int panelX = accessor.libri$getLeftPos() + PANEL_OFFSET_X;
-        int panelY = accessor.libri$getTopPos() + PANEL_OFFSET_Y;
-
-        for (int i = 0; i < ArtifactContainer.SLOT_COUNT; i++) {
-            int ix = panelX + SLOT_BOX_OFFSET_X + 1;
-            int iy = panelY + SLOT_BOX_OFFSET_Y + i * SLOT_STEP_Y + 1;
+        Font font = Minecraft.getInstance().font;
+        Layout layout = Layout.of(screen, artifacts);
+        int hovered = getHoveredSlot(screen, mouseX, mouseY);
+        for (int i = 0; i < layout.slotCount(); i++) {
+            int x = layout.slotX(i) + 1;
+            int y = layout.slotY(i) + 1;
             ItemStack stack = artifacts.getItem(i);
             if (!stack.isEmpty()) {
-                graphics.item(stack, ix, iy);
-                graphics.itemDecorations(font, stack, ix, iy);
+                graphics.item(stack, x, y);
+                graphics.itemDecorations(font, stack, x, y);
             }
-            if (mouseX >= ix - 1 && mouseX < ix + 17 && mouseY >= iy - 1 && mouseY < iy + 17) {
-                graphics.fill(ix, iy, ix + 16, iy + 16, 0x80FFFFFF);
+            if (i == hovered) {
+                graphics.fill(x, y, x + 16, y + 16, 0x80FFFFFF);
             }
         }
     }
 
     public static void renderTooltip(AbstractContainerScreen<?> screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        if (!isOpenFor(screen) || !screen.getMenu().getCarried().isEmpty()) {
+        int slot = getHoveredSlot(screen, mouseX, mouseY);
+        if (slot < 0 || !screen.getMenu().getCarried().isEmpty()) {
             return;
         }
-
-        int slotIndex = getHoveredSlot(screen, mouseX, mouseY);
-        if (slotIndex < 0) {
-            return;
-        }
-
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null) {
-            return;
-        }
-        ArtifactContainer artifacts = ((ArtifactHolder) mc.player).libri$getArtifacts();
-        ItemStack stack = artifacts.getItem(slotIndex);
+        Font font = Minecraft.getInstance().font;
+        ItemStack stack = artifacts().getItem(slot);
         if (!stack.isEmpty()) {
-            graphics.setTooltipForNextFrame(mc.font, stack, mouseX, mouseY);
-        } else {
-            ArtifactSlotType type = ArtifactSlotType.byIndex(slotIndex);
-            if (type != null) {
-                graphics.setTooltipForNextFrame(mc.font, type.tooltip(), mouseX, mouseY);
-            }
+            graphics.setTooltipForNextFrame(font, stack, mouseX, mouseY);
+            return;
         }
+        ArtifactSlotType type = ArtifactSlotType.byIndex(slot);
+        graphics.setTooltipForNextFrame(font,
+                type != null ? type.tooltip() : Component.translatable("tooltip.libri.artifact_slot.any"), mouseX, mouseY);
     }
 
     public static boolean handleMouseClicked(AbstractContainerScreen<?> screen, double mouseX, double mouseY, int button) {
@@ -202,11 +226,6 @@ public final class ArtifactsTabOverlay {
 
         if (!player.isCreative()) {
             ClientPlayNetworking.send(new ModNetworking.ArtifactSlotClickPayload(slotIndex, button, mc.hasShiftDown()));
-            return true;
-        }
-
-        ArtifactSlotType type = ArtifactSlotType.byIndex(slotIndex);
-        if (type == null) {
             return true;
         }
 
@@ -236,7 +255,7 @@ public final class ArtifactsTabOverlay {
                 artifacts.setItem(slotIndex, ItemStack.EMPTY);
                 ClientPlayNetworking.send(new ModNetworking.ArtifactCreativeSetPayload(slotIndex, ItemStack.EMPTY));
             }
-        } else if (type.accepts(carried)) {
+        } else if (artifacts.canPlaceItem(slotIndex, carried)) {
             if (current.isEmpty()) {
                 ItemStack one = carried.split(1);
                 screen.getMenu().setCarried(carried.isEmpty() ? ItemStack.EMPTY : carried);
@@ -264,7 +283,7 @@ public final class ArtifactsTabOverlay {
         }
 
         ArtifactContainer artifacts = ((ArtifactHolder) player).libri$getArtifacts();
-        int targetSlot = ArtifactSlotType.findCompatibleSlot(artifacts, slot.getItem());
+        int targetSlot = artifacts.findFreeSlot(slot.getItem());
         if (targetSlot < 0) {
             return false;
         }
@@ -285,33 +304,5 @@ public final class ArtifactsTabOverlay {
         artifacts.setItem(targetSlot, one);
         ClientPlayNetworking.send(new ModNetworking.ArtifactCreativeSetPayload(targetSlot, one));
         return true;
-    }
-
-    private static void drawAttachedLeftPanel(GuiGraphicsExtractor graphics, int x, int y, int w, int h) {
-        // Outer 1px black border (open right edge overlaps cleanly with inventory GUI)
-        graphics.fill(x + 2, y, x + w, y + 1, 0xFF000000);
-        graphics.fill(x + 2, y + h - 1, x + w, y + h, 0xFF000000);
-        graphics.fill(x, y + 2, x + 1, y + h - 2, 0xFF000000);
-        graphics.fill(x + 1, y + 1, x + 2, y + 2, 0xFF000000);
-        graphics.fill(x + 1, y + h - 2, x + 2, y + h - 1, 0xFF000000);
-
-        // Panel body fill
-        graphics.fill(x + 1, y + 1, x + w, y + h - 1, 0xFFC6C6C6);
-        graphics.fill(x + 1, y + 1, x + 2, y + 2, 0xFF000000);
-        graphics.fill(x + 1, y + h - 2, x + 2, y + h - 1, 0xFF000000);
-
-        // Vanilla 2px top/left highlight and bottom shadow
-        graphics.fill(x + 2, y + 1, x + w, y + 3, 0xFFFFFFFF);
-        graphics.fill(x + 1, y + 2, x + 3, y + h - 2, 0xFFFFFFFF);
-        graphics.fill(x + 2, y + h - 3, x + w, y + h - 1, 0xFF555555);
-        graphics.fill(x + 2, y + h - 3, x + 3, y + h - 2, 0xFFC6C6C6);
-    }
-
-    private static void drawSlotBox(GuiGraphicsExtractor graphics, int sx, int sy) {
-        graphics.fill(sx, sy, sx + 18, sy + 18, 0xFF8B8B8B);
-        graphics.fill(sx, sy, sx + 17, sy + 1, 0xFF373737);
-        graphics.fill(sx, sy, sx + 1, sy + 17, 0xFF373737);
-        graphics.fill(sx + 1, sy + 17, sx + 18, sy + 18, 0xFFFFFFFF);
-        graphics.fill(sx + 17, sy + 1, sx + 18, sy + 18, 0xFFFFFFFF);
     }
 }
