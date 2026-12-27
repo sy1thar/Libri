@@ -2,8 +2,8 @@
 
 [![en](https://img.shields.io/badge/lang-English-blue.svg)](#english) [![ru](https://img.shields.io/badge/lang-Русский-green.svg)](#русский)
 
-![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1_--_26.3-2E8B57?style=for-the-badge&logo=minecraft&logoColor=white)
-![Mod Loader](https://img.shields.io/badge/Fabric-0.16.0+-D32F2F?style=for-the-badge)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.3-2E8B57?style=for-the-badge&logo=minecraft&logoColor=white)
+![Mod Loader](https://img.shields.io/badge/Fabric-0.20.1+-D32F2F?style=for-the-badge)
 ![API](https://img.shields.io/badge/Fabric_API-Required-1976D2?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-FBC02D?style=for-the-badge)
 
@@ -94,6 +94,14 @@ Belts are not artifacts: they have a slot of their own and only open universal a
 | **Guard Belt** | +10 artifact slots. |
 | **Keeper Belt** | +15 artifact slots. |
 
+Crafting the workstations (three rows, top to bottom):
+
+| Block | Recipe |
+| :--- | :--- |
+| **Alchemy Table** | amethyst shard, book, amethyst shard / gold ingot, planks, gold ingot / planks, empty, planks |
+| **Forge** | stone bricks, anvil, stone bricks / stone bricks, blast furnace, stone bricks / three stone bricks |
+| **Rune Altar** | acheronite, book, acheronite / diamond, obsidian, diamond / three obsidian |
+
 - **Forge:** combines items like an anvil (without wearing out), removes enchantments like a grindstone, and has a tab prepared for future gems.
 - **Alchemy Table:** the only source of enchantments. A book, four ingredients and experience levels make a level I book; there is a recipe for each of the 21 Libri and 43 vanilla enchantments.
 - **Rune Altar:** raises an enchanted book by one level. Put in a book with a single enchantment and acheronite, and pay with experience. Enchantments that have only level I cannot be raised. The anvil and the forge keep high levels but no longer raise them.
@@ -113,12 +121,17 @@ Belts are not artifacts: they have a slot of their own and only open universal a
 
 Clubbers, swordsmen, shieldbearers and runts appear in groups of at least 7. The closer the meteorite, the larger the groups (20–24 beside it) and the more often they come. Far away they appear only at night, within 1,000 blocks of the meteorite at any time. A shield stops most of the damage from the front, so go around it. Savages drop **acheronite**, and meteor crystals contain it too. `/locate structure libri:meteorite` shows the way.
 
+The creative tab has a spawn egg for each of the four savages.
+
 ### 📦 Requirements & Dependencies
+
+Download: [latest release](https://github.com/sy1thar/Libri/releases/latest). Put the `.jar` into the `mods` folder.
 
 To run **Libri**, ensure you have the following installed:
 
 * **Minecraft:** `26.3`
-* **Mod Loader:** [Fabric Loader](https://fabricmc.net/) `>= 0.16.0` (`>= 0.20.1` for `26.3`)
+* **Mod Loader:** [Fabric Loader](https://fabricmc.net/) `>= 0.20.1`
+* **Java:** `25` or newer
 * **Dependencies:**
   * [Fabric API](https://modrinth.com/mod/fabric-api)
   * [Cloth Config API](https://modrinth.com/mod/cloth-config) (matching your Minecraft version)
@@ -141,6 +154,7 @@ To run **Libri**, ensure you have the following installed:
 - **☄️ Метеорит:** в каждом мире на расстоянии 1700–3500 блоков от центра лежит один метеорит. Его зараза превращает живых в дикарей, которые охотятся группами.
 - **⬆️ Уровни без предела:** рунный алтарь поднимает уровень книги за ахеронит и опыт, пока хватает ресурсов (игра хранит до `255`).
 - **⚙️ Настройки для каждого мира:** отдельные настройки сохраняются в `serverconfig/libri.json`.
+- **🖥️ Универсальность:** работает и в одиночной игре, и на серверах.
 - **🎨 Внутриигровое меню:** Полная интеграция с ModMenu и Cloth Config для удобного изменения настроек прямо в игре.
 
 ### 🔮 Зачарования (21 уникальное зачарование)
@@ -212,6 +226,14 @@ To run **Libri**, ensure you have the following installed:
 | **Пояс стража** | +10 мест под артефакты. |
 | **Пояс хранителя** | +15 мест под артефакты. |
 
+Крафт рабочих блоков (три ряда сверху вниз):
+
+| Блок | Рецепт |
+| :--- | :--- |
+| **Алхимический стол** | осколок аметиста, книга, осколок аметиста / золотой слиток, доски, золотой слиток / доски, пусто, доски |
+| **Кузня** | каменные кирпичи, наковальня, каменные кирпичи / каменные кирпичи, плавильная печь, каменные кирпичи / три каменных кирпича |
+| **Рунный алтарь** | ахеронит, книга, ахеронит / алмаз, обсидиан, алмаз / три обсидиана |
+
 - **Кузня:** объединяет предметы как наковальня (но не изнашивается), снимает чары как точило; вкладка самоцветов подготовлена на будущее.
 - **Алхимический стол:** единственный источник зачарований. Книга, четыре ингредиента и уровни опыта дают книгу I уровня; рецепт есть у каждого из 21 зачарования Libri и 43 ванильных.
 - **Рунный алтарь:** поднимает уровень зачарованной книги на один. Нужны книга с одним зачарованием, ахеронит и опыт. Чары, у которых есть только I уровень, не повышаются. Наковальня и кузня сохраняют высокие уровни, но сами их больше не поднимают.
@@ -231,12 +253,17 @@ To run **Libri**, ensure you have the following installed:
 
 Дубинщики, мечники, щитоносцы и мелкие появляются группами не меньше 7. Чем ближе метеорит, тем больше группы (рядом с ним 20–24) и тем чаще они приходят. Вдали они появляются только ночью, ближе 1000 блоков от метеорита в любое время. Щит гасит большую часть урона спереди, поэтому щитоносца лучше обходить. Из дикарей выпадает **ахеронит**, он же есть в метеоритных кристаллах. Дорогу покажет `/locate structure libri:meteorite`.
 
+Во вкладке мода в творческом режиме есть яйцо призыва для каждого из четырёх дикарей.
+
 ### 📦 Требования и зависимости
+
+Скачать: [последний релиз](https://github.com/sy1thar/Libri/releases/latest). Положите `.jar` в папку `mods`.
 
 Для работы мода **Libri** убедитесь, что у вас установлено следующее:
 
 * **Minecraft:** `26.3`
-* **Загрузчик модов:** [Fabric Loader](https://fabricmc.net/) `>= 0.16.0` (`>= 0.20.1` для `26.3`)
+* **Загрузчик модов:** [Fabric Loader](https://fabricmc.net/) `>= 0.20.1`
+* **Java:** `25` или новее
 * **Зависимости:**
   * [Fabric API](https://modrinth.com/mod/fabric-api)
   * [Cloth Config API](https://modrinth.com/mod/cloth-config) (под вашу версию Minecraft)

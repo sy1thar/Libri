@@ -2,8 +2,9 @@
 
 Fabric-мод, оверхоул зачарований и механик снаряжения.
 **Актуальная версия (`main`):** `1.12.0+26.3` | **MC:** `26.3` | **Java:** `25` | **Fabric Loader:** `≥0.20.1` | **Fabric API:** `0.166.0+26.3` | **Cloth Config:** `26.3.159` | **ModMenu:** `21.0.0` (опционально).
-**MOD_ID:** `libri`. Серверно-клиентский мод (тултипы и локализация в `LibriClient`, экран наковальни `AnvilScreenMixin`).
-**Ветки:** только `main` (`26.3`), вся разработка идёт в ней. Старые порты `1.7.7` для `1.20.1`–`26.2` лежат в тегах `v1.7.7+<mc>`. Последняя сборка всегда одна, в `releases/`.
+**MOD_ID:** `libri`. Серверно-клиентский мод (тултипы и локализация в `LibriClient`, экран наковальни `AnvilScreenMixin`, окна и модели в `client/`).
+**Ветки:** только `main` (`26.3`), вся разработка идёт в ней. Код старых портов `1.7.7` для `1.20.1`–`26.2` лежит в тегах `v1.7.7+<mc>`, готовых файлов для них больше нет. Последняя сборка всегда одна, в `releases/` (папка не в git).
+**Релизы на GitHub:** только `v1.12.0` (файл `libri-1.12.0+26.3.jar`), старые удалены.
 
 ---
 
@@ -12,11 +13,12 @@ Fabric-мод, оверхоул зачарований и механик сна�
 - **`LibriMod`**: Точка входа `ModInitializer`. Регистрация `PARALYSIS_EFFECT_HOLDER` (`libri:paralysis`), блока `COOLED_OBSIDIAN`, инициализация конфига, событий, таблиц лута и креативной вкладки.
   - Обработчик `ServerLivingEntityEvents.ALLOW_DAMAGE`: парализованная сущность не может наносить урон; стрела игрока с `Paralysis` на луке/арбалете (`mainHand`/`offHand`) накладывает паралич на 600 тиков (30 сек). Лог инициализации: `"Libri mod initialized with 21 enchantments"`.
 - **`block/CooledObsidianBlock`**: Временный блок Лавохода, тает обратно в лаву.
+- **`block/WorkstationBlock`**: Поворотный рабочий блок (кузня, алхимический стол, рунный алтарь). Модель выше блока, поэтому сверху ничего не поставить (`BlockItemMixin`).
 - **`client/LibriClient`**: Клиентская точка входа (`ItemTooltipCallback.EVENT`):
   - Выводит `.desc`-описания для зачарований `libri` как на обычных/экипированных предметах (`stack.getEnchantments()`), так и на зачарованных книгах (`DataComponents.STORED_ENCHANTMENTS`).
   - Локализованный предпросмотр урона для `Sharpness` (`tooltip.libri.sharpness_damage`).
 - **`client/ModMenuIntegration`**, **`config/ModConfigScreen`**: Экран Cloth Config через ModMenu (настроек уровней нет: предел чар снят, уровни поднимает рунный алтарь).
-- **`config/ModConfig`**: GSON-конфигурация (`config/libri.json`): `removeAnvilCap` (`true`), `resonanceMaxBlocks` (`16`), `siftingJunkBlocks`, настройки `Trophy`.
+- **`config/ModConfig`**: GSON-конфигурация (`config/libri.json`, для мира `serverconfig/libri.json` в его папке): `removeAnvilCap` (`true`), `resonanceMaxBlocks` (`16`), `siftingJunkBlocks`, настройки `Trophy`.
 - **`config/FurnaceEnchantmentData`**: Duck-интерфейс для `AbstractFurnaceBlockEntity` (`smeltingSpeed`, `fuelEfficiency`, `baseCookTimeTotal`).
 - **`enchantment/ModEnchantments`**, **`ModEnchantmentHelper`**, **`ParalysisEffect`**: 21 зачарование + статус-эффект паралича.
 - **`event/ModEventHandlers`**:
@@ -30,6 +32,8 @@ Fabric-мод, оверхоул зачарований и механик сна�
 - **Источник чар только один, алхимический стол.** Остальные закрыты: `LootEnchantmentMixin` (лут), `EnchantmentHelperMixin` (снаряжение мобов), `VillagerTradeMixin` + `AbstractVillagerMixin` (торговля), `EnchantingTableBlockMixin` (старые столы), рецепт стола отключён через `fabric:load_conditions`.
 - **`ModCreativeTab`** + `CreativeTabLookMixin`: Вкладка `libri:main` с собственным фоном, ярлыком и ползунком.
 - **`artifact/`**: `ModArtifacts` (15 артефактов и 3 пояса), `ArtifactContainer` (слоты 0–5 типизированные, 6–20 открывает пояс; индексы сохраняются, менять нельзя), `ArtifactEffects` (пассивные эффекты), `ArtifactCombat` (урон, Феникс, молния).
+- **`item/`**: `ArtifactItem`, `BeltItem`. **`helper/TelepathyHelper`**: сбор дропа для Телекинеза и Резонанса.
+- **`network/`**: пакеты слотов артефактов, вкладок кузни и настроек (`ModNetworking`, `ConfigSyncPayload`).
 - **`menu/`**, **`client/gui/`**: Алхимический стол и кузня. Каждая вкладка кузни — отдельное меню: `ForgeCombineMenu` наследует наковальню, `ForgeDisenchantMenu` — точило, `ForgeGemsMenu` принимает только снаряжение, гнёзда самоцветов закрыты до появления своих самоцветов.
 - **`savage/`**, **`client/savage/`**: четыре дикаря одним классом `InfectedSavage` + `SavageKind` (характеристики, тики ударов и звуков). Модели и анимации лежат в `assets/libri/savage/*.json`; их, текстуры, звуки, осколок, яйца и окно алтаря создаёт `mob-preview/export.py`: править там. `SavageGroups` отправляет группы к игрокам, размер и частота зависят от расстояния до метеорита.
 - **`meteorite/`**: единственный метеорит мира. Структура `libri:meteorite`, размещение `concentric_rings` (`data/libri/worldgen`), блоки и поиск места `ModMeteorite.find`. Чанк выбирает `MeteoritePlace` (через `MeteoritePlaceMixin`): всегда суша, 1700–3500 блоков от центра.
@@ -72,17 +76,40 @@ Fabric-мод, оверхоул зачарований и механик сна�
 - **Наковальня:** `AnvilScreenHandlerMixin` (`createResult`), `AnvilScreenMixin` (Client, `extractLabels`), `ForgingScreenHandlerAccessor` (`access`, зарегистрирован в `libri.mixins.json`). Оба миксина снимают лимит 40 при `ModConfig.get().removeAnvilCap`. Первый также не даёт складывать равные уровни и сохраняет уровни выше ванильных.
 - **Точило:** `GrindstoneSlotMixin` (`GrindstoneMenu$2`, `$3`), `GrindstoneDisenchantMixin`, `GrindstoneTakeMixin` (`GrindstoneMenu$4`), `GrindstoneScreenHandlerAccessor`.
 - **Печи:** `FurnaceBlockEntityMixin` (`ValueInput`/`ValueOutput`/`serverTick`), `FurnaceBlockEntityAccessor`, `BlockItemMixin`.
-- **Дроп и сущности:** `BlockDropMixin`, `EntityDropMixin`, `LivingEntityDropMixin`, `SacrificeMixin`, `PlayerDropMixin`, `ItemStackMixin`, `HushMixin`.
+- **Дроп и сущности:** `BlockDropMixin`, `EntityDropMixin`, `LivingEntityDropMixin`, `SacrificeMixin`, `PlayerDropMixin`, `ItemStackMixin`, `HushMixin`, `BlockBehaviourDropMixin`.
+- **Источники чар:** `LootEnchantmentMixin`, `VillagerTradeMixin`, `AbstractVillagerMixin`, `EnchantingTableBlockMixin`.
+- **Паралич:** `ParalysisLivingEntityMixin` (прыжок), `ParalysisCreeperMixin` (взрыв), `ParalysisEndermanMixin` (телепорт).
+- **Артефакты:** `PlayerArtifactMixin` (сохранение и выпадение при смерти), `LivingEntityArtifactMixin` (урон, двойная добыча, эффекты), `PotionContentsMixin` и `ThrownPotionMixin` (Песочные часы алхимика), `MinecraftGlowMixin` (Око бездны), панель слотов: `ContainerScreenArtifactsMixin`, `InventoryScreenArtifactsMixin`, `CreativeScreenArtifactsMixin`, `RecipeBookScreenArtifactsMixin`.
+- **Вкладка и вид книг:** `CreativeTabLookMixin`, `CreativeModeTabsMixin`, `ItemModelResolverMixin`, `CustomModelDataPropertyMixin`.
+- **Метеорит:** `MeteoritePlaceMixin`.
 
 ---
 
 ## Тесты
 
-`src/gametest` — игровые тесты на все 21 чару (сервер) и на клиентскую часть Тишины и Остроты. В обычную сборку не входят:
+`src/gametest`, в обычную сборку не входят:
 
 `gradlew runGameTest runClientGameTest -Pgametest`
 
+- `LibriGameTests`: сервер, чары и остальные механики.
+- Клиентские, часть выбирает `-Dlibri.test.part` у самой игры: `LibriClientGameTest` (`screens`, окна и звуки), `MeteoriteClientGameTest` (`world`, генерация метеорита, семя мира в `-Dlibri.test.seed`), `RecipeViewerClientGameTest` (`viewer`, нужен JEI, REI или RRV в `mods`).
+
+## Генераторы ресурсов
+
+В git лежат только скрипты, всё, что они создают рядом с собой, исключено в `.gitignore`.
+
+- `design-preview/`: вкладка, окна, значки и рецепты алхимического стола.
+- `model-preview/`: модели и текстуры алхимического стола и кузни.
+- `mob-preview/`: дикари, их звуки, ахеронит, яйца призыва, окно алтаря.
+
+## История версий
+
+- **1.12.0:** рецепты алхимического стола в JEI, REI и RRV.
+- **До 1.11.1:** алхимический стол, кузня, артефакты и пояса; прочие источники чар закрыты; заражённые дикари, метеорит, ахеронит, рунный алтарь; уровни чар больше не настраиваются в конфиге.
+
 ## Исправления в `1.7.14`
+
+Список относится к той версии: книги в сундуках (пункт 1) с тех пор убраны.
 
 1. **Сундуки:** книги Libri снова выпадают (15%) и охватывают весь список чар; раньше пул отдавал пустую книгу. Книги добавляются и в таблицы, заменённые датапаком (в том числе экспериментом `trade_rebalance`).
 2. **Вечность:** прочность не тратится и при броске трезубца.
