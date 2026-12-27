@@ -4,21 +4,25 @@ import com.libri.LibriMod;
 import com.libri.artifact.ArtifactHolder;
 import com.libri.client.gui.ArtifactsButton;
 import com.libri.client.gui.ArtifactsTabOverlay;
-import com.libri.enchantment.ModEnchantmentHelper;
 import com.libri.network.ModNetworking;
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
-import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
+import com.libri.config.ModConfig;
+import com.libri.enchantment.ModEnchantmentHelper;
+import com.libri.mixin.CreativeModeTabsAccessor;
+import com.libri.network.ConfigSyncPayload;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -32,6 +36,16 @@ import java.util.Set;
 public class LibriClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        ModConfig.setOnConfigChanged(() -> {
+            Minecraft client = Minecraft.getInstance();
+            if (client != null) {
+                client.execute(() -> CreativeModeTabsAccessor.libri$setCachedParameters(null));
+            }
+        });
+        ClientPlayNetworking.registerGlobalReceiver(ConfigSyncPayload.TYPE, (payload, context) ->
+                context.client().execute(() -> ModConfig.applyRemoteSync(payload.json())));
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ModConfig.clearRemoteSync());
+
         ClientPlayNetworking.registerGlobalReceiver(ModNetworking.ArtifactSyncPayload.TYPE, (payload, context) ->
                 context.client().execute(() -> {
                     var player = context.client().player;
@@ -72,7 +86,7 @@ public class LibriClient implements ClientModInitializer {
             int sharpnessLevel = ModEnchantmentHelper.getLevel(Enchantments.SHARPNESS, stack);
             if (sharpnessLevel <= 0) return;
 
-            float baseDamage = 0f;
+            float baseDamage = 1f; // the player's own attack damage, as in the vanilla tooltip
             var attrModifiers = stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
             for (var modifier : attrModifiers.modifiers()) {
                 if (modifier.attribute() == Attributes.ATTACK_DAMAGE

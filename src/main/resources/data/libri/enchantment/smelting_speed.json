@@ -5,7 +5,7 @@
     "supported_items": "#libri:enchantable/furnace",
     "primary_items": "#libri:enchantable/furnace",
     "weight": 2,
-    "max_level": 10,
+    "max_level": 5,
     "min_cost": {
         "base": 10,
         "per_level_above_first": 5

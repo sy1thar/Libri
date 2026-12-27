@@ -9,10 +9,16 @@
         "libri:smelting_speed",
         "libri:fuel_efficiency",
         "libri:smelting_touch",
-        "libri:soulbound",
+        "libri:kiln_touch",
         "libri:sifting",
         "libri:resonance",
         "libri:trophy",
-        "libri:hush"
+        "libri:hush",
+        "libri:crusher",
+        "libri:lumberjack",
+        "libri:snow_walker",
+        "libri:night_vision",
+        "libri:lava_walker",
+        "libri:wisdom"
     ]
 }

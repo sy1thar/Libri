@@ -1,6 +1,8 @@
 {
     "replace": false,
     "values": [
-        "libri:paralysis"
+        "libri:eternity",
+        "libri:paralysis",
+        "libri:soulbound"
     ]
 }

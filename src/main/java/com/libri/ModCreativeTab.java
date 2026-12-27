@@ -36,14 +36,20 @@ public class ModCreativeTab {
                                 addEnchantedBook(entries, registry, ModEnchantments.SMELTING_SPEED);
                                 addEnchantedBook(entries, registry, ModEnchantments.FUEL_EFFICIENCY);
                                 addEnchantedBook(entries, registry, ModEnchantments.SMELTING_TOUCH);
+                                addEnchantedBook(entries, registry, ModEnchantments.KILN_TOUCH);
                                 addEnchantedBook(entries, registry, ModEnchantments.HUSH);
                                 addEnchantedBook(entries, registry, ModEnchantments.SOULBOUND);
                                 addEnchantedBook(entries, registry, ModEnchantments.SIFTING);
                                 addEnchantedBook(entries, registry, ModEnchantments.RESONANCE);
                                 addEnchantedBook(entries, registry, ModEnchantments.TROPHY);
                                 addEnchantedBook(entries, registry, ModEnchantments.PARALYSIS);
+                                addEnchantedBook(entries, registry, ModEnchantments.CRUSHER);
+                                addEnchantedBook(entries, registry, ModEnchantments.LUMBERJACK);
+                                addEnchantedBook(entries, registry, ModEnchantments.SNOW_WALKER);
+                                addEnchantedBook(entries, registry, ModEnchantments.NIGHT_VISION);
+                                addEnchantedBook(entries, registry, ModEnchantments.LAVA_WALKER);
+                                addEnchantedBook(entries, registry, ModEnchantments.WISDOM);
                             });
-                            entries.accept(LibriMod.ADVANCED_ANVIL_ITEM);
                             entries.accept(LibriMod.ALCHEMY_TABLE_ITEM);
                             entries.accept(LibriMod.FORGE_ITEM);
                             entries.accept(LibriMod.ANGEL_RING);
@@ -55,10 +61,10 @@ public class ModCreativeTab {
     private static void addEnchantedBook(CreativeModeTab.Output entries, HolderLookup.RegistryLookup<net.minecraft.world.item.enchantment.Enchantment> registry,
                                           net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.Enchantment> key) {
         registry.get(key).ifPresent(entry -> {
-            int level = entry.value().getMaxLevel();
+            int maxLevel = entry.value().getMaxLevel();
             ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
             var builder = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-            builder.upgrade(entry, level);
+            builder.upgrade(entry, maxLevel);
             book.set(DataComponents.STORED_ENCHANTMENTS, builder.toImmutable());
             ModEnchantmentHelper.applyCustomBookModel(book);
             entries.accept(book);

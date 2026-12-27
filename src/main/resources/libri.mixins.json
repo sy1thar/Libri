@@ -4,12 +4,12 @@
     "compatibilityLevel": "JAVA_25",
     "mixins": [
         "EnchantmentMixin",
-        "EnchantmentIsAcceptableMixin",
         "EnchantmentHelperMixin",
         "ItemStackMixin",
+        "CreativeModeTabsMixin",
         "EnchantmentLevelMixin",
         "AnvilScreenHandlerMixin",
-        "ForgingScreenHandlerAccessor",
+        "BlockBehaviourDropMixin",
         "BlockDropMixin",
         "EntityDropMixin",
         "LivingEntityDropMixin",
@@ -24,9 +24,14 @@
         "GrindstoneSlotMixin",
         "GrindstoneTakeMixin",
         "HushMixin",
+        "ServerPlayerGameModeAccessor",
         "PlayerDropMixin",
         "PlayerArtifactMixin",
-        "CreativeModeTabsMixin"
+        "BlockTransformerMixin",
+        "PowderSnowBlockMixin",
+        "ParalysisLivingEntityMixin",
+        "ParalysisCreeperMixin",
+        "ParalysisEndermanMixin"
     ],
     "injectors": {
         "defaultRequire": 1
@@ -38,6 +43,10 @@
         "ContainerScreenArtifactsMixin",
         "InventoryScreenArtifactsMixin",
         "CreativeScreenArtifactsMixin",
-        "RecipeBookScreenArtifactsMixin"
+        "RecipeBookScreenArtifactsMixin",
+        "CreativeModeTabsAccessor",
+        "HushClientLevelMixin",
+        "CustomModelDataPropertyMixin",
+        "ItemModelResolverMixin"
     ]
 }

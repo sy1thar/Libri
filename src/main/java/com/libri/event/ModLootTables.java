@@ -5,6 +5,7 @@ import com.libri.enchantment.ModEnchantments;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -17,6 +18,8 @@ import net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ConstantValue;
 
+import java.util.List;
+
 public class ModLootTables {
     private static final Identifier[] CHEST_TABLES = {
             Identifier.fromNamespaceAndPath("minecraft", "chests/simple_dungeon"),
@@ -28,7 +31,10 @@ public class ModLootTables {
             Identifier.fromNamespaceAndPath("minecraft", "chests/woodland_mansion"),
             Identifier.fromNamespaceAndPath("minecraft", "chests/ancient_city"),
             Identifier.fromNamespaceAndPath("minecraft", "chests/end_city_treasure"),
-            Identifier.fromNamespaceAndPath("minecraft", "chests/bastion_treasure")
+            Identifier.fromNamespaceAndPath("minecraft", "chests/bastion_treasure"),
+            Identifier.fromNamespaceAndPath("minecraft", "chests/pillager_outpost"),
+            Identifier.fromNamespaceAndPath("minecraft", "chests/nether_bridge"),
+            Identifier.fromNamespaceAndPath("minecraft", "chests/trial_chambers/reward")
     };
 
     private static final Identifier NETHER_BRIDGE = Identifier.fromNamespaceAndPath("minecraft", "chests/nether_bridge");
@@ -41,18 +47,18 @@ public class ModLootTables {
 
     public static void register() {
         LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
-            if (source.isBuiltin()) {
-                if (isChestTable(key)) {
-                    tableBuilder.withPool(createTreasurePool(registries, 0.15f));
-                }
-                if (key.identifier().equals(Identifier.fromNamespaceAndPath("minecraft", "chests/ancient_city"))) {
-                    tableBuilder.withPool(createSoulboundPool(registries, 0.025f));
-                }
+            // The source is not checked on purpose: vanilla's own trade_rebalance pack counts as a data pack
+            // and replaces several of these tables, which would make Soulbound impossible to find.
+            if (isChestTable(key)) {
+                tableBuilder.withPool(createBookPool(registries, 0.15f, CHEST_ENCHANTMENTS));
+            }
+            if (key.identifier().equals(Identifier.fromNamespaceAndPath("minecraft", "chests/ancient_city"))) {
+                tableBuilder.withPool(createBookPool(registries, 0.05f, List.of(ModEnchantments.SOULBOUND)));
+            }
 
-                float angelRingChance = getAngelRingNetherChance(key);
-                if (angelRingChance > 0f) {
-                    tableBuilder.withPool(createAngelRingPool(angelRingChance));
-                }
+            float angelRingChance = getAngelRingNetherChance(key);
+            if (angelRingChance > 0f) {
+                tableBuilder.withPool(createAngelRingPool(angelRingChance));
             }
         });
     }
@@ -87,55 +93,41 @@ public class ModLootTables {
         return false;
     }
 
-    @SuppressWarnings("unchecked")
-    private static LootPool.Builder createTreasurePool(HolderLookup.Provider registries, float chance) {
-        LootPool.Builder pool = LootPool.lootPool()
-                .setRolls(Holder.direct(new ConstantValue(1)))
-                .when(LootItemRandomChanceCondition.randomChance(chance));
+    private static final List<ResourceKey<Enchantment>> CHEST_ENCHANTMENTS = List.of(
+            ModEnchantments.ETERNITY,
+            ModEnchantments.TELEKINESIS,
+            ModEnchantments.PHOENIX,
+            ModEnchantments.SACRIFICE,
+            ModEnchantments.SWIFT_STRIKE,
+            ModEnchantments.SMELTING_SPEED,
+            ModEnchantments.FUEL_EFFICIENCY,
+            ModEnchantments.SMELTING_TOUCH,
+            ModEnchantments.KILN_TOUCH,
+            ModEnchantments.HUSH,
+            ModEnchantments.SIFTING,
+            ModEnchantments.RESONANCE,
+            ModEnchantments.TROPHY,
+            ModEnchantments.PARALYSIS,
+            ModEnchantments.CRUSHER,
+            ModEnchantments.LUMBERJACK,
+            ModEnchantments.SNOW_WALKER,
+            ModEnchantments.NIGHT_VISION,
+            ModEnchantments.LAVA_WALKER,
+            ModEnchantments.WISDOM
+    );
 
+    private static LootPool.Builder createBookPool(HolderLookup.Provider registries, float chance, List<ResourceKey<Enchantment>> keys) {
         HolderLookup.RegistryLookup<Enchantment> registry = registries.lookupOrThrow(Registries.ENCHANTMENT);
-        var builder = EnchantRandomlyFunction.randomApplicableEnchantment(registry);
-        boolean valid = true;
-        for (ResourceKey<Enchantment> key : new ResourceKey[]{
-                ModEnchantments.ETERNITY,
-                ModEnchantments.TELEKINESIS,
-                ModEnchantments.PHOENIX,
-                ModEnchantments.SACRIFICE,
-                ModEnchantments.SWIFT_STRIKE,
-                ModEnchantments.PARALYSIS
-        }) {
-            try {
-                builder.withEnchantment(registry.getOrThrow(key));
-            } catch (Exception e) {
-                valid = false;
-                break;
-            }
-        }
-        if (valid) {
-            pool.add(LootItem.lootTableItem(Items.ENCHANTED_BOOK));
-            pool.apply(builder);
-        } else {
-            pool.add(LootItem.lootTableItem(Items.BOOK));
-        }
+        List<Holder.Reference<Enchantment>> options = keys.stream().map(registry::getOrThrow).toList();
 
-        return pool;
-    }
-
-    private static LootPool.Builder createSoulboundPool(HolderLookup.Provider registries, float chance) {
-        LootPool.Builder pool = LootPool.lootPool()
+        // Start from a plain book: the function turns it into an enchanted one. An enchanted book as
+        // input fails the compatibility check for every enchantment and stays empty.
+        return LootPool.lootPool()
                 .setRolls(Holder.direct(new ConstantValue(1)))
-                .when(LootItemRandomChanceCondition.randomChance(chance));
-
-        HolderLookup.RegistryLookup<Enchantment> registry = registries.lookupOrThrow(Registries.ENCHANTMENT);
-        var builder = EnchantRandomlyFunction.randomApplicableEnchantment(registry);
-        try {
-            builder.withEnchantment(registry.getOrThrow(ModEnchantments.SOULBOUND));
-            pool.add(LootItem.lootTableItem(Items.ENCHANTED_BOOK));
-            pool.apply(builder);
-        } catch (Exception ignored) {
-            pool.add(LootItem.lootTableItem(Items.BOOK));
-        }
-
-        return pool;
+                .when(LootItemRandomChanceCondition.randomChance(chance))
+                .add(LootItem.lootTableItem(Items.BOOK))
+                .apply(EnchantRandomlyFunction.randomEnchantment()
+                        .withOneOf(HolderSet.direct(options))
+                        .allowingIncompatibleEnchantments());
     }
 }
