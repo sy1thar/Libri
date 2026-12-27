@@ -1,6 +1,6 @@
 # Libri — паспорт проекта (для контекста ИИ)
 
-Fabric-мод, оверхоул зачарований и механик снаряжения.
+Магический Fabric-мод: чары из алхимического стола, рунный алтарь, артефакты, метеорит и заражённые дикари.
 **Актуальная версия (`main`):** `1.12.0+26.3` | **MC:** `26.3` | **Java:** `25` | **Fabric Loader:** `≥0.20.1` | **Fabric API:** `0.166.0+26.3` | **Cloth Config:** `26.3.159` | **ModMenu:** `21.0.0` (опционально).
 **MOD_ID:** `libri`. Серверно-клиентский мод (тултипы и локализация в `LibriClient`, экран наковальни `AnvilScreenMixin`, окна и модели в `client/`).
 **Ветки:** только `main` (`26.3`), вся разработка идёт в ней. Код старых портов `1.7.7` для `1.20.1`–`26.2` лежит в тегах `v1.7.7+<mc>`, готовых файлов для них больше нет. Последняя сборка всегда одна, в `releases/` (папка не в git).
@@ -44,16 +44,18 @@ Fabric-мод, оверхоул зачарований и механик сна�
 
 ## Зачарования (21)
 
-| Чара | Макс. уровень | Реализация | Допустимые предметы / слоты | Способ получения |
+Книга всегда создаётся с уровнем I. «От I»: `max_level` в JSON больше 1, рунный алтарь поднимает такую чару до 255. Остальные не повышаются.
+
+| Чара | Уровень | Реализация | Допустимые предметы / слоты | Способ получения |
 | :--- | :---: | :--- | :--- | :--- |
 | **Eternity** | 1 | `ItemStackMixin` (`applyDamage`) | `#minecraft:enchantable/durability` | Алхимический стол |
 | **Phoenix** | 1 | `ModEventHandlers` (пассивный тик ремонта) | `#minecraft:enchantable/durability` | Алхимический стол |
 | **Telekinesis** | 1 | `BlockDropMixin` + `EntityDropMixin` + `TelepathyHelper` | `#libri:enchantable/telekinesis` | Алхимический стол |
 | **Smelting Touch** | 1 | `BlockDropMixin` (переплавка с поддержкой multi-stack) | `#libri:enchantable/smelting_touch` | Алхимический стол |
-| **Smelting Speed** | 5 | `FurnaceBlockEntityMixin` | `#libri:enchantable/furnace` | Алхимический стол |
-| **Fuel Efficiency** | 5 | `FurnaceBlockEntityMixin` | `#libri:enchantable/furnace` | Алхимический стол |
-| **Sacrifice** | 2 | `SacrificeMixin` + `EntityDropMixin` | Оружие (`mainhand`) | Алхимический стол |
-| **Swift Strike** | 2 | `ModEventHandlers` | Оружие (`mainhand`) | Алхимический стол |
+| **Smelting Speed** | от I | `FurnaceBlockEntityMixin` | `#libri:enchantable/furnace` | Алхимический стол |
+| **Fuel Efficiency** | от I | `FurnaceBlockEntityMixin` | `#libri:enchantable/furnace` | Алхимический стол |
+| **Sacrifice** | от I | `SacrificeMixin` + `EntityDropMixin` | Оружие (`mainhand`) | Алхимический стол |
+| **Swift Strike** | от I | `ModEventHandlers` | Оружие (`mainhand`) | Алхимический стол |
 | **Hush** | 1 | `HushMixin` (сервер: `GameEvent.STEP`, `HIT_GROUND`, `BLOCK_DESTROY`, `levelEvent` 2001) + `HushClientLevelMixin` (звуки самого игрока) | Поножи | Алхимический стол |
 | **Soulbound** | 1 | `PlayerDropMixin` + `COPY_FROM` | Любые с прочностью/предметы | Алхимический стол |
 | **Sifting** | 1 | `BlockDropMixin` (`siftingJunkBlocks`) | `#libri:enchantable/sifting` | Алхимический стол |
@@ -63,10 +65,10 @@ Fabric-мод, оверхоул зачарований и механик сна�
 | **Kiln Touch** | 1 | `BlockDropMixin` | Инструменты добычи | Алхимический стол |
 | **Crusher** | 1 | `ModEventHandlers` (3x3) | Кирки, лопаты, топоры | Алхимический стол |
 | **Lumberjack** | 1 | `ModEventHandlers` | Топоры | Алхимический стол |
-| **Wisdom** | 3 | JSON-эффекты `block_experience`, `mob_experience` | Инструменты и оружие | Алхимический стол |
+| **Wisdom** | от I | JSON-эффекты `block_experience`, `mob_experience` | Инструменты и оружие | Алхимический стол |
 | **Snow Walker** | 1 | `PowderSnowBlockMixin` | Ботинки | Алхимический стол |
 | **Night Vision** | 1 | `ModEventHandlers` | Шлемы | Алхимический стол |
-| **Lava Walker** | 2 | JSON `replace_disk` + `CooledObsidianBlock` | Ботинки | Алхимический стол |
+| **Lava Walker** | от I | JSON `replace_disk` + `CooledObsidianBlock` | Ботинки | Алхимический стол |
 
 ---
 

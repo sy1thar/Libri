@@ -12,7 +12,7 @@
 <a name="english"></a>
 ## 🇬🇧 English
 
-> **Libri** is a lightweight enchantment overhaul for Minecraft that introduces unique enchantments, custom enchanted books, quality-of-life improvements, and deep customization—all while maintaining balanced progression.
+> **Libri** is a magic mod for Minecraft: enchanted books brewed at an alchemy table, runes that raise them without a limit, artifacts, and a meteorite whose infection turns the living into savages.
 
 ### ✨ Features
 
@@ -27,42 +27,44 @@
 
 ### 🔮 Enchantments (21 Unique Enchantments)
 
+Every book is made at level `I`. Enchantments marked **`I` and up** are then raised at the Rune Altar to any level you want: 3, 10, 100. The others do the same thing at every level, so they stay at `I`.
+
 #### 🛡️ Durability & Maintenance
-| Enchantment | Max Level | Effect |
+| Enchantment | Level | Effect |
 | :--- | :---: | :--- |
 | **Eternity** | `I` | The item becomes indestructible and will never lose durability (Treasure). |
 | **Phoenix** | `I` | Steadily and passively repairs the item's durability over time (1 durability every 2 seconds). |
 | **Soulbound** | `I` | Prevents the item from dropping on death; keeps it safely in your inventory instead. |
 
 #### ⛏️ Mining & Utility
-| Enchantment | Max Level | Effect |
+| Enchantment | Level | Effect |
 | :--- | :---: | :--- |
 | **Crusher** | `I` | Mined blocks break in a 3x3 area with per-tool filtering (sneak to break 1 block). |
 | **Lumberjack** | `I` | Chops down entire connected tree trunks when leaves are present (sneak to break 1 block). |
 | **Telekinesis** | `I` | Mined blocks and drops go directly into your inventory. |
 | **Smelting Touch** | `I` | Automatically smelts mined ores only (e.g., Iron Ore drops Iron Ingot; does not smelt stone/wood). |
 | **Kiln Touch** | `I` | Automatically smelts everything smeltable except ores (e.g., Cobblestone → Stone, Sand → Glass, Logs → Charcoal). |
-| **Smelting Speed** | `V` | Speeds up furnace smelting time per level. |
-| **Fuel Efficiency** | `V` | Increases fuel burn time per level. |
+| **Smelting Speed** | `I` and up | Speeds up furnace smelting time per level. |
+| **Fuel Efficiency** | `I` and up | Increases fuel burn time per level. |
 | **Sifting** | `I` | Automatically destroys junk blocks like cobblestone and diorite while mining. |
 | **Resonance** | `I` | Vein mines identical ores in a chain reaction and perfectly stacks the drops. |
 | **Hush** | `I` | Makes block breaking completely silent and hides footsteps from sculk sensors. |
 
 #### ⚔️ Combat & Hunting
-| Enchantment | Max Level | Effect |
+| Enchantment | Level | Effect |
 | :--- | :---: | :--- |
-| **Sacrifice** | `II` | Converts mob drops directly into extra XP (+50% at level II, +50% per *Looting* level). |
-| **Swift Strike** | `II` | Increases your weapon's attack speed. |
+| **Sacrifice** | `I` and up | Converts mob drops directly into extra XP (+50% per level above I, +50% per *Looting* level). |
+| **Swift Strike** | `I` and up | Increases your weapon's attack speed. |
 | **Trophy** | `I` | Increases the chance of dropping mob and player heads and rarely drops spawn eggs. |
 | **Paralysis** | `I` | Immobilizes targets hit by arrows shot from a bow/crossbow and prevents paralyzed attackers from dealing damage. |
-| **Wisdom** | `III` | Multiplies experience gained from mining ores and killing mobs (`×2`–`×4`) while keeping all item drops. |
+| **Wisdom** | `I` and up | Multiplies experience gained from mining ores and killing mobs (`×2` at level I, one more per level) while keeping all item drops. |
 
 #### 🛡️ Armor & Mobility
-| Enchantment | Max Level | Effect |
+| Enchantment | Level | Effect |
 | :--- | :---: | :--- |
 | **Snow Walker** | `I` | Allows walking on powder snow without sinking while wearing any boots. |
 | **Night Vision** | `I` | Grants permanent Night Vision while wearing the enchanted helmet. |
-| **Lava Walker** | `II` | Turns lava beneath your feet into temporary Cooled Obsidian and grants immunity to magma/campfire stepping damage. |
+| **Lava Walker** | `I` and up | Turns lava beneath your feet into temporary Cooled Obsidian and grants immunity to magma/campfire stepping damage. |
 
 ### 💍 Artifacts, Belts and Workstations
 
@@ -144,7 +146,7 @@ To run **Libri**, ensure you have the following installed:
 <a name="русский"></a>
 ## 🇷🇺 Русский
 
-> **Libri** — это лёгкий мод на переработку системы зачарований для Minecraft, который добавляет уникальные эффекты, уникальные книги зачарований, улучшения качества жизни (QoL) и глубокую настройку, сохраняя при этом игровой баланс.
+> **Libri** — это магический мод для Minecraft: книги чар, которые создаются в алхимическом столе, руны, поднимающие их уровень без предела, артефакты и метеорит, чья зараза превращает живых в дикарей.
 
 ### ✨ Особенности
 
@@ -159,42 +161,44 @@ To run **Libri**, ensure you have the following installed:
 
 ### 🔮 Зачарования (21 уникальное зачарование)
 
+Любая книга создаётся с уровнем `I`. Чары с пометкой **от `I`** вы сами поднимаете на рунном алтаре до любого уровня: хоть 3, хоть 10, хоть 100. Остальные на любом уровне действуют одинаково, поэтому у них всегда `I`.
+
 #### 🛡️ Прочность и обслуживание
-| Зачарование | Макс. уровень | Эффект |
+| Зачарование | Уровень | Эффект |
 | :--- | :---: | :--- |
 | **Eternity (Вечность)** | `I` | Предмет становится неразрушимым и больше никогда не теряет прочность (Сокровище). |
 | **Phoenix (Феникс)** | `I` | Постепенно и пассивно восстанавливает прочность предмета со временем (1 ед. каждые 2 секунды). |
 | **Soulbound (Завещание)** | `I` | Предмет не выпадает при смерти, а гарантированно сохраняется в инвентаре. |
 
 #### ⛏️ Добыча и утилиты
-| Зачарование | Макс. уровень | Эффект |
+| Зачарование | Уровень | Эффект |
 | :--- | :---: | :--- |
 | **Crusher (Крушитель)** | `I` | Ломает породу в области 3x3 с фильтрацией по инструменту (Shift — 1 блок). |
 | **Lumberjack (Лесоруб)** | `I` | Срубает дерево целиком при наличии листвы (Shift — 1 блок). |
 | **Telekinesis (Телекинез)** | `I` | Добытые блоки и лут попадают сразу к вам в инвентарь. |
 | **Smelting Touch (Автоплавка)** | `I` | Автоматически переплавляет **только добытую руду** (булыжник, песок и прочее не плавит). |
 | **Kiln Touch (Обжиг)** | `I` | Автоматически переплавляет **всё добытое, кроме руды** (булыжник → камень, песок → стекло, брёвна → уголь и т.д.). |
-| **Smelting Speed (Скорость переплавки)** | `V` | Ускоряет процесс переплавки в печи с каждым уровнем. |
-| **Fuel Efficiency (Эффективность топлива)** | `V` | Увеличивает время горения топлива с каждым уровнем. |
+| **Smelting Speed (Скорость переплавки)** | от `I` | Ускоряет процесс переплавки в печи с каждым уровнем. |
+| **Fuel Efficiency (Эффективность топлива)** | от `I` | Увеличивает время горения топлива с каждым уровнем. |
 | **Sifting (Просеивание)** | `I` | Автоматически удаляет мусорные блоки (булыжник, диорит и др.) при копании. |
 | **Resonance (Резонанс)** | `I` | Ломает цепочку из одинаковых руд за один удар и собирает лут в один стак. |
 | **Hush (Тишина)** | `I` | Ломание блоков становится полностью бесшумным, а скалк-сенсоры больше не чувствуют ваши шаги. |
 
 #### ⚔️ Бой и охота
-| Зачарование | Макс. уровень | Эффект |
+| Зачарование | Уровень | Эффект |
 | :--- | :---: | :--- |
-| **Sacrifice (Жертвоприношение)** | `II` | Превращает лут из мобов напрямую в дополнительный опыт (+50% на уровне II, +50% за каждый уровень *Добычи / Looting*). |
-| **Swift Strike (Быстрый удар)** | `II` | Увеличивает скорость атаки вашим оружием. |
+| **Sacrifice (Жертвоприношение)** | от `I` | Превращает лут из мобов напрямую в дополнительный опыт (+50% за каждый уровень выше I, +50% за каждый уровень *Добычи / Looting*). |
+| **Swift Strike (Быстрый удар)** | от `I` | Увеличивает скорость атаки вашим оружием. |
 | **Trophy (Трофей)** | `I` | Повышает шанс выбить голову моба или игрока и с небольшим шансом выбивает яйцо призыва. |
 | **Paralysis (Паралич)** | `I` | Обездвиживает цель при попадании стрелой и не даёт парализованным атаковать. |
-| **Wisdom (Мудрость)** | `III` | Умножает опыт, получаемый за добычу руд и убийство мобов (`×2`–`×4`), не уничтожая дроп предметов. |
+| **Wisdom (Мудрость)** | от `I` | Умножает опыт, получаемый за добычу руд и убийство мобов (`×2` на уровне I, ещё +1 за каждый следующий), не уничтожая дроп предметов. |
 
 #### 🛡️ Броня и передвижение
-| Зачарование | Макс. уровень | Эффект |
+| Зачарование | Уровень | Эффект |
 | :--- | :---: | :--- |
 | **Snow Walker (Снегоступ)** | `I` | Позволяет ходить по рыхлому снегу не проваливаясь в любых ботинках. |
 | **Night Vision (Ночное зрение)** | `I` | Даёт постоянное ночное зрение, пока надет зачарованный шлем. |
-| **Lava Walker (Лавоход)** | `II` | Замораживает лаву под ногами во временный остывший обсидиан и защищает от ожогов при ходьбе по магме. |
+| **Lava Walker (Лавоход)** | от `I` | Замораживает лаву под ногами во временный остывший обсидиан и защищает от ожогов при ходьбе по магме. |
 
 ### 💍 Артефакты, пояса и рабочие блоки
 
