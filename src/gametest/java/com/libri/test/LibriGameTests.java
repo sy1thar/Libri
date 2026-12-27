@@ -1210,7 +1210,10 @@ public class LibriGameTests {
 
         h.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements().forEach(any -> {
             ItemStack book = EnchantmentHelper.createBook(new EnchantmentInstance(any, 1));
-            h.assertTrue(menu.getSlot(0).mayPlace(book), any.key().identifier() + " can be raised");
+            boolean raisable = ModEnchantmentHelper.isModEnchantment(any)
+                    ? List.of("wisdom", "lava_walker", "swift_strike", "sacrifice", "smelting_speed", "fuel_efficiency", "phoenix").contains(any.key().identifier().getPath())
+                    : any.value().getMaxLevel() > 1;
+            eq(h, raisable, menu.getSlot(0).mayPlace(book), any.key().identifier() + " can be raised");
         });
 
         menu.getSlot(0).set(with(h, Items.ENCHANTED_BOOK, ModEnchantments.WISDOM, 1));

@@ -3,11 +3,14 @@ package com.libri.menu;
 import com.libri.LibriMod;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
@@ -30,6 +33,8 @@ public class RuneAltarMenu extends AbstractContainerMenu {
     public static final int RESULT_SLOT = 2;
     private static final int OWN_SLOTS = 3;
     private static final int ALL_SLOTS = OWN_SLOTS + 36;
+
+    private static final TagKey<Enchantment> RAISABLE = TagKey.create(Registries.ENCHANTMENT, Identifier.fromNamespaceAndPath(LibriMod.MOD_ID, "raisable"));
 
     /** The highest level the game can store. */
     public static final int MAX_LEVEL = 255;
@@ -103,12 +108,17 @@ public class RuneAltarMenu extends AbstractContainerMenu {
         return Math.min(MAX_EXPERIENCE, Math.round(level * (level + 5) / 2.5f));
     }
 
-    /** Level of a book that can be raised, otherwise 0. The book must hold exactly one enchantment, whichever it is. */
+    /** Level of a book that can be raised, otherwise 0. The book must hold exactly one enchantment that gets stronger with levels. */
     public static int upgradableLevel(ItemStack stack) {
         Holder<Enchantment> enchantment = enchantment(stack);
-        if (enchantment == null) return 0;
+        if (enchantment == null || !canBeRaised(enchantment)) return 0;
         int level = stack.get(DataComponents.STORED_ENCHANTMENTS).getLevel(enchantment);
         return level < MAX_LEVEL ? level : 0;
+    }
+
+    /** Vanilla enchantments with several levels, and Libri's own ones from the tag: those all have max_level 1. */
+    public static boolean canBeRaised(Holder<Enchantment> enchantment) {
+        return enchantment.value().getMaxLevel() > 1 || enchantment.is(RAISABLE);
     }
 
     private static Holder<Enchantment> enchantment(ItemStack stack) {
