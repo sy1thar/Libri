@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "libri:block/forge"
+    },
+    "facing=east": {
+      "model": "libri:block/forge",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "libri:block/forge",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "libri:block/forge",
+      "y": 270
+    }
+  }
+}

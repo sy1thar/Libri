@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "libri:alchemy_table",
+    "libri:forge"
+  ]
+}

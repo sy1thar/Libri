@@ -622,4 +622,31 @@ public class LibriGameTests {
         h.assertTrue(menu.getCost() > 40 && !menu.getSlot(2).getItem().isEmpty(), "the 40 level cap must be removed");
         h.succeed();
     }
+
+    // ---------- 1.8.x: workstations and artifacts ----------
+
+    @GameTest
+    public void nothingCanBePlacedOnWorkstations(GameTestHelper h) {
+        for (Block station : List.of(LibriMod.ALCHEMY_TABLE, LibriMod.FORGE, Blocks.STONE)) {
+            h.setBlock(CENTER, station);
+            h.setBlock(CENTER.above(), Blocks.AIR);
+            BlockPos pos = h.absolutePos(CENTER.above());
+            ((BlockItem) Items.DIRT).place(new BlockPlaceContext(h.getLevel(), null, InteractionHand.MAIN_HAND, new ItemStack(Items.DIRT),
+                    new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false)));
+            eq(h, station != Blocks.STONE, isAir(h, CENTER.above()), "space above " + station + " stays empty");
+        }
+        h.succeed();
+    }
+
+    @GameTest
+    public void angelRingIsFoundOnlyInNetherChests(GameTestHelper h) {
+        int bastion = 0;
+        int dungeon = 0;
+        for (int i = 0; i < 1500; i++) {
+            bastion += (int) chest(h, "chests/bastion_treasure").stream().filter(s -> s.is(LibriMod.ANGEL_RING)).count();
+            dungeon += (int) chest(h, "chests/simple_dungeon").stream().filter(s -> s.is(LibriMod.ANGEL_RING)).count();
+        }
+        h.assertTrue(bastion > 25 && dungeon == 0, "Angel Rings: bastion " + bastion + ", dungeon " + dungeon);
+        h.succeed();
+    }
 }

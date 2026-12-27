@@ -50,6 +50,9 @@ public class ModCreativeTab {
                                 addEnchantedBook(entries, registry, ModEnchantments.LAVA_WALKER);
                                 addEnchantedBook(entries, registry, ModEnchantments.WISDOM);
                             });
+                            entries.accept(LibriMod.ALCHEMY_TABLE_ITEM);
+                            entries.accept(LibriMod.FORGE_ITEM);
+                            entries.accept(LibriMod.ANGEL_RING);
                         })
                         .build()
         );

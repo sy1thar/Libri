@@ -1,6 +1,7 @@
 {
     "replace": false,
     "values": [
-        "libri:cooled_obsidian"
+        "libri:cooled_obsidian",
+        "libri:forge"
     ]
 }

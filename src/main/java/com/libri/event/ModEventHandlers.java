@@ -49,6 +49,20 @@ public class ModEventHandlers {
         ServerTickEvents.END_SERVER_TICK.register(ModEventHandlers::onServerTick);
 
         ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {
+            var oldArtifacts = ((com.libri.artifact.ArtifactHolder) oldPlayer).libri$getArtifacts();
+            var newArtifacts = ((com.libri.artifact.ArtifactHolder) newPlayer).libri$getArtifacts();
+
+            if (alive || newPlayer.level().getGameRules().get(net.minecraft.world.level.gamerules.GameRules.KEEP_INVENTORY) || oldPlayer.isSpectator()) {
+                newArtifacts.copyFrom(oldArtifacts);
+            } else {
+                for (int i = 0; i < oldArtifacts.getContainerSize(); i++) {
+                    ItemStack stack = oldArtifacts.getItem(i);
+                    if (!stack.isEmpty() && ModEnchantmentHelper.getLevel(ModEnchantments.SOULBOUND, stack) > 0) {
+                        newArtifacts.setItem(i, stack.copy());
+                    }
+                }
+            }
+
             if (!alive) {
                 for (int i = 0; i < oldPlayer.getInventory().getContainerSize(); i++) {
                     ItemStack stack = oldPlayer.getInventory().getItem(i);
@@ -99,6 +113,10 @@ public class ModEventHandlers {
             return true;
         });
 
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            com.libri.artifact.ArtifactEffects.syncFlight(handler.getPlayer());
+            com.libri.network.ModNetworking.syncToClient(handler.getPlayer());
+        });
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             UUID id = handler.getPlayer().getUUID();
             SWIFT_LEVEL_CACHE.remove(id);
@@ -107,6 +125,8 @@ public class ModEventHandlers {
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
             SWIFT_LEVEL_CACHE.remove(oldPlayer.getUUID());
             NIGHT_VISION_ACTIVE.remove(oldPlayer.getUUID());
+            com.libri.artifact.ArtifactEffects.syncFlight(newPlayer);
+            com.libri.network.ModNetworking.syncToClient(newPlayer);
         });
     }
 
@@ -370,6 +390,7 @@ public class ModEventHandlers {
             handleWeaponEffects(player);
             handleArmorEffects(player);
             handlePhoenix(player);
+            com.libri.artifact.ArtifactEffects.syncFlight(player);
         }
     }
 

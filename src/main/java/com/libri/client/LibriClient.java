@@ -1,5 +1,16 @@
 package com.libri.client;
 
+import com.libri.LibriMod;
+import com.libri.artifact.ArtifactHolder;
+import com.libri.client.gui.ArtifactsButton;
+import com.libri.client.gui.ArtifactsTabOverlay;
+import com.libri.network.ModNetworking;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.Screens;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.network.chat.FormattedText;
+import net.minecraft.network.chat.Style;
 import com.libri.config.ModConfig;
 import com.libri.enchantment.ModEnchantmentHelper;
 import com.libri.mixin.CreativeModeTabsAccessor;
@@ -35,7 +46,39 @@ public class LibriClient implements ClientModInitializer {
                 context.client().execute(() -> ModConfig.applyRemoteSync(payload.json())));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ModConfig.clearRemoteSync());
 
+        ClientPlayNetworking.registerGlobalReceiver(ModNetworking.ArtifactSyncPayload.TYPE, (payload, context) ->
+                context.client().execute(() -> {
+                    var player = context.client().player;
+                    if (player != null) {
+                        ((ArtifactHolder) player).libri$getArtifacts().applySync(payload.items());
+                    }
+                })
+        );
+
+        ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
+            if (screen instanceof InventoryScreen inventoryScreen) {
+                if (ArtifactsTabOverlay.isOpen()) {
+                    var recipeBook = ((com.libri.mixin.AbstractRecipeBookScreenAccessor) inventoryScreen).libri$getRecipeBookComponent();
+                    if (recipeBook.isVisible()) {
+                        ArtifactsTabOverlay.setOpen(false);
+                    }
+                }
+                Screens.getWidgets(screen).add(new ArtifactsButton(inventoryScreen, 78, 45));
+            } else if (screen instanceof CreativeModeInventoryScreen creativeScreen) {
+                ArtifactsButton btn = new ArtifactsButton(creativeScreen, 128, 7);
+                Screens.getWidgets(screen).add(btn);
+                ScreenEvents.afterTick(screen).register(ignored -> btn.syncState());
+            }
+        });
+
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
+            if (stack.is(LibriMod.ANGEL_RING)) {
+                addWrappedTooltip(lines, Component.translatable("item.libri.angel_ring.lore"),
+                        Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true), 155);
+                addWrappedTooltip(lines, Component.translatable("item.libri.angel_ring.desc"),
+                        Style.EMPTY.withColor(ChatFormatting.AQUA), 155);
+            }
+
             Set<String> added = new HashSet<>();
             addDescriptions(stack.getEnchantments(), lines, added);
             addDescriptions(stack.get(DataComponents.STORED_ENCHANTMENTS), lines, added);
@@ -61,6 +104,17 @@ public class LibriClient implements ClientModInitializer {
             lines.add(Component.translatable("tooltip.libri.sharpness_damage", String.format("%.1f", totalDamage))
                     .withStyle(ChatFormatting.GRAY));
         });
+    }
+
+    private static void addWrappedTooltip(List<Component> lines, Component text, Style style, int maxWidthPx) {
+        var font = Minecraft.getInstance().font;
+        if (font == null) {
+            lines.add(text.copy().withStyle(style));
+            return;
+        }
+        for (FormattedText splitLine : font.getSplitter().splitLines(text, maxWidthPx, style)) {
+            lines.add(Component.literal(splitLine.getString()).withStyle(style));
+        }
     }
 
     private static void addDescriptions(ItemEnchantments enchantments, List<Component> lines, Set<String> added) {
