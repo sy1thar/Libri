@@ -45,14 +45,19 @@ jar {
     }
 }
 
-tasks.register('copyDevJar', Copy) {
+// releases/ always holds exactly one jar: the latest build. Older jars in build/libs are removed too.
+tasks.register('copyReleaseJar', Copy) {
     doFirst {
-        delete fileTree(layout.projectDirectory.dir('dev-builds')) {
+        delete fileTree(layout.projectDirectory.dir('releases')) {
             include '*.jar'
+        }
+        delete fileTree(layout.buildDirectory.dir('libs')) {
+            include 'libri-*.jar'
+            exclude "libri-${project.version}.jar", "libri-${project.version}-sources.jar"
         }
     }
     from tasks.named('jar')
-    into layout.projectDirectory.dir('dev-builds')
+    into layout.projectDirectory.dir('releases')
 }
 
 def instanceDirs = [
@@ -91,7 +96,7 @@ tasks.register('copyInstanceJar') {
 }
 
 tasks.named('build') {
-    finalizedBy 'copyDevJar', 'copyInstanceJar'
+    finalizedBy 'copyReleaseJar', 'copyInstanceJar'
 }
 
 // Game tests are opt-in, so ordinary builds stay fast: gradlew runGameTest runClientGameTest -Pgametest
