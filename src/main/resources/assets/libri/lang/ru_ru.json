@@ -1,6 +1,8 @@
 {
     "itemGroup.libri": "Libri",
     "block.libri.advanced_anvil": "Улучшенная наковальня",
+    "block.libri.alchemy_table": "Алхимический стол",
+    "block.libri.forge": "Кузня",
     "container.libri.advanced_anvil": "Улучшенная наковальня",
     "item.libri.angel_ring": "Кольцо ангела",
     "item.libri.angel_ring.lore": "Когда-то оно принадлежало ангелу, изгнанному из рая в Ад за великое зло.",

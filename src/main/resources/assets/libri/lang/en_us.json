@@ -1,6 +1,8 @@
 {
     "itemGroup.libri": "Libri",
     "block.libri.advanced_anvil": "Advanced Anvil",
+    "block.libri.alchemy_table": "Alchemy Table",
+    "block.libri.forge": "Forge",
     "container.libri.advanced_anvil": "Advanced Anvil",
     "item.libri.angel_ring": "Angel Ring",
     "item.libri.angel_ring.lore": "Once belonged to an angel cast out of heaven into the Nether for a great evil.",

@@ -1,0 +1,2096 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "particle": "libri:block/alchemy_wood",
+    "alchemy_cork": "libri:block/alchemy_cork",
+    "alchemy_crystal": "libri:block/alchemy_crystal",
+    "alchemy_edge": "libri:block/alchemy_edge",
+    "alchemy_flame": "libri:block/alchemy_flame",
+    "alchemy_glass": "libri:block/alchemy_glass",
+    "alchemy_page": "libri:block/alchemy_page",
+    "alchemy_potion_blue": "libri:block/alchemy_potion_blue",
+    "alchemy_potion_red": "libri:block/alchemy_potion_red",
+    "alchemy_stone": "libri:block/alchemy_stone",
+    "alchemy_top": "libri:block/alchemy_top",
+    "alchemy_wax": "libri:block/alchemy_wax",
+    "alchemy_wood": "libri:block/alchemy_wood",
+    "libri_gold": "libri:block/libri_gold",
+    "libri_leather": "libri:block/libri_leather",
+    "libri_ribbon": "libri:block/libri_ribbon"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        2.75,
+        0,
+        2.75
+      ],
+      "to": [
+        13.25,
+        1.5,
+        13.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            14.5,
+            14,
+            16
+          ],
+          "texture": "#alchemy_stone"
+        },
+        "east": {
+          "uv": [
+            2,
+            14.5,
+            14,
+            16
+          ],
+          "texture": "#alchemy_stone"
+        },
+        "south": {
+          "uv": [
+            2,
+            14.5,
+            14,
+            16
+          ],
+          "texture": "#alchemy_stone"
+        },
+        "west": {
+          "uv": [
+            2,
+            14.5,
+            14,
+            16
+          ],
+          "texture": "#alchemy_stone"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#alchemy_stone"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#alchemy_stone"
+        }
+      }
+    },
+    {
+      "name": "pedestal",
+      "from": [
+        5.375,
+        1.5,
+        5.375
+      ],
+      "to": [
+        10.625,
+        11,
+        10.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            5,
+            11,
+            14.5
+          ],
+          "texture": "#alchemy_stone"
+        },
+        "east": {
+          "uv": [
+            5,
+            5,
+            11,
+            14.5
+          ],
+          "texture": "#alchemy_stone"
+        },
+        "south": {
+          "uv": [
+            5,
+            5,
+            11,
+            14.5
+          ],
+          "texture": "#alchemy_stone"
+        },
+        "west": {
+          "uv": [
+            5,
+            5,
+            11,
+            14.5
+          ],
+          "texture": "#alchemy_stone"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#alchemy_stone"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#alchemy_stone"
+        }
+      }
+    },
+    {
+      "name": "pedestal_ring",
+      "from": [
+        4.938,
+        5.154,
+        4.938
+      ],
+      "to": [
+        11.062,
+        6.615,
+        11.062
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            9.385,
+            11.5,
+            10.846
+          ],
+          "texture": "#libri_gold"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            9.385,
+            11.5,
+            10.846
+          ],
+          "texture": "#libri_gold"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            9.385,
+            11.5,
+            10.846
+          ],
+          "texture": "#libri_gold"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            9.385,
+            11.5,
+            10.846
+          ],
+          "texture": "#libri_gold"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#libri_gold"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#libri_gold"
+        }
+      }
+    },
+    {
+      "name": "leg_0",
+      "from": [
+        1.875,
+        0,
+        1.875
+      ],
+      "to": [
+        3.625,
+        11,
+        3.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            5,
+            15,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "east": {
+          "uv": [
+            13,
+            5,
+            15,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "south": {
+          "uv": [
+            1,
+            5,
+            3,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "west": {
+          "uv": [
+            1,
+            5,
+            3,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            3,
+            3
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "down": {
+          "uv": [
+            1,
+            13,
+            3,
+            15
+          ],
+          "texture": "#alchemy_wood"
+        }
+      }
+    },
+    {
+      "name": "leg_cap_0",
+      "from": [
+        1.612,
+        0,
+        1.612
+      ],
+      "to": [
+        3.888,
+        1,
+        3.888
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.7,
+            15,
+            15.3,
+            16
+          ],
+          "texture": "#libri_gold"
+        },
+        "east": {
+          "uv": [
+            12.7,
+            15,
+            15.3,
+            16
+          ],
+          "texture": "#libri_gold"
+        },
+        "south": {
+          "uv": [
+            0.7,
+            15,
+            3.3,
+            16
+          ],
+          "texture": "#libri_gold"
+        },
+        "west": {
+          "uv": [
+            0.7,
+            15,
+            3.3,
+            16
+          ],
+          "texture": "#libri_gold"
+        },
+        "up": {
+          "uv": [
+            0.7,
+            0.7,
+            3.3,
+            3.3
+          ],
+          "texture": "#libri_gold"
+        },
+        "down": {
+          "uv": [
+            0.7,
+            12.7,
+            3.3,
+            15.3
+          ],
+          "texture": "#libri_gold"
+        }
+      }
+    },
+    {
+      "name": "leg_1",
+      "from": [
+        12.375,
+        0,
+        1.875
+      ],
+      "to": [
+        14.125,
+        11,
+        3.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            5,
+            3,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "east": {
+          "uv": [
+            13,
+            5,
+            15,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "south": {
+          "uv": [
+            13,
+            5,
+            15,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "west": {
+          "uv": [
+            1,
+            5,
+            3,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "up": {
+          "uv": [
+            13,
+            1,
+            15,
+            3
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "down": {
+          "uv": [
+            13,
+            13,
+            15,
+            15
+          ],
+          "texture": "#alchemy_wood"
+        }
+      }
+    },
+    {
+      "name": "leg_cap_1",
+      "from": [
+        12.112,
+        0,
+        1.612
+      ],
+      "to": [
+        14.388,
+        1,
+        3.888
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.6999999999999993,
+            15,
+            3.3000000000000007,
+            16
+          ],
+          "texture": "#libri_gold"
+        },
+        "east": {
+          "uv": [
+            12.7,
+            15,
+            15.3,
+            16
+          ],
+          "texture": "#libri_gold"
+        },
+        "south": {
+          "uv": [
+            12.7,
+            15,
+            15.3,
+            16
+          ],
+          "texture": "#libri_gold"
+        },
+        "west": {
+          "uv": [
+            0.7,
+            15,
+            3.3,
+            16
+          ],
+          "texture": "#libri_gold"
+        },
+        "up": {
+          "uv": [
+            12.7,
+            0.7,
+            15.3,
+            3.3
+          ],
+          "texture": "#libri_gold"
+        },
+        "down": {
+          "uv": [
+            12.7,
+            12.7,
+            15.3,
+            15.3
+          ],
+          "texture": "#libri_gold"
+        }
+      }
+    },
+    {
+      "name": "leg_2",
+      "from": [
+        1.875,
+        0,
+        12.375
+      ],
+      "to": [
+        3.625,
+        11,
+        14.125
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            5,
+            15,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "east": {
+          "uv": [
+            1,
+            5,
+            3,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "south": {
+          "uv": [
+            1,
+            5,
+            3,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "west": {
+          "uv": [
+            13,
+            5,
+            15,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "up": {
+          "uv": [
+            1,
+            13,
+            3,
+            15
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            3,
+            3
+          ],
+          "texture": "#alchemy_wood"
+        }
+      }
+    },
+    {
+      "name": "leg_cap_2",
+      "from": [
+        1.612,
+        0,
+        12.112
+      ],
+      "to": [
+        3.888,
+        1,
+        14.388
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.7,
+            15,
+            15.3,
+            16
+          ],
+          "texture": "#libri_gold"
+        },
+        "east": {
+          "uv": [
+            0.6999999999999993,
+            15,
+            3.3000000000000007,
+            16
+          ],
+          "texture": "#libri_gold"
+        },
+        "south": {
+          "uv": [
+            0.7,
+            15,
+            3.3,
+            16
+          ],
+          "texture": "#libri_gold"
+        },
+        "west": {
+          "uv": [
+            12.7,
+            15,
+            15.3,
+            16
+          ],
+          "texture": "#libri_gold"
+        },
+        "up": {
+          "uv": [
+            0.7,
+            12.7,
+            3.3,
+            15.3
+          ],
+          "texture": "#libri_gold"
+        },
+        "down": {
+          "uv": [
+            0.7,
+            0.6999999999999993,
+            3.3,
+            3.3000000000000007
+          ],
+          "texture": "#libri_gold"
+        }
+      }
+    },
+    {
+      "name": "leg_3",
+      "from": [
+        12.375,
+        0,
+        12.375
+      ],
+      "to": [
+        14.125,
+        11,
+        14.125
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            5,
+            3,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "east": {
+          "uv": [
+            1,
+            5,
+            3,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "south": {
+          "uv": [
+            13,
+            5,
+            15,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "west": {
+          "uv": [
+            13,
+            5,
+            15,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "up": {
+          "uv": [
+            13,
+            13,
+            15,
+            15
+          ],
+          "texture": "#alchemy_wood"
+        },
+        "down": {
+          "uv": [
+            13,
+            1,
+            15,
+            3
+          ],
+          "texture": "#alchemy_wood"
+        }
+      }
+    },
+    {
+      "name": "leg_cap_3",
+      "from": [
+        12.112,
+        0,
+        12.112
+      ],
+      "to": [
+        14.388,
+        1,
+        14.388
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.6999999999999993,
+            15,
+            3.3000000000000007,
+            16
+          ],
+          "texture": "#libri_gold"
+        },
+        "east": {
+          "uv": [
+            0.6999999999999993,
+            15,
+            3.3000000000000007,
+            16
+          ],
+          "texture": "#libri_gold"
+        },
+        "south": {
+          "uv": [
+            12.7,
+            15,
+            15.3,
+            16
+          ],
+          "texture": "#libri_gold"
+        },
+        "west": {
+          "uv": [
+            12.7,
+            15,
+            15.3,
+            16
+          ],
+          "texture": "#libri_gold"
+        },
+        "up": {
+          "uv": [
+            12.7,
+            12.7,
+            15.3,
+            15.3
+          ],
+          "texture": "#libri_gold"
+        },
+        "down": {
+          "uv": [
+            12.7,
+            0.6999999999999993,
+            15.3,
+            3.3000000000000007
+          ],
+          "texture": "#libri_gold"
+        }
+      }
+    },
+    {
+      "name": "top",
+      "from": [
+        1.0,
+        11,
+        1.0
+      ],
+      "to": [
+        15.0,
+        13,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            16,
+            8
+          ],
+          "texture": "#alchemy_edge"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            16,
+            8
+          ],
+          "texture": "#alchemy_edge"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            16,
+            8
+          ],
+          "texture": "#alchemy_edge"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            16,
+            8
+          ],
+          "texture": "#alchemy_edge"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#alchemy_top"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#alchemy_wood"
+        }
+      }
+    },
+    {
+      "name": "book_cover_l",
+      "from": [
+        4.15,
+        13,
+        5.375
+      ],
+      "to": [
+        8.0,
+        13.4,
+        10.975
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          8.0,
+          13,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            5.6,
+            12.4,
+            6
+          ],
+          "texture": "#libri_leather"
+        },
+        "east": {
+          "uv": [
+            4.6,
+            5.6,
+            11,
+            6
+          ],
+          "texture": "#libri_leather"
+        },
+        "south": {
+          "uv": [
+            3.6,
+            5.6,
+            8,
+            6
+          ],
+          "texture": "#libri_leather"
+        },
+        "west": {
+          "uv": [
+            5,
+            5.6,
+            11.4,
+            6
+          ],
+          "texture": "#libri_leather"
+        },
+        "up": {
+          "uv": [
+            3.6,
+            5,
+            8,
+            11.4
+          ],
+          "texture": "#libri_leather"
+        },
+        "down": {
+          "uv": [
+            3.6,
+            4.6,
+            8,
+            11
+          ],
+          "texture": "#libri_leather"
+        }
+      }
+    },
+    {
+      "name": "book_cover_r",
+      "from": [
+        8.0,
+        13,
+        5.375
+      ],
+      "to": [
+        11.85,
+        13.4,
+        10.975
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "z",
+        "origin": [
+          8.0,
+          13,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3.5999999999999996,
+            5.6,
+            8,
+            6
+          ],
+          "texture": "#libri_leather"
+        },
+        "east": {
+          "uv": [
+            4.6,
+            5.6,
+            11,
+            6
+          ],
+          "texture": "#libri_leather"
+        },
+        "south": {
+          "uv": [
+            8,
+            5.6,
+            12.4,
+            6
+          ],
+          "texture": "#libri_leather"
+        },
+        "west": {
+          "uv": [
+            5,
+            5.6,
+            11.4,
+            6
+          ],
+          "texture": "#libri_leather"
+        },
+        "up": {
+          "uv": [
+            8,
+            5,
+            12.4,
+            11.4
+          ],
+          "texture": "#libri_leather"
+        },
+        "down": {
+          "uv": [
+            8,
+            4.6,
+            12.4,
+            11
+          ],
+          "texture": "#libri_leather"
+        }
+      }
+    },
+    {
+      "name": "book_pages_l",
+      "from": [
+        4.5,
+        13.4,
+        5.725
+      ],
+      "to": [
+        8.0,
+        14.2,
+        10.625
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          8.0,
+          13,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            4.800000000000001,
+            12,
+            5.6
+          ],
+          "texture": "#alchemy_page"
+        },
+        "east": {
+          "uv": [
+            5,
+            4.800000000000001,
+            10.6,
+            5.6
+          ],
+          "texture": "#alchemy_page"
+        },
+        "south": {
+          "uv": [
+            4,
+            4.800000000000001,
+            8,
+            5.6
+          ],
+          "texture": "#alchemy_page"
+        },
+        "west": {
+          "uv": [
+            5.4,
+            4.800000000000001,
+            11,
+            5.6
+          ],
+          "texture": "#alchemy_page"
+        },
+        "up": {
+          "uv": [
+            4,
+            5.4,
+            8,
+            11
+          ],
+          "texture": "#alchemy_page"
+        },
+        "down": {
+          "uv": [
+            4,
+            5,
+            8,
+            10.6
+          ],
+          "texture": "#alchemy_page"
+        }
+      }
+    },
+    {
+      "name": "book_pages_r",
+      "from": [
+        8.0,
+        13.4,
+        5.725
+      ],
+      "to": [
+        11.5,
+        14.2,
+        10.625
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "z",
+        "origin": [
+          8.0,
+          13,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4.800000000000001,
+            8,
+            5.6
+          ],
+          "texture": "#alchemy_page"
+        },
+        "east": {
+          "uv": [
+            5,
+            4.800000000000001,
+            10.6,
+            5.6
+          ],
+          "texture": "#alchemy_page"
+        },
+        "south": {
+          "uv": [
+            8,
+            4.800000000000001,
+            12,
+            5.6
+          ],
+          "texture": "#alchemy_page"
+        },
+        "west": {
+          "uv": [
+            5.4,
+            4.800000000000001,
+            11,
+            5.6
+          ],
+          "texture": "#alchemy_page"
+        },
+        "up": {
+          "uv": [
+            8,
+            5.4,
+            12,
+            11
+          ],
+          "texture": "#alchemy_page"
+        },
+        "down": {
+          "uv": [
+            8,
+            5,
+            12,
+            10.6
+          ],
+          "texture": "#alchemy_page"
+        }
+      }
+    },
+    {
+      "name": "bookmark",
+      "from": [
+        7.65,
+        14.1,
+        4.85
+      ],
+      "to": [
+        8.35,
+        14.4,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            4.6,
+            8.4,
+            4.9
+          ],
+          "texture": "#libri_ribbon"
+        },
+        "east": {
+          "uv": [
+            4.800000000000001,
+            4.6,
+            11.6,
+            4.9
+          ],
+          "texture": "#libri_ribbon"
+        },
+        "south": {
+          "uv": [
+            7.6,
+            4.6,
+            8.4,
+            4.9
+          ],
+          "texture": "#libri_ribbon"
+        },
+        "west": {
+          "uv": [
+            4.4,
+            4.6,
+            11.2,
+            4.9
+          ],
+          "texture": "#libri_ribbon"
+        },
+        "up": {
+          "uv": [
+            7.6,
+            4.4,
+            8.4,
+            11.2
+          ],
+          "texture": "#libri_ribbon"
+        },
+        "down": {
+          "uv": [
+            7.6,
+            4.800000000000001,
+            8.4,
+            11.6
+          ],
+          "texture": "#libri_ribbon"
+        }
+      }
+    },
+    {
+      "name": "flask_blue",
+      "from": [
+        2.05,
+        13,
+        2.225
+      ],
+      "to": [
+        4.675,
+        16,
+        4.85
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.8,
+            3,
+            14.8,
+            6
+          ],
+          "texture": "#alchemy_potion_blue"
+        },
+        "east": {
+          "uv": [
+            11.6,
+            3,
+            14.6,
+            6
+          ],
+          "texture": "#alchemy_potion_blue"
+        },
+        "south": {
+          "uv": [
+            1.2,
+            3,
+            4.2,
+            6
+          ],
+          "texture": "#alchemy_potion_blue"
+        },
+        "west": {
+          "uv": [
+            1.4,
+            3,
+            4.4,
+            6
+          ],
+          "texture": "#alchemy_potion_blue"
+        },
+        "up": {
+          "uv": [
+            1.2,
+            1.4,
+            4.2,
+            4.4
+          ],
+          "texture": "#alchemy_potion_blue"
+        },
+        "down": {
+          "uv": [
+            1.2,
+            11.6,
+            4.2,
+            14.6
+          ],
+          "texture": "#alchemy_potion_blue"
+        }
+      }
+    },
+    {
+      "name": "flask_blue_neck",
+      "from": [
+        2.837,
+        16,
+        3.013
+      ],
+      "to": [
+        3.888,
+        17.6,
+        4.062
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.7,
+            1.4000000000000004,
+            13.9,
+            3
+          ],
+          "texture": "#alchemy_glass"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            1.4000000000000004,
+            13.7,
+            3
+          ],
+          "texture": "#alchemy_glass"
+        },
+        "south": {
+          "uv": [
+            2.1,
+            1.4000000000000004,
+            3.3,
+            3
+          ],
+          "texture": "#alchemy_glass"
+        },
+        "west": {
+          "uv": [
+            2.3,
+            1.4000000000000004,
+            3.5,
+            3
+          ],
+          "texture": "#alchemy_glass"
+        },
+        "up": {
+          "uv": [
+            2.1,
+            2.3,
+            3.3,
+            3.5
+          ],
+          "texture": "#alchemy_glass"
+        },
+        "down": {
+          "uv": [
+            2.1,
+            12.5,
+            3.3,
+            13.7
+          ],
+          "texture": "#alchemy_glass"
+        }
+      }
+    },
+    {
+      "name": "flask_blue_cork",
+      "from": [
+        2.706,
+        17.6,
+        2.881
+      ],
+      "to": [
+        4.019,
+        18.4,
+        4.194
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.55,
+            0.5999999999999996,
+            14.05,
+            1.4000000000000004
+          ],
+          "texture": "#alchemy_cork"
+        },
+        "east": {
+          "uv": [
+            12.35,
+            0.5999999999999996,
+            13.85,
+            1.4000000000000004
+          ],
+          "texture": "#alchemy_cork"
+        },
+        "south": {
+          "uv": [
+            1.95,
+            0.5999999999999996,
+            3.45,
+            1.4000000000000004
+          ],
+          "texture": "#alchemy_cork"
+        },
+        "west": {
+          "uv": [
+            2.15,
+            0.5999999999999996,
+            3.65,
+            1.4000000000000004
+          ],
+          "texture": "#alchemy_cork"
+        },
+        "up": {
+          "uv": [
+            1.95,
+            2.15,
+            3.45,
+            3.65
+          ],
+          "texture": "#alchemy_cork"
+        },
+        "down": {
+          "uv": [
+            1.95,
+            12.35,
+            3.45,
+            13.85
+          ],
+          "texture": "#alchemy_cork"
+        }
+      }
+    },
+    {
+      "name": "flask_red",
+      "from": [
+        5.725,
+        13,
+        2.225
+      ],
+      "to": [
+        7.475,
+        15.6,
+        3.975
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.6,
+            3.4000000000000004,
+            10.6,
+            6
+          ],
+          "texture": "#alchemy_potion_red"
+        },
+        "east": {
+          "uv": [
+            12.6,
+            3.4000000000000004,
+            14.6,
+            6
+          ],
+          "texture": "#alchemy_potion_red"
+        },
+        "south": {
+          "uv": [
+            5.4,
+            3.4000000000000004,
+            7.4,
+            6
+          ],
+          "texture": "#alchemy_potion_red"
+        },
+        "west": {
+          "uv": [
+            1.4,
+            3.4000000000000004,
+            3.4,
+            6
+          ],
+          "texture": "#alchemy_potion_red"
+        },
+        "up": {
+          "uv": [
+            5.4,
+            1.4,
+            7.4,
+            3.4
+          ],
+          "texture": "#alchemy_potion_red"
+        },
+        "down": {
+          "uv": [
+            5.4,
+            12.6,
+            7.4,
+            14.6
+          ],
+          "texture": "#alchemy_potion_red"
+        }
+      }
+    },
+    {
+      "name": "flask_red_neck",
+      "from": [
+        6.163,
+        15.6,
+        2.663
+      ],
+      "to": [
+        7.038,
+        16.4,
+        3.538
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.1,
+            2.5999999999999996,
+            10.1,
+            3.4000000000000004
+          ],
+          "texture": "#alchemy_glass"
+        },
+        "east": {
+          "uv": [
+            13.1,
+            2.5999999999999996,
+            14.1,
+            3.4000000000000004
+          ],
+          "texture": "#alchemy_glass"
+        },
+        "south": {
+          "uv": [
+            5.9,
+            2.5999999999999996,
+            6.9,
+            3.4000000000000004
+          ],
+          "texture": "#alchemy_glass"
+        },
+        "west": {
+          "uv": [
+            1.9,
+            2.5999999999999996,
+            2.9,
+            3.4000000000000004
+          ],
+          "texture": "#alchemy_glass"
+        },
+        "up": {
+          "uv": [
+            5.9,
+            1.9,
+            6.9,
+            2.9
+          ],
+          "texture": "#alchemy_glass"
+        },
+        "down": {
+          "uv": [
+            5.9,
+            13.1,
+            6.9,
+            14.1
+          ],
+          "texture": "#alchemy_glass"
+        }
+      }
+    },
+    {
+      "name": "flask_red_cork",
+      "from": [
+        6.075,
+        16.4,
+        2.575
+      ],
+      "to": [
+        7.125,
+        17,
+        3.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            2,
+            10.2,
+            2.5999999999999996
+          ],
+          "texture": "#alchemy_cork"
+        },
+        "east": {
+          "uv": [
+            13,
+            2,
+            14.2,
+            2.5999999999999996
+          ],
+          "texture": "#alchemy_cork"
+        },
+        "south": {
+          "uv": [
+            5.8,
+            2,
+            7,
+            2.5999999999999996
+          ],
+          "texture": "#alchemy_cork"
+        },
+        "west": {
+          "uv": [
+            1.8,
+            2,
+            3,
+            2.5999999999999996
+          ],
+          "texture": "#alchemy_cork"
+        },
+        "up": {
+          "uv": [
+            5.8,
+            1.8,
+            7,
+            3
+          ],
+          "texture": "#alchemy_cork"
+        },
+        "down": {
+          "uv": [
+            5.8,
+            13,
+            7,
+            14.2
+          ],
+          "texture": "#alchemy_cork"
+        }
+      }
+    },
+    {
+      "name": "candle_plate",
+      "from": [
+        11.325,
+        13,
+        2.225
+      ],
+      "to": [
+        13.95,
+        13.5,
+        4.85
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.1999999999999993,
+            5.5,
+            4.199999999999999,
+            6
+          ],
+          "texture": "#libri_gold"
+        },
+        "east": {
+          "uv": [
+            11.6,
+            5.5,
+            14.6,
+            6
+          ],
+          "texture": "#libri_gold"
+        },
+        "south": {
+          "uv": [
+            11.8,
+            5.5,
+            14.8,
+            6
+          ],
+          "texture": "#libri_gold"
+        },
+        "west": {
+          "uv": [
+            1.4,
+            5.5,
+            4.4,
+            6
+          ],
+          "texture": "#libri_gold"
+        },
+        "up": {
+          "uv": [
+            11.8,
+            1.4,
+            14.8,
+            4.4
+          ],
+          "texture": "#libri_gold"
+        },
+        "down": {
+          "uv": [
+            11.8,
+            11.6,
+            14.8,
+            14.6
+          ],
+          "texture": "#libri_gold"
+        }
+      }
+    },
+    {
+      "name": "candle",
+      "from": [
+        11.938,
+        13.5,
+        2.837
+      ],
+      "to": [
+        13.337,
+        16.5,
+        4.238
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.9000000000000004,
+            2.5,
+            3.5,
+            5.5
+          ],
+          "texture": "#alchemy_wax"
+        },
+        "east": {
+          "uv": [
+            12.3,
+            2.5,
+            13.9,
+            5.5
+          ],
+          "texture": "#alchemy_wax"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            2.5,
+            14.1,
+            5.5
+          ],
+          "texture": "#alchemy_wax"
+        },
+        "west": {
+          "uv": [
+            2.1,
+            2.5,
+            3.7,
+            5.5
+          ],
+          "texture": "#alchemy_wax"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            2.1,
+            14.1,
+            3.7
+          ],
+          "texture": "#alchemy_wax"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            12.3,
+            14.1,
+            13.9
+          ],
+          "texture": "#alchemy_wax"
+        }
+      }
+    },
+    {
+      "name": "candle_flame",
+      "from": [
+        12.288,
+        16.7,
+        3.188
+      ],
+      "to": [
+        12.987,
+        18.3,
+        3.888
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            2.3000000000000007,
+            0.6999999999999993,
+            3.0999999999999996,
+            2.3000000000000007
+          ],
+          "texture": "#alchemy_flame"
+        },
+        "east": {
+          "uv": [
+            12.7,
+            0.6999999999999993,
+            13.5,
+            2.3000000000000007
+          ],
+          "texture": "#alchemy_flame"
+        },
+        "south": {
+          "uv": [
+            12.9,
+            0.6999999999999993,
+            13.7,
+            2.3000000000000007
+          ],
+          "texture": "#alchemy_flame"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            0.6999999999999993,
+            3.3,
+            2.3000000000000007
+          ],
+          "texture": "#alchemy_flame"
+        },
+        "up": {
+          "uv": [
+            12.9,
+            2.5,
+            13.7,
+            3.3
+          ],
+          "texture": "#alchemy_flame"
+        },
+        "down": {
+          "uv": [
+            12.9,
+            12.7,
+            13.7,
+            13.5
+          ],
+          "texture": "#alchemy_flame"
+        }
+      }
+    },
+    {
+      "name": "crystal_big",
+      "from": [
+        2.663,
+        13,
+        12.025
+      ],
+      "to": [
+        3.888,
+        17,
+        13.25
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "z",
+        "origin": [
+          3.275,
+          13,
+          12.638
+        ]
+      },
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            12.7,
+            2,
+            14.1,
+            6
+          ],
+          "texture": "#alchemy_crystal"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            3.4000000000000004,
+            6
+          ],
+          "texture": "#alchemy_crystal"
+        },
+        "south": {
+          "uv": [
+            1.9,
+            2,
+            3.3,
+            6
+          ],
+          "texture": "#alchemy_crystal"
+        },
+        "west": {
+          "uv": [
+            12.6,
+            2,
+            14,
+            6
+          ],
+          "texture": "#alchemy_crystal"
+        },
+        "up": {
+          "uv": [
+            1.9,
+            12.6,
+            3.3,
+            14
+          ],
+          "texture": "#alchemy_crystal"
+        },
+        "down": {
+          "uv": [
+            1.9,
+            2,
+            3.3,
+            3.4000000000000004
+          ],
+          "texture": "#alchemy_crystal"
+        }
+      }
+    },
+    {
+      "name": "crystal_mid",
+      "from": [
+        3.45,
+        13,
+        11.675
+      ],
+      "to": [
+        4.413,
+        15.8,
+        12.638
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          3.888,
+          13,
+          12.112
+        ]
+      },
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            12.1,
+            3.1999999999999993,
+            13.2,
+            6
+          ],
+          "texture": "#alchemy_crystal"
+        },
+        "east": {
+          "uv": [
+            2.6999999999999993,
+            3.1999999999999993,
+            3.8000000000000007,
+            6
+          ],
+          "texture": "#alchemy_crystal"
+        },
+        "south": {
+          "uv": [
+            2.8,
+            3.1999999999999993,
+            3.9,
+            6
+          ],
+          "texture": "#alchemy_crystal"
+        },
+        "west": {
+          "uv": [
+            12.2,
+            3.1999999999999993,
+            13.3,
+            6
+          ],
+          "texture": "#alchemy_crystal"
+        },
+        "up": {
+          "uv": [
+            2.8,
+            12.2,
+            3.9,
+            13.3
+          ],
+          "texture": "#alchemy_crystal"
+        },
+        "down": {
+          "uv": [
+            2.8,
+            2.6999999999999993,
+            3.9,
+            3.8000000000000007
+          ],
+          "texture": "#alchemy_crystal"
+        }
+      }
+    },
+    {
+      "name": "crystal_small",
+      "from": [
+        3.1,
+        13,
+        12.9
+      ],
+      "to": [
+        3.888,
+        15,
+        13.688
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          3.45,
+          13,
+          13.25
+        ]
+      },
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            12.7,
+            4,
+            13.6,
+            6
+          ],
+          "texture": "#alchemy_crystal"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4,
+            2.4000000000000004,
+            6
+          ],
+          "texture": "#alchemy_crystal"
+        },
+        "south": {
+          "uv": [
+            2.4,
+            4,
+            3.3,
+            6
+          ],
+          "texture": "#alchemy_crystal"
+        },
+        "west": {
+          "uv": [
+            13.6,
+            4,
+            14.5,
+            6
+          ],
+          "texture": "#alchemy_crystal"
+        },
+        "up": {
+          "uv": [
+            2.4,
+            13.6,
+            3.3,
+            14.5
+          ],
+          "texture": "#alchemy_crystal"
+        },
+        "down": {
+          "uv": [
+            2.4,
+            1.5,
+            3.3,
+            2.4000000000000004
+          ],
+          "texture": "#alchemy_crystal"
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 {
     "itemGroup.libri": "Libri",
     "block.libri.advanced_anvil": "Покращена ковадло",
+    "block.libri.alchemy_table": "Алхімічний стіл",
+    "block.libri.forge": "Кузня",
     "container.libri.advanced_anvil": "Покращена ковадло",
     "item.libri.angel_ring": "Кільце янгола",
     "item.libri.angel_ring.lore": "Колись належало янголу, вигнаному з раю до Пекла за велике зло.",
