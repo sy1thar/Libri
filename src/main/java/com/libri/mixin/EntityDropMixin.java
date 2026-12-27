@@ -10,7 +10,6 @@ import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -33,9 +32,7 @@ public class EntityDropMixin {
             var ench = EnchantmentHelper.getEnchantmentsForCrafting(weapon);
             hasTelekinesis = ModEnchantmentHelper.getLevel(ModEnchantments.TELEKINESIS, ench) > 0;
             if (!isTrophyDrop && ModEnchantmentHelper.getLevel(ModEnchantments.SACRIFICE, ench) > 0) {
-                int baseXp = stack.isDamageableItem() ? 5 : 2;
-                int lootingLevel = ModEnchantmentHelper.getLevel(Enchantments.LOOTING, ench);
-                int xp = (int) (stack.getCount() * baseXp * (1.0f + lootingLevel * 0.5f));
+                int xp = ModEnchantmentHelper.getSacrificeXp(stack, ench);
                 if (xp > 0) {
                     player.level().addFreshEntity(new ExperienceOrb(
                         player.level(), player.getX(), player.getY(), player.getZ(), xp));

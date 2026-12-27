@@ -65,4 +65,16 @@ public class GrindstoneDisenchantMixin {
         this.resultSlots.setItem(0, book);
         ci.cancel();
     }
+
+    /** A cleaned Libri book must look like, and stack with, ordinary books. */
+    @Inject(method = "createResult", at = @At("TAIL"))
+    private void libri$resetBookModel(CallbackInfo ci) {
+        ItemStack result = this.resultSlots.getItem(0);
+        if (result.is(Items.BOOK) && ModEnchantmentHelper.BOOK_MODEL_ID.equals(result.get(DataComponents.ITEM_MODEL))) {
+            ItemStack clean = result.copy();
+            clean.set(DataComponents.ITEM_MODEL, new ItemStack(Items.BOOK).get(DataComponents.ITEM_MODEL));
+            clean.remove(DataComponents.CUSTOM_MODEL_DATA);
+            this.resultSlots.setItem(0, clean);
+        }
+    }
 }

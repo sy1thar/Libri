@@ -49,9 +49,9 @@
 #### ⚔️ Combat & Hunting
 | Enchantment | Max Level | Effect |
 | :--- | :---: | :--- |
-| **Sacrifice** | `I+` | Converts mob drops directly into extra XP (scales with *Looting*). |
-| **Swift Strike** | `I+` | Increases your weapon's attack speed. |
-| **Trophy** | `I` | Increases the chance of dropping mob heads and rarely drops spawn eggs. |
+| **Sacrifice** | `II` | Converts mob drops directly into extra XP (+50% at level II, +50% per *Looting* level). |
+| **Swift Strike** | `II` | Increases your weapon's attack speed. |
+| **Trophy** | `I` | Increases the chance of dropping mob and player heads and rarely drops spawn eggs. |
 | **Paralysis** | `I` | Immobilizes targets hit by arrows shot from a bow/crossbow and prevents paralyzed attackers from dealing damage. |
 | **Wisdom** | `III` | Multiplies experience gained from mining ores and killing mobs (`×2`–`×4`) while keeping all item drops. |
 
@@ -66,7 +66,7 @@
 
 To run **Libri**, ensure you have the following installed:
 
-* **Minecraft:** `1.20.1 – 26.3` (matching `libri-1.7.7+<mc>.jar` from GitHub Releases)
+* **Minecraft:** `26.3` for the current version; `1.20.1 – 26.2` are covered by the older `1.7.7` builds
 * **Mod Loader:** [Fabric Loader](https://fabricmc.net/) `>= 0.16.0` (`>= 0.20.1` for `26.3`)
 * **Dependencies:**
   * [Fabric API](https://modrinth.com/mod/fabric-api)
@@ -116,9 +116,9 @@ To run **Libri**, ensure you have the following installed:
 #### ⚔️ Бой и охота
 | Зачарование | Макс. уровень | Эффект |
 | :--- | :---: | :--- |
-| **Sacrifice (Жертва)** | `I+` | Превращает лут из мобов напрямую в дополнительный опыт (масштабируется с чарами *Добыча / Looting*). |
-| **Swift Strike (Быстрый удар)** | `I+` | Увеличивает скорость атаки вашим оружием. |
-| **Trophy (Трофей)** | `I` | Повышает шанс выбить голову моба, а на высоком уровне с небольшим шансом выбивает яйцо призыва. |
+| **Sacrifice (Жертвоприношение)** | `II` | Превращает лут из мобов напрямую в дополнительный опыт (+50% на уровне II, +50% за каждый уровень *Добычи / Looting*). |
+| **Swift Strike (Быстрый удар)** | `II` | Увеличивает скорость атаки вашим оружием. |
+| **Trophy (Трофей)** | `I` | Повышает шанс выбить голову моба или игрока и с небольшим шансом выбивает яйцо призыва. |
 | **Paralysis (Паралич)** | `I` | Обездвиживает цель при попадании стрелой и не даёт парализованным атаковать. |
 | **Wisdom (Мудрость)** | `III` | Умножает опыт, получаемый за добычу руд и убийство мобов (`×2`–`×4`), не уничтожая дроп предметов. |
 
@@ -133,7 +133,7 @@ To run **Libri**, ensure you have the following installed:
 
 Для работы мода **Libri** убедитесь, что у вас установлено следующее:
 
-* **Minecraft:** `1.20.1 – 26.3` (соответствующий файл `libri-1.7.7+<mc>.jar` со страницы GitHub Releases)
+* **Minecraft:** `26.3` для текущей версии; для `1.20.1 – 26.2` есть старые сборки `1.7.7`
 * **Загрузчик модов:** [Fabric Loader](https://fabricmc.net/) `>= 0.16.0` (`>= 0.20.1` для `26.3`)
 * **Зависимости:**
   * [Fabric API](https://modrinth.com/mod/fabric-api)

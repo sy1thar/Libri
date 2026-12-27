@@ -14,7 +14,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AnvilMenu.class)
 public class AnvilScreenHandlerMixin {
 
-    @ModifyConstant(method = "createResult", constant = @Constant(intValue = 40))
+    // Ordinal 0 is the flat price for enchanting a stack; only the two later limit checks are the cap.
+    @ModifyConstant(method = "createResult", constant = {
+            @Constant(intValue = 40, ordinal = 1),
+            @Constant(intValue = 40, ordinal = 2)
+    })
     private int onLevelCap(int original) {
         if (ModConfig.get().removeAnvilCap) {
             return 99999;

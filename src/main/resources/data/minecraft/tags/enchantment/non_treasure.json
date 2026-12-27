@@ -16,6 +16,8 @@
         "libri:snow_walker",
         "libri:night_vision",
         "libri:lava_walker",
-        "libri:wisdom"
+        "libri:wisdom",
+        "libri:hush",
+        "libri:smelting_touch"
     ]
 }

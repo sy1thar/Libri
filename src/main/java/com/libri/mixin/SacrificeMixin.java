@@ -10,7 +10,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -51,16 +50,15 @@ public class SacrificeMixin {
                 .withParameter(LootContextParams.DAMAGE_SOURCE, source)
                 .withOptionalParameter(LootContextParams.ATTACKING_ENTITY, source.getEntity())
                 .withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, source.getDirectEntity())
+                // Without the player, "killed by player" drops such as blaze rods never roll.
+                .withParameter(LootContextParams.LAST_DAMAGE_PLAYER, player)
+                .withLuck(player.getLuck())
                 .create(LootContextParamSets.ENTITY);
         lootTable.getRandomItems(ctx, victim.getLootTableSeed(), drops::add);
 
-        int lootingLevel = ModEnchantmentHelper.getLevel(Enchantments.LOOTING, ench);
-        float lootingMultiplier = 1.0f + (lootingLevel * 0.5f);
-
         int totalXp = 0;
         for (ItemStack stack : drops) {
-            int baseXp = stack.isDamageableItem() ? 5 : 2;
-            totalXp += (int) (stack.getCount() * baseXp * lootingMultiplier);
+            totalXp += ModEnchantmentHelper.getSacrificeXp(stack, ench);
         }
 
         if (totalXp > 0) {

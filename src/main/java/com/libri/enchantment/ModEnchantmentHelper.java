@@ -10,6 +10,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 import java.util.List;
@@ -32,6 +33,14 @@ public class ModEnchantmentHelper {
             }
         }
         return 0;
+    }
+
+    /** Experience Sacrifice gives for one stack: +50% per Looting level and per Sacrifice level above the first. */
+    public static int getSacrificeXp(ItemStack stack, ItemEnchantments weapon) {
+        int baseXp = stack.isDamageableItem() ? 5 : 2;
+        float looting = 1.0f + getLevel(Enchantments.LOOTING, weapon) * 0.5f;
+        float sacrifice = 1.0f + (getLevel(ModEnchantments.SACRIFICE, weapon) - 1) * 0.5f;
+        return (int) (stack.getCount() * baseXp * looting * sacrifice);
     }
 
     public static boolean isModEnchantment(Holder<Enchantment> holder) {

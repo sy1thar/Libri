@@ -1,5 +1,6 @@
 package com.libri.event;
 
+import com.libri.mixin.ServerPlayerGameModeAccessor;
 import com.libri.enchantment.ModEnchantmentHelper;
 import com.libri.enchantment.ModEnchantments;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
@@ -73,7 +74,7 @@ public class ModEventHandlers {
                 boolean isOre = blockName.endsWith("_ore") || blockName.equals("ancient_debris") || state.tags().anyMatch(t -> t.location().getPath().endsWith("ores"));
 
                 if (isOre) {
-                    return handleResonance(world, (ServerPlayer) player, pos, state, blockName);
+                    return handleResonance(world, (ServerPlayer) player, pos, blockName, tool);
                 }
             }
 
@@ -109,7 +110,7 @@ public class ModEventHandlers {
         });
     }
 
-    private static boolean handleResonance(net.minecraft.world.level.Level world, ServerPlayer serverPlayer, BlockPos pos, BlockState state, String blockName) {
+    private static boolean handleResonance(net.minecraft.world.level.Level world, ServerPlayer serverPlayer, BlockPos pos, String blockName, ItemStack tool) {
         IS_RESONATING.set(true);
         com.libri.helper.TelepathyHelper.RESONANCE_ORIGIN.set(pos);
         com.libri.helper.TelepathyHelper.RESONANCE_DROPS.set(new java.util.ArrayList<>());
@@ -125,7 +126,7 @@ public class ModEventHandlers {
             if (!serverPlayer.gameMode.destroyBlock(pos)) return false;
             int broken = 1;
 
-            while (!queue.isEmpty() && broken < maxBlocks) {
+            while (!queue.isEmpty() && broken < maxBlocks && isHolding(serverPlayer, tool)) {
                 BlockPos current = queue.poll();
 
                 for (int x = -1; x <= 1; x++) {
@@ -133,7 +134,7 @@ public class ModEventHandlers {
                         for (int z = -1; z <= 1; z++) {
                             if (x == 0 && y == 0 && z == 0) continue;
                             BlockPos neighbor = current.offset(x, y, z);
-                            if (!visited.contains(neighbor)) {
+                            if (!visited.contains(neighbor) && isHolding(serverPlayer, tool)) {
                                 visited.add(neighbor);
                                 String neighborName = BuiltInRegistries.BLOCK.getKey(world.getBlockState(neighbor).getBlock()).getPath();
                                 if (neighborName.replace("deepslate_", "").replace("nether_", "").replace("end_", "").equals(targetOreName)) {
@@ -196,6 +197,11 @@ public class ModEventHandlers {
         return false;
     }
 
+    /** False once the tool broke or was swapped: further blocks would be destroyed without drops. */
+    private static boolean isHolding(ServerPlayer player, ItemStack tool) {
+        return !tool.isEmpty() && player.getMainHandItem() == tool;
+    }
+
     private static boolean handleLumberjack(ServerLevel world, ServerPlayer player, BlockPos pos, BlockState state, ItemStack tool) {
         if (player.isShiftKeyDown()) return false; // Sneak breaks single block
 
@@ -217,7 +223,7 @@ public class ModEventHandlers {
                     for (int ly = -2; ly <= 2 && uniqueLeaves.size() < 8; ly++) {
                         for (int lz = -2; lz <= 2 && uniqueLeaves.size() < 8; lz++) {
                             BlockPos leafPos = current.offset(lx, ly, lz);
-                            if (!uniqueLeaves.contains(leafPos) && world.getBlockState(leafPos).is(BlockTags.LEAVES)) {
+                            if (!uniqueLeaves.contains(leafPos) && isCanopy(world.getBlockState(leafPos))) {
                                 uniqueLeaves.add(leafPos);
                             }
                         }
@@ -256,7 +262,7 @@ public class ModEventHandlers {
         IS_CUSTOM_BREAKING.set(true);
         try {
             for (BlockPos logPos : logs) {
-                if (tool.isEmpty() || player.getMainHandItem() != tool) break;
+                if (!isHolding(player, tool)) break;
                 if (world.getBlockState(logPos).isAir()) continue;
                 player.gameMode.destroyBlock(logPos);
             }
@@ -265,6 +271,10 @@ public class ModEventHandlers {
         }
 
         return true;
+    }
+
+    private static boolean isCanopy(BlockState state) {
+        return state.is(BlockTags.LEAVES) || state.is(BlockTags.WART_BLOCKS);
     }
 
     private static boolean isSameWoodType(net.minecraft.world.level.block.Block source, net.minecraft.world.level.block.Block target) {
@@ -290,7 +300,7 @@ public class ModEventHandlers {
     private static boolean handleCrusher(ServerLevel world, ServerPlayer player, BlockPos pos, BlockState state, ItemStack tool) {
         if (player.isShiftKeyDown()) return false; // Sneak breaks single block
 
-        HitResult hit = player.pick(6.0, 0, false);
+        HitResult hit = player.pick(6.0, 1.0f, false);
         Direction face = Direction.UP;
         if (hit instanceof BlockHitResult bhr) {
             face = bhr.getDirection();
@@ -344,7 +354,7 @@ public class ModEventHandlers {
         IS_CUSTOM_BREAKING.set(true);
         try {
             for (BlockPos targetPos : targetPositions) {
-                if (tool.isEmpty() || player.getMainHandItem() != tool) break;
+                if (!isHolding(player, tool)) break;
                 if (world.getBlockState(targetPos).isAir()) continue;
                 player.gameMode.destroyBlock(targetPos);
             }
@@ -405,9 +415,12 @@ public class ModEventHandlers {
     }
 
     private static void handlePhoenix(ServerPlayer player) {
+        // The client restarts mining from zero whenever the held stack changes, so repair the tool afterwards.
+        boolean mining = ((ServerPlayerGameModeAccessor) player.gameMode).libri$isDestroyingBlock();
         for (int i = 0; i < 41; i++) {
             ItemStack stack = player.getInventory().getItem(i);
             if (stack.isEmpty() || !stack.isEnchanted() || stack.getDamageValue() == 0) continue;
+            if (mining && stack == player.getMainHandItem()) continue;
             int level = ModEnchantmentHelper.getLevel(ModEnchantments.PHOENIX, stack);
             if (level > 0 && player.tickCount % Math.max(1, 40 / level) == 0) {
                 stack.setDamageValue(Math.max(0, stack.getDamageValue() - 1));

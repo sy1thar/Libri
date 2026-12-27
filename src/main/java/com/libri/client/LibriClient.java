@@ -43,7 +43,7 @@ public class LibriClient implements ClientModInitializer {
             int sharpnessLevel = ModEnchantmentHelper.getLevel(Enchantments.SHARPNESS, stack);
             if (sharpnessLevel <= 0) return;
 
-            float baseDamage = 0f;
+            float baseDamage = 1f; // the player's own attack damage, as in the vanilla tooltip
             var attrModifiers = stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
             for (var modifier : attrModifiers.modifiers()) {
                 if (modifier.attribute() == Attributes.ATTACK_DAMAGE

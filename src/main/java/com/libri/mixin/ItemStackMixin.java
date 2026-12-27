@@ -10,7 +10,6 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -27,8 +26,8 @@ import java.util.function.Consumer;
 @Mixin(ItemStack.class)
 public class ItemStackMixin {
 
-    @Inject(method = "hurtAndBreak(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;Ljava/util/function/Consumer;)V", at = @At("HEAD"), cancellable = true)
-    private void onDamage(int amount, ServerLevel world, @Nullable ServerPlayer player, Consumer<ItemStack> breakCallback, CallbackInfo ci) {
+    @Inject(method = "applyDamage(ILnet/minecraft/server/level/ServerPlayer;Ljava/util/function/Consumer;)V", at = @At("HEAD"), cancellable = true)
+    private void onDamage(int damage, @Nullable ServerPlayer player, Consumer<ItemStack> breakCallback, CallbackInfo ci) {
         ItemStack stack = (ItemStack) (Object) this;
         if (ModEnchantmentHelper.getLevel(ModEnchantments.ETERNITY, stack) > 0) {
             ci.cancel();

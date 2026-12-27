@@ -56,7 +56,6 @@ public class ModConfig {
 
     public List<String> siftingJunkBlocks = getDefaultSiftingJunkBlocks();
 
-    public int trophyMaxLevel = 1;
     public float trophyHeadBaseChance = 0.08f;
     public float trophyHeadLevelMultiplier = 0.0f;
     public int trophyEggMinLevel = 1;
@@ -218,7 +217,6 @@ public class ModConfig {
             }
             cfg.siftingJunkBlocks = cleaned;
         }
-        cfg.trophyMaxLevel = Math.clamp(cfg.trophyMaxLevel, 1, 255);
         cfg.trophyHeadBaseChance = clampChance(cfg.trophyHeadBaseChance, 0.08f);
         cfg.trophyHeadLevelMultiplier = clampChance(cfg.trophyHeadLevelMultiplier, 0.0f);
         cfg.trophyEggMinLevel = Math.clamp(cfg.trophyEggMinLevel, 1, 255);

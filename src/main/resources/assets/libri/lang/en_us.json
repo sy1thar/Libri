@@ -15,7 +15,7 @@
     "enchantment.libri.eternity.desc": "Item never loses durability",
     "enchantment.libri.telekinesis.desc": "Items go directly to your inventory",
     "enchantment.libri.phoenix.desc": "Steadily repairs items over time",
-    "enchantment.libri.sacrifice.desc": "Converts all mob drops into experience, scales with Looting",
+    "enchantment.libri.sacrifice.desc": "Converts all mob drops into experience, scales with level and Looting",
     "enchantment.libri.swift_strike.desc": "Increases attack speed",
     "enchantment.libri.smelting_speed": "Smelting Speed",
     "enchantment.libri.smelting_speed.desc": "Speeds up furnace smelting per level",

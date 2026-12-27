@@ -24,6 +24,7 @@
         "GrindstoneSlotMixin",
         "GrindstoneTakeMixin",
         "HushMixin",
+        "ServerPlayerGameModeAccessor",
         "PlayerDropMixin",
         "BlockTransformerMixin",
         "PowderSnowBlockMixin",
@@ -37,6 +38,7 @@
     "client": [
         "AnvilScreenMixin",
         "CreativeModeTabsAccessor",
+        "HushClientLevelMixin",
         "CustomModelDataPropertyMixin",
         "ItemModelResolverMixin"
     ]

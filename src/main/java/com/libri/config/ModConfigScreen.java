@@ -48,7 +48,7 @@ public class ModConfigScreen {
                         ModConfig.EnchantmentMaxLevelMode.class,
                         draft.enchantmentMaxLevelMode)
                 .setDefaultValue(ModConfig.EnchantmentMaxLevelMode.VANILLA)
-                .setEnumNameProvider(mode -> Component.translatable("config.libri.enchantment_max_level_mode." + mode.name().toLowerCase()))
+                .setEnumNameProvider(mode -> Component.translatable("config.libri.enchantment_max_level_mode." + mode.name().toLowerCase(java.util.Locale.ROOT)))
                 .setTooltip(Component.translatable("config.libri.enchantment_max_level_mode.tooltip"))
                 .setSaveConsumer(val -> draft.enchantmentMaxLevelMode = val)
                 .build();
@@ -70,7 +70,7 @@ public class ModConfigScreen {
                         ModConfig.EnchantmentMaxLevelMode.class,
                         draft.modEnchantmentMaxLevelMode)
                 .setDefaultValue(ModConfig.EnchantmentMaxLevelMode.VANILLA)
-                .setEnumNameProvider(mode -> Component.translatable("config.libri.enchantment_max_level_mode." + mode.name().toLowerCase()))
+                .setEnumNameProvider(mode -> Component.translatable("config.libri.enchantment_max_level_mode." + mode.name().toLowerCase(java.util.Locale.ROOT)))
                 .setTooltip(Component.translatable("config.libri.mod_enchantment_max_level_mode.tooltip"))
                 .setSaveConsumer(val -> draft.modEnchantmentMaxLevelMode = val)
                 .build();

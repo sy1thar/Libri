@@ -17,5 +17,11 @@ public class ParalysisEffect extends MobEffect {
                 -1.0,
                 AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
         );
+        this.addAttributeModifier(
+                Attributes.FLYING_SPEED,
+                Identifier.fromNamespaceAndPath(LibriMod.MOD_ID, "paralysis_slow_flight"),
+                -1.0,
+                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+        );
     }
 }

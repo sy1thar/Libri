@@ -13,7 +13,7 @@
     "enchantment.libri.eternity.desc": "Предмет никогда не теряет прочность",
     "enchantment.libri.telekinesis.desc": "Предметы попадают прямо в инвентарь",
     "enchantment.libri.phoenix.desc": "Постепенно восстанавливает прочность предметов",
-    "enchantment.libri.sacrifice.desc": "Преобразует весь дроп мобов в опыт, масштабируется с Добычей",
+    "enchantment.libri.sacrifice.desc": "Преобразует весь дроп мобов в опыт, масштабируется с уровнем и Добычей",
     "enchantment.libri.swift_strike.desc": "Увеличивает скорость атаки",
     "enchantment.libri.smelting_speed": "Скорость плавки",
     "enchantment.libri.smelting_speed.desc": "Ускоряет плавку в печи за уровень",

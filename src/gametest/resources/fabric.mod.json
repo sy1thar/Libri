@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "libri-gametest",
+  "version": "1.0.0",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["com.libri.test.LibriGameTests"],
+    "fabric-client-gametest": ["com.libri.test.LibriClientGameTest"]
+  }
+}

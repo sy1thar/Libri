@@ -94,6 +94,17 @@ tasks.named('build') {
     finalizedBy 'copyDevJar', 'copyInstanceJar'
 }
 
+// Game tests are opt-in, so ordinary builds stay fast: gradlew runGameTest runClientGameTest -Pgametest
+if (project.hasProperty('gametest')) {
+    fabricApi {
+        configureTests {
+            createSourceSet = true
+            modId = 'libri-gametest'
+            enableClientGameTests = true
+        }
+    }
+}
+
 publishing {
     publications {
         mavenJava(MavenPublication) {
