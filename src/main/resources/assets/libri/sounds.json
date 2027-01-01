@@ -1,35 +1,137 @@
 {
-  "entity.savage.idle": {
+  "entity.savage_club.idle": {
     "subtitle": "subtitles.libri.savage.idle",
     "sounds": [
-      "libri:savage/idle_1",
-      "libri:savage/idle_2",
-      "libri:savage/idle_3"
+      "libri:savage/club/idle_1",
+      "libri:savage/club/idle_2",
+      "libri:savage/club/idle_3",
+      "libri:savage/club/idle_4"
     ]
   },
-  "entity.savage.hurt": {
+  "entity.savage_club.hurt": {
     "subtitle": "subtitles.libri.savage.hurt",
     "sounds": [
-      "libri:savage/hurt_1",
-      "libri:savage/hurt_2"
+      "libri:savage/club/hurt_1",
+      "libri:savage/club/hurt_2",
+      "libri:savage/club/hurt_3",
+      "libri:savage/club/hurt_4"
     ]
   },
-  "entity.savage.death": {
+  "entity.savage_club.death": {
     "subtitle": "subtitles.libri.savage.death",
     "sounds": [
-      "libri:savage/death"
+      "libri:savage/club/death_1"
     ]
   },
-  "entity.savage.roar": {
+  "entity.savage_club.roar": {
     "subtitle": "subtitles.libri.savage.roar",
     "sounds": [
-      "libri:savage/roar_2_mild"
+      "libri:savage/club/roar_1"
     ]
   },
-  "entity.savage.attack": {
+  "entity.savage_club.attack": {
     "subtitle": "subtitles.libri.savage.attack",
     "sounds": [
-      "libri:savage/attack"
+      "libri:savage/club/attack_1",
+      "libri:savage/club/attack_2",
+      "libri:savage/club/attack_3"
+    ]
+  },
+  "entity.savage_small.idle": {
+    "subtitle": "subtitles.libri.savage.idle",
+    "sounds": [
+      "libri:savage/small/idle_1",
+      "libri:savage/small/idle_2",
+      "libri:savage/small/idle_3"
+    ]
+  },
+  "entity.savage_small.hurt": {
+    "subtitle": "subtitles.libri.savage.hurt",
+    "sounds": [
+      "libri:savage/small/hurt_1",
+      "libri:savage/small/hurt_2",
+      "libri:savage/small/hurt_3",
+      "libri:savage/small/hurt_4"
+    ]
+  },
+  "entity.savage_small.death": {
+    "subtitle": "subtitles.libri.savage.death",
+    "sounds": [
+      "libri:savage/small/death_1"
+    ]
+  },
+  "entity.savage_small.roar": {
+    "subtitle": "subtitles.libri.savage.roar",
+    "sounds": [
+      "libri:savage/small/roar_1"
+    ]
+  },
+  "entity.savage_small.attack": {
+    "subtitle": "subtitles.libri.savage.attack",
+    "sounds": [
+      "libri:savage/small/attack_1",
+      "libri:savage/small/attack_2",
+      "libri:savage/small/attack_3"
+    ]
+  },
+  "entity.savage_sword.idle": {
+    "subtitle": "subtitles.libri.savage.idle",
+    "sounds": [
+      "libri:savage/sword/idle_1"
+    ]
+  },
+  "entity.savage_sword.hurt": {
+    "subtitle": "subtitles.libri.savage.hurt",
+    "sounds": [
+      "libri:savage/sword/hurt_1"
+    ]
+  },
+  "entity.savage_sword.death": {
+    "subtitle": "subtitles.libri.savage.death",
+    "sounds": [
+      "libri:savage/sword/death_1"
+    ]
+  },
+  "entity.savage_sword.roar": {
+    "subtitle": "subtitles.libri.savage.roar",
+    "sounds": [
+      "libri:savage/sword/roar_1"
+    ]
+  },
+  "entity.savage_sword.attack": {
+    "subtitle": "subtitles.libri.savage.attack",
+    "sounds": [
+      "libri:savage/sword/attack_1"
+    ]
+  },
+  "entity.savage_shield.idle": {
+    "subtitle": "subtitles.libri.savage.idle",
+    "sounds": [
+      "libri:savage/shield/idle_1"
+    ]
+  },
+  "entity.savage_shield.hurt": {
+    "subtitle": "subtitles.libri.savage.hurt",
+    "sounds": [
+      "libri:savage/shield/hurt_1"
+    ]
+  },
+  "entity.savage_shield.death": {
+    "subtitle": "subtitles.libri.savage.death",
+    "sounds": [
+      "libri:savage/shield/death_1"
+    ]
+  },
+  "entity.savage_shield.roar": {
+    "subtitle": "subtitles.libri.savage.roar",
+    "sounds": [
+      "libri:savage/shield/roar_1"
+    ]
+  },
+  "entity.savage_shield.attack": {
+    "subtitle": "subtitles.libri.savage.attack",
+    "sounds": [
+      "libri:savage/shield/attack_1"
     ]
   },
   "entity.savage.hit": {

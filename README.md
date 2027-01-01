@@ -329,3 +329,7 @@ To run **Libri**, ensure you have the following installed:
 
 This project is licensed under the **MIT License** — feel free to use it in your modpacks!  
 Проект распространяется под лицензией **MIT** — вы можете свободно использовать его в своих сборках модов!
+
+Savage voices: the Zombies and Goblins sound packs from OpenGameArt (CC0) and [Freedoom](https://freedoom.github.io) (BSD, the license text is in the jar).
+
+Голоса дикарей: наборы Zombies и Goblins с OpenGameArt (CC0) и [Freedoom](https://freedoom.github.io) (BSD, текст лицензии лежит в jar).

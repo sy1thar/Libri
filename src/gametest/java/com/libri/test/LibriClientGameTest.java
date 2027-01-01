@@ -55,6 +55,10 @@ import java.util.List;
 public class LibriClientGameTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext context) {
+        if ("sounds".equals(System.getProperty("libri.test.part"))) {
+            savageVoices(context);
+            return;
+        }
         if (!"screens".equals(System.getProperty("libri.test.part", "screens"))) return;
         try (var world = context.worldBuilder().create()) {
             context.waitTicks(40);
@@ -316,19 +320,33 @@ public class LibriClientGameTest implements FabricClientGameTest {
         closeScreen(context);
     }
 
-    private static void savages(ClientGameTestContext context, TestServerContext server) {
-        List<String> roars = context.computeOnClient(client -> {
-            var event = client.getSoundManager().getSoundEvent(ModSavages.ROAR.location());
+    /** Needs no world: the recordings are read from the resources. */
+    private static void savageVoices(ClientGameTestContext context) {
+        int clips = context.computeOnClient(client -> {
             var found = new java.util.TreeSet<String>();
             var random = net.minecraft.util.RandomSource.create(1);
-            for (int i = 0; i < 300; i++) {
-                var sound = event.getSound(random);
-                check(client.getResourceManager().getResource(sound.getPath()).isPresent(), "no file " + sound.getPath());
-                found.add(sound.getPath().getPath());
-            }
-            return List.copyOf(found);
+            ModSavages.VOICES.forEach((kind, voice) -> {
+                for (var cue : List.of(voice.idle(), voice.hurt(), voice.death(), voice.roar(), voice.attack())) {
+                    var event = client.getSoundManager().getSoundEvent(cue.location());
+                    check(event != null, "no sounds for " + cue.location());
+                    for (int i = 0; i < 100; i++) {
+                        var path = event.getSound(random).getPath();
+                        check(path.getPath().startsWith("sounds/savage/" + kind.id + "/"), cue.location() + " plays " + path);
+                        try (var in = client.getResourceManager().open(path); var ogg = new net.minecraft.client.sounds.JOrbisAudioStream(in)) {
+                            check(ogg.getFormat().getChannels() == 1, "only mono sounds fade with distance: " + path);
+                            if (found.add(path.getPath())) check(ogg.readAll().remaining() > 2000, "empty " + path);
+                        } catch (java.io.IOException e) {
+                            throw new AssertionError("cannot play " + path, e);
+                        }
+                    }
+                }
+            });
+            return found.size();
         });
-        check(roars.equals(List.of("sounds/savage/roar_2_mild.ogg")), "only the soft deep roar is expected: " + roars);
+        check(ModSavages.VOICES.size() == 4 && clips == 35, "every recording must be used: " + clips);
+    }
+
+    private static void savages(ClientGameTestContext context, TestServerContext server) {
         server.runCommand("time set noon");
         server.runCommand("kill @e[type=!player]");
         server.runCommand("execute at @p run fill ~-6 ~ ~-6 ~6 ~4 ~12 air");

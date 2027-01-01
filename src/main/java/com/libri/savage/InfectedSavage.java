@@ -117,12 +117,16 @@ public class InfectedSavage extends Monster {
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
         if (isRoaring() && roarAge() == ROAR_SOUND_TICK) {
-            playSound(ModSavages.ROAR, 1.6f, getVoicePitch());
+            playSound(voice().roar(), 1.6f, getVoicePitch());
         }
         if (isAttacking()) {
             for (SavageKind.Cue cue : kind.cues) {
                 if (cue.tick() == attackAge()) {
-                    playSound(ModSavages.sound(cue.sound()), 1.0f, getVoicePitch());
+                    if (cue.sound() == SavageKind.Sound.ATTACK) {
+                        playSound(voice().attack(), 1.0f, getVoicePitch());
+                    } else {
+                        playSound(ModSavages.sound(cue.sound()), 1.0f, weaponPitch());
+                    }
                 }
             }
             if (kind.hits.contains(attackAge())) {
@@ -187,7 +191,7 @@ public class InfectedSavage extends Monster {
     protected void tickDeath() {
         deathTime++;
         if (deathTime == FALL_SOUND_TICK && !level().isClientSide()) {
-            playSound(ModSavages.FALL, 1.0f, getVoicePitch());
+            playSound(ModSavages.FALL, 1.0f, weaponPitch());
         }
         if (deathTime >= DEATH_TICKS && !level().isClientSide() && !isRemoved()) {
             level().broadcastEntityEvent(this, (byte) 60);
@@ -197,7 +201,7 @@ public class InfectedSavage extends Monster {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return isRoaring() || isAttacking() ? null : ModSavages.IDLE;
+        return isRoaring() || isAttacking() ? null : voice().idle();
     }
 
     @Override
@@ -207,17 +211,26 @@ public class InfectedSavage extends Monster {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return ModSavages.HURT;
+        return voice().hurt();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSavages.DEATH;
+        return voice().death();
     }
 
     @Override
     public float getVoicePitch() {
-        return kind.pitch * (0.94f + random.nextFloat() * 0.12f);
+        return 0.94f + random.nextFloat() * 0.12f;
+    }
+
+    /** Every kind has its own recordings of the voice, but shares the sounds of weapons and of the falling body. */
+    private float weaponPitch() {
+        return kind.pitch * getVoicePitch();
+    }
+
+    private ModSavages.Voice voice() {
+        return ModSavages.VOICES.get(kind);
     }
 
     /** Keeps the savage in place while it roars. */

@@ -24,16 +24,20 @@ public final class ModSavages {
     public static final Map<SavageKind, EntityType<InfectedSavage>> TYPES = new EnumMap<>(SavageKind.class);
     public static final Map<SavageKind, Item> SPAWN_EGGS = new EnumMap<>(SavageKind.class);
 
-    public static final SoundEvent IDLE = sound("idle");
-    public static final SoundEvent HURT = sound("hurt");
-    public static final SoundEvent DEATH = sound("death");
-    public static final SoundEvent FALL = sound("fall");
-    public static final SoundEvent ROAR = sound("roar");
+    public static final Map<SavageKind, Voice> VOICES = new EnumMap<>(SavageKind.class);
+    public static final SoundEvent FALL = sound("savage.fall");
     private static final Map<SavageKind.Sound, SoundEvent> CUES = new EnumMap<>(Map.of(
-            SavageKind.Sound.ATTACK, sound("attack"),
-            SavageKind.Sound.HIT, sound("hit"),
-            SavageKind.Sound.SLASH, sound("slash"),
-            SavageKind.Sound.BASH, sound("bash")));
+            SavageKind.Sound.HIT, sound("savage.hit"),
+            SavageKind.Sound.SLASH, sound("savage.slash"),
+            SavageKind.Sound.BASH, sound("savage.bash")));
+
+    /** What one kind of savage says. */
+    public record Voice(SoundEvent idle, SoundEvent hurt, SoundEvent death, SoundEvent roar, SoundEvent attack) {
+        private static Voice of(String entity) {
+            return new Voice(sound(entity + ".idle"), sound(entity + ".hurt"), sound(entity + ".death"),
+                    sound(entity + ".roar"), sound(entity + ".attack"));
+        }
+    }
 
     private ModSavages() {}
 
@@ -47,6 +51,7 @@ public final class ModSavages {
                     .clientTrackingRange(8)
                     .notInPeaceful()
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, id));
+            VOICES.put(kind, Voice.of(kind.entityName()));
             TYPES.put(kind, Registry.register(BuiltInRegistries.ENTITY_TYPE, id, type));
             FabricDefaultAttributeRegistry.register(type, attributes(kind));
 
@@ -56,6 +61,7 @@ public final class ModSavages {
         }
     }
 
+    /** The sound of a weapon; the cry of an attack belongs to the voice. */
     static SoundEvent sound(SavageKind.Sound cue) {
         return CUES.get(cue);
     }
@@ -72,7 +78,7 @@ public final class ModSavages {
     }
 
     private static SoundEvent sound(String name) {
-        Identifier id = Identifier.fromNamespaceAndPath(LibriMod.MOD_ID, "entity.savage." + name);
+        Identifier id = Identifier.fromNamespaceAndPath(LibriMod.MOD_ID, "entity." + name);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
     }
 }

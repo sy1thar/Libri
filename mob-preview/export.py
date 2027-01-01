@@ -24,11 +24,12 @@ for kind, m in savages.items():
     for s in ('', '_glow'): png(Image.open(HERE/f'{kind}{s}.png'), f'entity/savage/{kind}{s}')
 
 # ---- sounds ----
-events = dict(idle=['idle_1', 'idle_2', 'idle_3'], hurt=['hurt_1', 'hurt_2'], death=['death'], roar=['roar_2_mild'], attack=['attack'], hit=['hit'], slash=['slash'], bash=['bash'], fall=['fall'])
+import voices  # the voices themselves are made by voices.py
+weapons = ['hit', 'slash', 'bash', 'fall']
 out = ASSETS/'sounds/savage'; out.mkdir(parents=True, exist_ok=True)
-for f in sum(events.values(), []):
+for f in weapons:
     y, sr = soundfile.read(HERE/'sounds'/f'{f}.wav'); soundfile.write(out/f'{f}.ogg', y, sr, format='OGG', subtype='VORBIS')
-js(ASSETS/'sounds.json', {f'entity.savage.{e}': dict(subtitle=f'subtitles.libri.savage.{e}', sounds=[f'libri:savage/{f}' for f in fs]) for e, fs in events.items()})
+js(ASSETS/'sounds.json', voices.events(weapons))
 
 # ---- items ----
 def item(name, model=None):
