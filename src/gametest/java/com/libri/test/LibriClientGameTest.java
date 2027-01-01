@@ -30,7 +30,12 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import com.libri.LibriMod;
+import com.libri.client.gui.GuideScreen;
 import com.libri.client.gui.RuneAltarScreen;
+import com.libri.gem.Gem;
+import com.libri.gem.ModGems;
+import com.libri.gem.Sockets;
+import com.libri.guide.Guide;
 import com.libri.savage.InfectedSavage;
 import com.libri.savage.ModSavages;
 import com.libri.savage.SavageKind;
@@ -53,6 +58,7 @@ public class LibriClientGameTest implements FabricClientGameTest {
         if (!"screens".equals(System.getProperty("libri.test.part", "screens"))) return;
         try (var world = context.worldBuilder().create()) {
             context.waitTicks(40);
+            guide(context, world.getServer());
             world.getServer().runCommand("execute at @p run setblock ~ ~-1 ~ stone");
             context.waitTicks(20);
             List<String> ordinary = blockSounds(context);
@@ -73,9 +79,109 @@ public class LibriClientGameTest implements FabricClientGameTest {
 
             stationScreens(context, world.getServer());
             artifactPanel(context, world.getServer());
+            gemKeys(context, world.getServer());
+            context.runOnClient(client -> client.gui.setScreen(com.libri.config.ModConfigScreen.create(null)));
+            context.waitTicks(5);
+            clearToasts(context);
+            context.takeScreenshot("config");
+            context.runOnClient(client -> client.gui.setScreen(null));
             creativeTab(context, world.getServer());
             savages(context, world.getServer());
         }
+    }
+
+    /** The book arrives by itself, opens by a click and shows only what the player has seen. */
+    private static void guide(ClientGameTestContext context, TestServerContext server) {
+        int books = context.computeOnClient(client -> client.player.getInventory().countItem(Guide.ITEM));
+        check(books == 1, "a new player must get one book: " + books);
+        server.runCommand("gamemode survival @a");
+        openGuide(context);
+        clearToasts(context);
+        context.takeScreenshot("guide_start");
+        guideSection(context, Guide.Section.CHARMS, 0, "guide_charms_closed");
+        guideSection(context, Guide.Section.BESTIARY, 0, "guide_bestiary_closed");
+
+        // a look at a savage is a meeting, through a wall it is not
+        context.runOnClient(client -> client.gui.setScreen(null));
+        server.runCommand("execute as @p at @s run tp @s ~ ~ ~ 0 5");
+        server.runCommand("execute at @p run summon libri:savage_club ~ ~ ~6 {NoAI:1b,NoGravity:1b}");
+        server.runCommand("execute at @p run fill ~-1 ~ ~3 ~1 ~2 ~3 stone");
+        context.waitTicks(45);
+        check(!progress(server).contains("book/met_club"), "a savage behind a wall is not met");
+        server.runCommand("execute at @p run fill ~-1 ~ ~3 ~1 ~2 ~3 air");
+        context.waitTicks(45);
+        check(progress(server).contains("book/met_club"), "a savage in sight must open its page");
+        check(!progress(server).contains("book/slain_club") && !progress(server).contains("savage"), "it is still alive");
+        context.takeScreenshot("guide_new_entry");
+        server.runCommand("kill @e[type=!player]");
+        server.runCommand("advancement revoke @a only libri:book/met_club");
+
+        for (String name : List.of("alchemy_table", "belt", "acheronite", "rune_altar", "savage", "first_artifact", "book/met_sword", "book/met_shield", "book/slain_sword", "book/gem_ruby", "book/gem_zircon")) {
+            server.runCommand("advancement grant @a only libri:" + name);
+        }
+        context.waitTicks(5);
+        openGuide(context);
+        guideSection(context, Guide.Section.GUIDES, 1, "guide_table");
+        guideSection(context, Guide.Section.GUIDES, 6, "guide_search");
+        guideClick(context, 291, 179);
+        context.takeScreenshot("guide_search_2");
+        guideSection(context, Guide.Section.CHARMS, 4, "guide_charms");
+        guideSection(context, Guide.Section.UPGRADES, 1, "guide_belt");
+        guideSection(context, Guide.Section.UPGRADES, 4, "guide_levels");
+        guideSection(context, Guide.Section.LORE, 2, "guide_lore");
+        guideSection(context, Guide.Section.GEMS, 1, "guide_gems");
+        guideSection(context, Guide.Section.GEMS, 2, "guide_gem_first");
+        guideSection(context, Guide.Section.GEMS, 3, "guide_gem_second");
+        guideSection(context, Guide.Section.BESTIARY, 1, "guide_bestiary");
+        guideClick(context, 291, 179);
+        context.takeScreenshot("guide_bestiary_page_2");
+        guideSection(context, Guide.Section.BESTIARY, 2, "guide_bestiary_met");
+        context.runOnClient(client -> client.gui.setScreen(null));
+        check(context.computeOnClient(client -> client.player.getInventory().countItem(Guide.ITEM)) == 1, "the book must come only once");
+
+        context.runOnClient(client -> {
+            var advancements = client.player.connection.getAdvancements();
+            advancements.setSelectedTab(advancements.get(net.minecraft.resources.Identifier.fromNamespaceAndPath("libri", "root")), true);
+        });
+        context.getInput().pressKey(options -> options.keyAdvancements);
+        context.waitTicks(10);
+        clearToasts(context);
+        context.takeScreenshot("advancements");
+        context.runOnClient(client -> client.gui.setScreen(null));
+        server.runCommand("advancement revoke @a from libri:alchemy_table");
+        context.waitTicks(5);
+    }
+
+    private static java.util.Set<String> progress(TestServerContext server) {
+        return server.computeOnServer(s -> Guide.progress(s.getPlayerList().getPlayers().getFirst()));
+    }
+
+    private static void openGuide(ClientGameTestContext context) {
+        context.runOnClient(client -> {
+            client.gui.setScreen(null);
+            client.gameMode.useItem(client.player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        });
+        context.waitForScreen(GuideScreen.class);
+        context.waitTicks(3);
+    }
+
+    private static void guideSection(ClientGameTestContext context, Guide.Section section, int row, String screenshot) {
+        guideClick(context, 10, 14 + 12 + section.ordinal() * 27);
+        guideClick(context, 90, 36 + 9 + row * 19);
+        clearToasts(context);
+        context.takeScreenshot(screenshot);
+    }
+
+    private static void guideClick(ClientGameTestContext context, int x, int y) {
+        double[] point = context.computeOnClient(client -> {
+            var screen = client.gui.screen();
+            double scale = client.getWindow().getGuiScale();
+            return new double[] {((screen.width - GuideScreen.WIDTH) / 2 + x) * scale, ((screen.height - GuideScreen.HEIGHT) / 2 + y) * scale};
+        });
+        context.getInput().setCursorPos(point[0], point[1]);
+        context.waitTicks(2);
+        context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTicks(3);
     }
 
     private static void stationScreens(ClientGameTestContext context, TestServerContext server) {
@@ -121,6 +227,35 @@ public class LibriClientGameTest implements FabricClientGameTest {
         context.waitTicks(5);
         clearToasts(context);
         context.takeScreenshot("forge_gems");
+        server.runOnServer(s -> {
+            ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
+            player.giveExperienceLevels(40);
+            player.getInventory().setItem(9, new ItemStack(com.libri.LibriMod.ACHERONITE, 10));
+            ItemStack sword = new ItemStack(Items.DIAMOND_SWORD);
+            sword.set(ModGems.SOCKETS, new Sockets(List.of(ModGems.cut(Gem.RUBY))));
+            player.containerMenu.getSlot(0).set(sword);
+            player.containerMenu.getSlot(4).set(new ItemStack(ModGems.raw(Gem.OPAL), 5));
+        });
+        context.waitTicks(5);
+        clickAt(context, 131 + 8, 29 + 8); // the lock of the second socket: 12 acheronite are needed, there are 10
+        check(context.computeOnClient(client -> ((com.libri.menu.ForgeGemsMenu) client.player.containerMenu).openSockets()) == 1, "the socket must stay closed");
+        context.takeScreenshot("forge_gems_locked");
+        server.runCommand("give @a libri:acheronite 20");
+        context.waitTicks(3);
+        clickAt(context, 131 + 8, 29 + 8);
+        clickAt(context, 127 + 8, 67 + 8);
+        check(context.computeOnClient(client -> ((com.libri.menu.ForgeGemsMenu) client.player.containerMenu).openSockets()) == 2, "the click must open the socket");
+        check(context.computeOnClient(client -> client.player.containerMenu.getCarried().is(ModGems.cut(Gem.OPAL))), "the click must cut the stone");
+        clickAt(context, 131 + 8, 29 + 8);
+        moveTo(context, 61 + 8, 29 + 8);
+        clearToasts(context);
+        context.takeScreenshot("forge_gems_sword");
+        check(server.computeOnServer(s -> Sockets.of(s.getPlayerList().getPlayers().getFirst().containerMenu.getSlot(0).getItem()).strength(Gem.OPAL)) == 1, "the stone must be in the sword");
+        server.runOnServer(s -> {
+            ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
+            player.containerMenu.getSlot(0).set(ItemStack.EMPTY);
+            player.containerMenu.getSlot(4).set(ItemStack.EMPTY);
+        });
         clickForgeTab(context, 0);
         context.waitForScreen(ForgeCombineScreen.class);
 
@@ -329,6 +464,80 @@ public class LibriClientGameTest implements FabricClientGameTest {
         closeScreen(context);
     }
 
+    /** Powers that begin with a key on the client: dash, second jump, crawling, the gemstone key. */
+    private static void gemKeys(ClientGameTestContext context, TestServerContext server) {
+        server.runCommand("gamemode survival @a");
+        server.runCommand("execute as @p at @s run tp @s ~ ~ ~ 0 0");
+        server.runCommand("execute at @p run fill ~-8 ~ ~-8 ~8 ~5 ~8 air");
+        server.runOnServer(s -> {
+            ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
+            ItemStack boots = new ItemStack(Items.DIAMOND_BOOTS), sword = new ItemStack(Items.DIAMOND_SWORD);
+            ((com.libri.artifact.ArtifactHolder) player).libri$getArtifacts().clearContent(); // the angel ring would fly instead of jumping
+            boots.set(ModGems.SOCKETS, new Sockets(List.of(ModGems.cut(Gem.TOURMALINE), ModGems.cut(Gem.CELESTINE), ModGems.cut(Gem.SERPENTINE))));
+            sword.set(ModGems.SOCKETS, new Sockets(List.of(ModGems.cut(Gem.AMETRINE))));
+            player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, boots);
+            player.getInventory().setItem(player.getInventory().getSelectedSlot(), sword);
+        });
+        context.waitTicks(20);
+        double x = context.computeOnClient(client -> client.player.getX());
+        for (int i = 0; i < 2; i++) {
+            context.getInput().holdKeyFor(options -> options.keyLeft, 1);
+            context.waitTicks(1);
+        }
+        context.waitTicks(20);
+        double dashed = context.computeOnClient(client -> client.player.getX()) - x;
+        check(dashed > 2.5, "tourmaline must dash to the left: " + dashed);
+
+        double y = context.computeOnClient(client -> client.player.getY());
+        context.getInput().holdKeyFor(options -> options.keyJump, 1);
+        context.waitTicks(5);
+        context.getInput().holdKeyFor(options -> options.keyJump, 1);
+        double top = y;
+        for (int i = 0; i < 20; i++) {
+            context.waitTicks(1);
+            top = Math.max(top, context.computeOnClient(client -> client.player.getY()));
+        }
+        check(top - y > 1.8, "celestine must jump twice: " + (top - y));
+
+        server.runCommand("execute at @p run fill ~-1 ~1 ~2 ~1 ~2 ~5 stone");
+        server.runCommand("execute at @p run fill ~-1 ~ ~2 ~-1 ~ ~5 stone");
+        server.runCommand("execute at @p run fill ~1 ~ ~2 ~1 ~ ~5 stone");
+        server.runCommand("execute as @p at @s align xz run tp @s ~0.5 ~ ~0.5 0 0");
+        context.waitTicks(5);
+        double z = context.computeOnClient(client -> client.player.getZ());
+        context.getInput().holdKey(options -> options.keyShift);
+        context.getInput().holdKey(options -> options.keyUp);
+        context.waitTicks(80);
+        double crawled = context.computeOnClient(client -> client.player.getZ()) - z;
+        context.takeScreenshot("gem_crawl");
+        context.getInput().releaseKey(options -> options.keyUp);
+        context.getInput().releaseKey(options -> options.keyShift);
+        check(crawled > 2.5, "serpentine must crawl into the gap: " + crawled);
+        server.runCommand("execute at @p run fill ~-3 ~ ~-6 ~3 ~3 ~6 air");
+
+        context.getInput().pressKey(InputConstants.KEY_R);
+        context.waitTicks(5);
+        context.takeScreenshot("gem_key");
+        check(server.computeOnServer(s -> s.getPlayerList().getPlayers().getFirst().getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED)) > 1.8, "the gemstone key must switch ametrine");
+
+        // a few ores behind a wall, one of them broken with spinel
+        server.runCommand("execute at @p run fill ~-4 ~ ~4 ~4 ~4 ~4 stone");
+        server.runCommand("execute at @p run setblock ~2 ~1 ~6 iron_ore");
+        server.runCommand("execute at @p run setblock ~-2 ~2 ~6 deepslate_iron_ore");
+        server.runCommand("execute at @p run setblock ~ ~1 ~3 iron_ore");
+        server.runOnServer(s -> {
+            ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
+            ItemStack pickaxe = new ItemStack(Items.DIAMOND_PICKAXE);
+            pickaxe.set(ModGems.SOCKETS, new Sockets(List.of(ModGems.cut(Gem.SPINEL))));
+            player.getInventory().setItem(player.getInventory().getSelectedSlot(), pickaxe);
+            player.gameMode.destroyBlock(player.blockPosition().offset(0, 1, 3));
+        });
+        context.waitTicks(10);
+        context.takeScreenshot("gem_sight");
+        server.runCommand("execute at @p run fill ~-4 ~ ~1 ~4 ~4 ~7 air");
+        server.runCommand("clear @a diamond_boots");
+    }
+
     private static void creativeTab(ClientGameTestContext context, TestServerContext server) {
         server.runCommand("gamemode creative @a");
         context.waitTicks(5);
@@ -348,6 +557,20 @@ public class LibriClientGameTest implements FabricClientGameTest {
         context.waitTicks(5);
         clearToasts(context);
         context.takeScreenshot("creative_tab_artifacts");
+        int[] sizes = new int[com.libri.client.gui.CreativeSections.Section.values().length];
+        for (int i = 0; i < sizes.length; i++) {
+            moveTo(context, -10, 2 + 9 + i * 19);
+            context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+            context.waitTicks(3);
+            sizes[i] = context.computeOnClient(client -> ((CreativeModeInventoryScreen) client.gui.screen()).getMenu().items.size());
+            context.takeScreenshot("creative_section_" + i);
+        }
+        int sum = 0;
+        for (int i = 1; i < sizes.length; i++) sum += sizes[i];
+        check(sizes[0] == sum && sizes[1] == 21 && sizes[3] == 49 * 3 && sizes[5] == 18 && sizes[6] == 4, "sections of the tab: " + java.util.Arrays.toString(sizes));
+        moveTo(context, -10, 2 + 9);
+        context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTicks(2);
         closeScreen(context);
     }
 

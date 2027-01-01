@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "libri:raw_agate",
+              "libri:agate",
+              "libri:flawless_agate"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "function": "libri:guide_note"
+  }
+}

@@ -1,6 +1,8 @@
 package com.libri.event;
 
 import com.libri.artifact.ModArtifacts;
+import com.libri.gem.Gem;
+import com.libri.gem.ModGems;
 import com.libri.mixin.LootTableBuilderAccessor;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.Holder;
@@ -26,6 +28,7 @@ public class ModLootTables {
     };
 
     public static final float ARTIFACT_CHANCE = 0.05f;
+    public static final float GEM_CHANCE = 0.03f;
     // These are rolled through chests/trial_chambers/reward and reward_ominous; counting them too would multiply the chance.
     private static final Pattern NESTED_REWARD = Pattern.compile("chests/trial_chambers/reward(_ominous)?_(common|rare|unique)");
 
@@ -33,6 +36,7 @@ public class ModLootTables {
         LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
             if (isArtifactChest(key, tableBuilder)) {
                 tableBuilder.withPool(createArtifactPool());
+                tableBuilder.withPool(createGemPool());
             }
 
             float angelRingChance = getAngelRingNetherChance(key);
@@ -62,6 +66,22 @@ public class ModLootTables {
         for (Item artifact : ModArtifacts.artifacts()) {
             // Flight is far stronger than the rest, so the Angel Ring stays ten times rarer.
             pool.add(LootItem.lootTableItem(artifact).setWeight(artifact == ModArtifacts.ANGEL_RING ? 1 : 10));
+        }
+        return pool;
+    }
+
+    /** One raw stone; the legendary ones are the rarest. */
+    private static LootPool.Builder createGemPool() {
+        LootPool.Builder pool = LootPool.lootPool()
+                .setRolls(Holder.direct(new ConstantValue(1)))
+                .when(LootItemRandomChanceCondition.randomChance(GEM_CHANCE));
+        for (Gem gem : Gem.values()) {
+            if (gem.fromSky()) continue;
+            pool.add(LootItem.lootTableItem(ModGems.raw(gem)).setWeight(switch (gem.rank) {
+                case COMMON -> 12;
+                case RARE -> 5;
+                case LEGENDARY -> 1;
+            }));
         }
         return pool;
     }

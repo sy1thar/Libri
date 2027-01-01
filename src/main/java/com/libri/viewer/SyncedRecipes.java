@@ -9,10 +9,10 @@ import java.util.Comparator;
 import java.util.List;
 
 /** The alchemy recipes the server has sent to this client. */
-final class SyncedRecipes {
+public final class SyncedRecipes {
     private SyncedRecipes() {}
 
-    static List<RecipeHolder<AlchemyRecipe>> alchemy() {
+    public static List<RecipeHolder<AlchemyRecipe>> alchemy() {
         var connection = Minecraft.getInstance().getConnection();
         if (connection == null) {
             return List.of();

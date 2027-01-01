@@ -1,0 +1,400 @@
+{
+  "parent": "libri:first_book",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.all_books.title"
+    },
+    "description": {
+      "translate": "advancements.libri.all_books.description"
+    },
+    "icon": {
+      "id": "minecraft:bookshelf"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "crusher": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:crusher"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "eternity": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:eternity"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "fuel_efficiency": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:fuel_efficiency"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "hush": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:hush"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "kiln_touch": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:kiln_touch"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "lava_walker": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:lava_walker"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "lumberjack": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:lumberjack"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "night_vision": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:night_vision"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "paralysis": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:paralysis"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "phoenix": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:phoenix"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "resonance": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:resonance"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sacrifice": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:sacrifice"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sifting": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:sifting"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "smelting_speed": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:smelting_speed"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "smelting_touch": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:smelting_touch"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "snow_walker": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:snow_walker"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "soulbound": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:soulbound"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "swift_strike": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:swift_strike"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "telekinesis": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:telekinesis"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "trophy": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:trophy"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "wisdom": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "libri:wisdom"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "crusher"
+    ],
+    [
+      "eternity"
+    ],
+    [
+      "fuel_efficiency"
+    ],
+    [
+      "hush"
+    ],
+    [
+      "kiln_touch"
+    ],
+    [
+      "lava_walker"
+    ],
+    [
+      "lumberjack"
+    ],
+    [
+      "night_vision"
+    ],
+    [
+      "paralysis"
+    ],
+    [
+      "phoenix"
+    ],
+    [
+      "resonance"
+    ],
+    [
+      "sacrifice"
+    ],
+    [
+      "sifting"
+    ],
+    [
+      "smelting_speed"
+    ],
+    [
+      "smelting_touch"
+    ],
+    [
+      "snow_walker"
+    ],
+    [
+      "soulbound"
+    ],
+    [
+      "swift_strike"
+    ],
+    [
+      "telekinesis"
+    ],
+    [
+      "trophy"
+    ],
+    [
+      "wisdom"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

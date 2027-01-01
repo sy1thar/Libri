@@ -1,0 +1,70 @@
+{
+  "criteria": {
+    "seen": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": "libri:savage_small",
+                "minecraft:distance": {
+                  "absolute": {
+                    "max": 24.0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hurt_by": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "source_entity": {
+            "minecraft:entity_type": "libri:savage_small"
+          }
+        }
+      }
+    },
+    "hurt": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "libri:savage_small"
+          }
+        }
+      }
+    },
+    "killed": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "libri:savage_small"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "seen",
+      "hurt_by",
+      "hurt",
+      "killed"
+    ]
+  ],
+  "rewards": {
+    "function": "libri:guide_note"
+  }
+}

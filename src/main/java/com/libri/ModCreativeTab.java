@@ -2,6 +2,9 @@ package com.libri;
 
 import com.libri.artifact.ModArtifacts;
 import com.libri.enchantment.ModEnchantmentHelper;
+import com.libri.gem.Gem;
+import com.libri.gem.ModGems;
+import com.libri.guide.Guide;
 import com.libri.meteorite.ModMeteorite;
 import com.libri.savage.ModSavages;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
@@ -65,12 +68,19 @@ public class ModCreativeTab {
                                 addEnchantedBook(entries, registry, ModEnchantments.LAVA_WALKER);
                                 addEnchantedBook(entries, registry, ModEnchantments.WISDOM);
                             });
+                            entries.accept(Guide.ITEM);
                             entries.accept(LibriMod.ALCHEMY_TABLE_ITEM);
                             entries.accept(LibriMod.FORGE_ITEM);
                             entries.accept(LibriMod.RUNE_ALTAR_ITEM);
                             entries.accept(LibriMod.ACHERONITE);
                             entries.accept(ModMeteorite.METEORITE_ITEM);
                             entries.accept(ModMeteorite.CRYSTAL_ITEM);
+                            for (Gem gem : Gem.values()) {
+                                entries.accept(ModGems.raw(gem));
+                                entries.accept(ModGems.cut(gem));
+                                entries.accept(ModGems.flawless(gem));
+                            }
+                            ModGems.oreItems().forEach(entries::accept);
                             ModSavages.SPAWN_EGGS.values().forEach(entries::accept);
                             ModArtifacts.artifacts().forEach(entries::accept);
                             ModArtifacts.belts().forEach(entries::accept);

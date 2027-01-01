@@ -2,6 +2,10 @@ package com.libri.mixin;
 
 import com.libri.enchantment.ModEnchantmentHelper;
 import com.libri.enchantment.ModEnchantments;
+import com.libri.gem.Gem;
+import com.libri.gem.GemKind;
+import com.libri.gem.GemMining;
+import com.libri.gem.GemPerks;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentMap;
@@ -14,6 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -31,7 +36,24 @@ public class ItemStackMixin {
         ItemStack stack = (ItemStack) (Object) this;
         if (ModEnchantmentHelper.getLevel(ModEnchantments.ETERNITY, stack) > 0) {
             ci.cancel();
+        } else if (player != null && player.isUnderWater() && GemPerks.power(stack, Gem.AQUAMARINE, GemKind.TOOL) > 0) {
+            ci.cancel();
+        } else if (GemMining.spendReserve(stack, damage - stack.getDamageValue())) {
+            ci.cancel();
+        } else if (GemMining.fallsAsleep(stack, damage)) {
+            stack.setDamageValue(stack.getMaxDamage() - 1);
+            ci.cancel();
         }
+    }
+
+    @Inject(method = "getDestroySpeed", at = @At("HEAD"), cancellable = true)
+    private void libri$sleepingToolIsSlow(BlockState state, CallbackInfoReturnable<Float> cir) {
+        if (GemMining.isAsleep((ItemStack) (Object) this)) cir.setReturnValue(1.0f);
+    }
+
+    @Inject(method = "isCorrectToolForDrops", at = @At("HEAD"), cancellable = true)
+    private void libri$sleepingToolHarvestsNothing(BlockState state, CallbackInfoReturnable<Boolean> cir) {
+        if (GemMining.isAsleep((ItemStack) (Object) this)) cir.setReturnValue(false);
     }
 
     @Inject(method = "enchant(Lnet/minecraft/core/Holder;I)V", at = @At("TAIL"))

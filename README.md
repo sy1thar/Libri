@@ -19,8 +19,11 @@
 - **📕 Custom Libri Enchanted Books:** All Libri enchantments feature their own distinctive book textures, glowing gold tooltip titles, and every alchemy recipe is shown in **JEI**, **REI** and **Reliable Recipe Viewer**.
 - **🪄 Balanced Disenchantment:** Place an enchanted item and a regular book into a **Grindstone** to safely extract enchantments into an enchanted book.
 - **🛠️ Anvil & Level Control:** Completely remove or adjust the vanilla anvil level cap ("Too Expensive!").
-- **☄️ The Meteorite:** One meteorite lies 1,700–3,500 blocks from the centre of every world. Its infection turns the living into savages that hunt in groups.
+- **☄️ Meteorites:** One great meteorite lies 1,700–3,500 blocks from the centre of every world, with a cluster around it. Smaller ones are scattered everywhere, and new ones fall at night. Their infection turns the living into savages that hunt in groups.
 - **⬆️ Unlimited Levels:** The Rune Altar raises the level of a book for acheronite and experience, for as long as you can pay (the game stores up to `255`).
+- **📜 Book of Libri:** Every player gets it on joining: guides, all alchemy recipes, upgrades, tales and a bestiary. Pages open as you play.
+- **💎 Gemstones:** 49 stones, each with its own ore: 46 in their own biomes, 3 in meteorites. Cut them at the forge and set them into weapons, armor and tools.
+- **🏆 Advancements:** 21 of them in a Libri tab of the usual window (`L`).
 - **⚙️ Per-World Configs:** Save separate settings per world (`serverconfig/libri.json`).
 - **🖥️ Universal Compatibility:** Fully friendly for both singleplayer worlds and multiplayer servers.
 - **🎨 In-Game Config:** Seamlessly integrated with ModMenu and Cloth Config for real-time adjustments.
@@ -104,7 +107,7 @@ Crafting the workstations (three rows, top to bottom):
 | **Forge** | stone bricks, anvil, stone bricks / stone bricks, blast furnace, stone bricks / three stone bricks |
 | **Rune Altar** | acheronite, book, acheronite / diamond, obsidian, diamond / three obsidian |
 
-- **Forge:** combines items like an anvil (without wearing out), removes enchantments like a grindstone, and has a tab prepared for future gems.
+- **Forge:** combines items like an anvil (without wearing out), removes enchantments like a grindstone, and works with gemstones.
 - **Alchemy Table:** the only source of enchantments. A book, four ingredients and experience levels make a level I book; there is a recipe for each of the 21 Libri and 43 vanilla enchantments.
 - **Rune Altar:** raises an enchanted book by one level. Put in a book with a single enchantment and acheronite, and pay with experience. Enchantments that have only one level (Mending, Silk Touch, Eternity and so on) cannot be raised. The anvil and the forge keep high levels but no longer raise them.
 - **No other sources:** the enchanting table is removed, and chests, fishing, bartering, mobs and villagers no longer give enchantments. Villagers still sell the gear itself.
@@ -119,11 +122,32 @@ Crafting the workstations (three rows, top to bottom):
 | IX → X | 54 | 50 |
 | far beyond X | 64 | 100 |
 
+### 💎 Gemstones
+
+- **Ores:** an iron pickaxe is enough for most, ruby, onyx and the legendary stones need a diamond one. Fortune works. Chests of any structure hold a raw stone with a 3% chance.
+- **Cutting:** a raw stone is cut at the forge for experience. Three equal cut stones make a flawless one, its numbers are 1.5 times larger.
+- **Sockets:** up to three in a piece of gear, for 4, 12 and 32 acheronite. No equal stones and only one legendary stone in one piece. A stone can be taken out whole for experience.
+- **Powers:** every stone works differently in a weapon, in armor and in a tool. Some powers wait for a key: `R` wakes the gear in your hand, `Shift+R` the armor (it can be changed in the controls).
+
+The full list is in [GEMS.md](GEMS.md) (in Russian) and in the Book of Libri.
+
 ### ☄️ Infected Savages
 
-Clubbers, swordsmen, shieldbearers and runts appear in groups of at least 7. The closer the meteorite, the larger the groups (20–24 beside it) and the more often they come. Far away they appear only at night, within 1,000 blocks of the meteorite at any time. A shield stops most of the damage from the front, so go around it. Savages drop **acheronite**, and meteor crystals contain it too. `/locate structure libri:meteorite` shows the way.
+Clubbers, swordsmen, shieldbearers and runts appear in groups of at least 7. The closer a meteorite, the larger the groups (20–24 beside the great one, 12–16 beside an ordinary one) and the more often they come. Far away they appear only at night; within 1,000 blocks of the great meteorite or 300 of an ordinary one, at any time. A shield stops most of the damage from the front, so go around it. Savages drop **acheronite**, and meteor crystals contain it too. `/locate structure libri:meteorite` shows the way.
 
-The creative tab has a spawn egg for each of the four savages.
+| Meteorite | Where | Inside |
+| :--- | :--- | :--- |
+| Great | one per world, 1,700–3,500 blocks from the centre | tektite, alexandrite, moissanite, many crystals |
+| Ordinary (`libri:meteorite_ordinary`) | 3–4 around the great one, others about one per 2,500×2,500 blocks beyond 1,700 | tektite, alexandrite, sometimes moissanite |
+| Shard (`libri:meteorite_shard`) | about one per 1,000×1,000 blocks beyond 700 | a few crystals, sometimes tektite |
+
+**Starfall:** every 15–25 game days a new meteorite falls at night, 300–600 blocks from a player, where nobody has lived or built. For the first 10 minutes it is hot: crystals give twice as much, but savages guard it. Every fifth one is ordinary, the rest are shards. If the night was slept through, the star falls in the morning. Starfall can be turned off in the settings. In worlds made before 1.17.0 the smaller meteorites appear only in new land, while stars fall everywhere.
+
+The creative tab has a spawn egg for each of the four savages. The buttons on its left side show one kind of items: books, workstations, gemstones, ores, artifacts or creatures.
+
+### 📜 Book of Libri and Advancements
+
+The book comes by itself, once, also in old worlds. If you lose it, combine a book with an amethyst shard. Sealed pages say what opens them. A savage gets its page once you have looked at it from within 24 blocks or exchanged blows; its numbers and tale appear after you defeat it.
 
 ### 📦 Requirements & Dependencies
 
@@ -153,8 +177,11 @@ To run **Libri**, ensure you have the following installed:
 - **📕 Уникальные книги зачарований Libri:** Все чары мода имеют собственные текстуры книг, золотое свечение названий и все рецепты алхимического стола видны в **JEI**, **REI** и **Reliable Recipe Viewer**.
 - **🪄 Сбалансированное снятие чар:** Положите зачарованный предмет и обычную книгу в **точило (Grindstone)**, чтобы безопасно перенести зачарования в книгу.
 - **🛠️ Контроль наковальни:** Полное отключение или настройка стандартного лимита уровней наковальни («Слишком дорого!»).
-- **☄️ Метеорит:** в каждом мире на расстоянии 1700–3500 блоков от центра лежит один метеорит. Его зараза превращает живых в дикарей, которые охотятся группами.
+- **☄️ Метеориты:** в каждом мире на расстоянии 1700–3500 блоков от центра лежит один великий метеорит, а вокруг него скопление. Мелкие разбросаны повсюду, и по ночам падают новые. Их зараза превращает живых в дикарей, которые охотятся группами.
 - **⬆️ Уровни без предела:** рунный алтарь поднимает уровень книги за ахеронит и опыт, пока хватает ресурсов (игра хранит до `255`).
+- **📜 Книга Libri:** появляется у каждого игрока при входе: руководство, все рецепты алхимического стола, улучшения, сказания и бестиарий. Страницы открываются по ходу игры.
+- **💎 Самоцветы:** 49 камней, у каждого своя руда: у 46 в своём биоме, у 3 в метеоритах. Их гранят в кузне и вставляют в оружие, броню и инструменты.
+- **🏆 Достижения:** 21 штука во вкладке Libri обычного окна (клавиша `L`).
 - **⚙️ Настройки для каждого мира:** отдельные настройки сохраняются в `serverconfig/libri.json`.
 - **🖥️ Универсальность:** работает и в одиночной игре, и на серверах.
 - **🎨 Внутриигровое меню:** Полная интеграция с ModMenu и Cloth Config для удобного изменения настроек прямо в игре.
@@ -238,7 +265,7 @@ To run **Libri**, ensure you have the following installed:
 | **Кузня** | каменные кирпичи, наковальня, каменные кирпичи / каменные кирпичи, плавильная печь, каменные кирпичи / три каменных кирпича |
 | **Рунный алтарь** | ахеронит, книга, ахеронит / алмаз, обсидиан, алмаз / три обсидиана |
 
-- **Кузня:** объединяет предметы как наковальня (но не изнашивается), снимает чары как точило; вкладка самоцветов подготовлена на будущее.
+- **Кузня:** объединяет предметы как наковальня (но не изнашивается), снимает чары как точило и работает с самоцветами.
 - **Алхимический стол:** единственный источник зачарований. Книга, четыре ингредиента и уровни опыта дают книгу I уровня; рецепт есть у каждого из 21 зачарования Libri и 43 ванильных.
 - **Рунный алтарь:** поднимает уровень зачарованной книги на один. Нужны книга с одним зачарованием, ахеронит и опыт. Чары с одним уровнем (Починка, Шёлковое касание, Вечность и другие) повысить нельзя. Наковальня и кузня сохраняют высокие уровни, но сами их больше не поднимают.
 - **Других источников нет:** стол зачарований убран, а сундуки, рыбалка, обмен с пиглинами, мобы и жители больше не дают чар. Само снаряжение жители продают.
@@ -253,11 +280,32 @@ To run **Libri**, ensure you have the following installed:
 | IX → X | 54 | 50 |
 | далеко за X | 64 | 100 |
 
+### 💎 Самоцветы
+
+- **Руды:** для большинства хватает железной кирки, рубину, ониксу и легендарным камням нужна алмазная. Удача работает. В сундуках любых структур необработанный камень лежит с шансом 3%.
+- **Огранка:** необработанный камень гранят в кузне за опыт. Три одинаковых огранённых камня дают безупречный, его числа в 1,5 раза больше.
+- **Гнёзда:** до трёх на предмет, за 4, 12 и 32 ахеронита. На одном предмете нет двух одинаковых камней и больше одного легендарного. Камень можно вынуть целым за опыт.
+- **Силы:** каждый камень по-своему работает в оружии, броне и инструменте. Некоторые силы ждут клавишу: `R` будит предмет в руке, `Shift+R` броню (клавишу можно сменить в настройках управления).
+
+Полный список лежит в [GEMS.md](GEMS.md) и в Книге Libri.
+
 ### ☄️ Заражённые дикари
 
-Дубинщики, мечники, щитоносцы и мелкие появляются группами не меньше 7. Чем ближе метеорит, тем больше группы (рядом с ним 20–24) и тем чаще они приходят. Вдали они появляются только ночью, ближе 1000 блоков от метеорита в любое время. Щит гасит большую часть урона спереди, поэтому щитоносца лучше обходить. Из дикарей выпадает **ахеронит**, он же есть в метеоритных кристаллах. Дорогу покажет `/locate structure libri:meteorite`.
+Дубинщики, мечники, щитоносцы и мелкие появляются группами не меньше 7. Чем ближе метеорит, тем больше группы (рядом с великим 20–24, с обычным 12–16) и тем чаще они приходят. Вдали они появляются только ночью, ближе 1000 блоков от великого или 300 от обычного в любое время. Щит гасит большую часть урона спереди, поэтому щитоносца лучше обходить. Из дикарей выпадает **ахеронит**, он же есть в метеоритных кристаллах. Дорогу покажет `/locate structure libri:meteorite`.
 
-Во вкладке мода в творческом режиме есть яйцо призыва для каждого из четырёх дикарей.
+| Метеорит | Где | Что внутри |
+| :--- | :--- | :--- |
+| Великий | один на мир, 1700–3500 блоков от центра | тектит, александрит, муассанит, много кристаллов |
+| Обычный (`libri:meteorite_ordinary`) | 3–4 вокруг великого, остальные примерно один на 2500×2500 блоков дальше 1700 | тектит, александрит, изредка муассанит |
+| Осколок (`libri:meteorite_shard`) | примерно один на 1000×1000 блоков дальше 700 | немного кристаллов, изредка тектит |
+
+**Звездопад:** раз в 15–25 игровых дней ночью падает новый метеорит, в 300–600 блоках от игрока, где никто не жил и не строил. Первые 10 минут он горячий: кристаллы дают вдвое больше, но его стерегут дикари. Каждый пятый обычный, остальные осколки. Если проспать ночь, звезда упадёт утром. Звездопад отключается в настройках. В мирах, созданных до 1.17.0, мелкие метеориты появятся только на новых землях, а звёзды падают везде.
+
+Во вкладке мода в творческом режиме есть яйцо призыва для каждого из четырёх дикарей. Кнопки слева от неё оставляют один вид предметов: книги, рабочие блоки, самоцветы, руды, артефакты или существ.
+
+### 📜 Книга Libri и достижения
+
+Книга приходит сама, один раз, в том числе в старых мирах. Потерянную заменит крафт: книга и осколок аметиста. Закрытая страница подсказывает, что её откроет. Страница дикаря появляется, когда вы увидели его ближе 24 блоков или обменялись ударами, а его характеристики и история после победы над ним.
 
 ### 📦 Требования и зависимости
 

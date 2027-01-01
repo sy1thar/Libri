@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "libri:raw_moissanite",
+              "libri:moissanite",
+              "libri:flawless_moissanite"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "function": "libri:guide_note"
+  }
+}

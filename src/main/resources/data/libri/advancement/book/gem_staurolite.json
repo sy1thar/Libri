@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "libri:raw_staurolite",
+              "libri:staurolite",
+              "libri:flawless_staurolite"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "function": "libri:guide_note"
+  }
+}

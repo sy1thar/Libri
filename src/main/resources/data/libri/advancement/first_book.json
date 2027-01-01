@@ -1,0 +1,29 @@
+{
+  "parent": "libri:alchemy_table",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.first_book.title"
+    },
+    "description": {
+      "translate": "advancements.libri.first_book.description"
+    },
+    "icon": {
+      "id": "minecraft:enchanted_book"
+    }
+  },
+  "criteria": {
+    "made": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "made"
+    ]
+  ]
+}

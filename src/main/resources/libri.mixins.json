@@ -41,7 +41,21 @@
         "AbstractVillagerMixin",
         "EnchantingTableBlockMixin",
         "LootEnchantmentMixin",
-        "VillagerTradeMixin"
+        "VillagerTradeMixin",
+        "LivingEntityGemMixin",
+        "PlayerGemMixin",
+        "FallingBlockMixin",
+        "FlowingFluidMixin",
+        "VillagerGemMixin",
+        "MannequinAccessor",
+        "DisplayAccessor",
+        "MobGemMixin",
+        "FoodDataGemMixin",
+        "NaturalSpawnerGemMixin",
+        "BlockStateGemMixin",
+        "GameModeGemMixin",
+        "BlockGemMixin",
+        "ExperienceOrbGemMixin"
     ],
     "injectors": {
         "defaultRequire": 1
@@ -59,6 +73,7 @@
         "CustomModelDataPropertyMixin",
         "ItemModelResolverMixin",
         "CreativeTabLookMixin",
+        "CreativeSectionsMixin",
         "MinecraftGlowMixin"
     ]
 }

@@ -1,0 +1,35 @@
+{
+  "parent": "libri:cut_gem",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.flawless_gem.title"
+    },
+    "description": {
+      "translate": "advancements.libri.flawless_gem.description"
+    },
+    "icon": {
+      "id": "libri:flawless_azurite"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#libri:gems/flawless"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

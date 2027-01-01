@@ -32,6 +32,9 @@ public class MeteoritePlaceMixin {
         if (set.is(ModMeteorite.STRUCTURE_SET)) {
             cir.setReturnValue(CompletableFuture.supplyAsync(() -> List.of(MeteoritePlace.choose(levelSeed, placement.preferredBiomes(),
                     biomeSource.createCachingResolver(randomState))), Util.backgroundExecutor()));
+        } else if (set.is(ModMeteorite.CLUSTER_SET)) {
+            cir.setReturnValue(CompletableFuture.supplyAsync(() -> MeteoritePlace.cluster(levelSeed, placement.preferredBiomes(),
+                    biomeSource.createCachingResolver(randomState)), Util.backgroundExecutor()));
         }
     }
 }

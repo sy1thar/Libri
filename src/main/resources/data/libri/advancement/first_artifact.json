@@ -1,0 +1,31 @@
+{
+  "parent": "libri:root",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.first_artifact.title"
+    },
+    "description": {
+      "translate": "advancements.libri.first_artifact.description"
+    },
+    "icon": {
+      "id": "libri:salamander_ring"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#libri:artifacts"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

@@ -37,6 +37,7 @@ public class ModConfig {
 
     public boolean removeAnvilCap = true;
     public int resonanceMaxBlocks = 16;
+    public boolean starFall = true;
     public static List<String> getDefaultSiftingJunkBlocks() {
         return new ArrayList<>(Arrays.asList(
                 "minecraft:cobblestone",

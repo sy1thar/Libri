@@ -1,5 +1,5 @@
 """Small pixel-art toolkit: masks are drawn 8x larger, then shaded per pixel with a light from the top left."""
-import math, json, zipfile, io
+import math, json, zipfile, io, glob
 import numpy as np
 from PIL import Image, ImageDraw
 S = 8
@@ -68,7 +68,7 @@ class Icon:
     def img(s): return Image.fromarray(s.a)
 
 # ---- Minecraft font (read from the local game jar, used only for the mockups) ----
-JAR = 'C:/Users/Nick/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-merged-deobf/26.3/minecraft-merged-deobf-26.3.jar'
+JAR = glob.glob('../.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-merged-*/26.3/minecraft-merged-*-26.3.jar')[0]
 Z = zipfile.ZipFile(JAR)
 def vanilla(p): return Image.open(io.BytesIO(Z.read('assets/minecraft/textures/'+p))).convert('RGBA')
 GL = {}; UP = {}

@@ -1,0 +1,31 @@
+{
+  "display": {
+    "background": "libri:gui/advancements/backgrounds/libri",
+    "title": {
+      "translate": "advancements.libri.root.title"
+    },
+    "description": {
+      "translate": "advancements.libri.root.description"
+    },
+    "icon": {
+      "id": "libri:guide"
+    },
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "joined": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "joined"
+    ]
+  ],
+  "rewards": {
+    "loot": [
+      "libri:gameplay/guide"
+    ]
+  }
+}

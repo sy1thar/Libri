@@ -1,6 +1,7 @@
 package com.libri.savage;
 
-import com.libri.meteorite.ModMeteorite;
+import com.libri.meteorite.MeteoriteSize;
+import com.libri.meteorite.Meteorites;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -22,14 +23,10 @@ import java.util.List;
 import static com.libri.savage.SavageKind.*;
 
 /**
- * Sends groups of savages to players. The closer the meteorite, the larger the groups and the more often they come;
+ * Sends groups of savages to players. The closer a meteorite, the larger the groups and the more often they come;
  * far away they appear only at night. A group never has fewer than seven members.
  */
 public final class SavageGroups {
-    /** Beyond this distance the meteorite no longer changes anything. */
-    public static final double INFLUENCE = 2000;
-    /** Closer than this the savages do not wait for the night. */
-    public static final double DAY_DISTANCE = 1000;
     public static final int MINIMUM = 7;
 
     private static final int CHECK_TICKS = 20;
@@ -44,35 +41,47 @@ public final class SavageGroups {
         ServerTickEvents.END_LEVEL_TICK.register(SavageGroups::tick);
     }
 
-    /** 0 far away, 1 at the meteorite. */
-    public static double closeness(double distance) {
-        return Math.max(0, 1 - distance / INFLUENCE);
+    /** The meteorite that decides about a place. Several meteorites do not add up: the one that calls louder counts. */
+    public record Call(MeteoriteSize size, double distance) {
+        /** Nothing is near. */
+        public static final Call NONE = new Call(MeteoriteSize.SHARD, Double.MAX_VALUE);
+
+        public double strength() {
+            return size.call * size.closeness(distance);
+        }
     }
 
-    public static int size(double distance, RandomSource random) {
-        double power = Math.pow(closeness(distance), 1.5);
-        int low = (int) Math.round(MINIMUM + 13 * power);
-        int high = (int) Math.round(MINIMUM + 1 + 16 * power);
+    public static Call call(ServerLevel level, BlockPos pos) {
+        Call loudest = Call.NONE;
+        for (Meteorites.Found found : Meteorites.calling(level, pos)) {
+            Call call = new Call(found.size(), found.distance(pos));
+            if (call.strength() > loudest.strength()) loudest = call;
+        }
+        return loudest;
+    }
+
+    public static int size(MeteoriteSize meteorite, double distance, RandomSource random) {
+        double power = Math.pow(meteorite.closeness(distance), 1.5);
+        int low = (int) Math.round(MINIMUM + meteorite.moreLow * power);
+        int high = (int) Math.round(MINIMUM + 1 + meteorite.moreHigh * power);
         return low + random.nextInt(high - low + 1);
     }
 
-    public static double distance(ServerLevel level, BlockPos pos) {
-        BlockPos meteorite = ModMeteorite.find(level);
-        return meteorite == null ? Double.MAX_VALUE : Math.hypot(pos.getX() - meteorite.getX(), pos.getZ() - meteorite.getZ());
+    public static boolean canCome(ServerLevel level) {
+        return level.getDifficulty() != Difficulty.PEACEFUL && level.getGameRules().get(GameRules.SPAWN_MOBS) && level.getGameRules().get(GameRules.SPAWN_MONSTERS);
     }
 
     private static void tick(ServerLevel level) {
-        if (level.dimension() != Level.OVERWORLD || level.getGameTime() % CHECK_TICKS != 0 || level.players().isEmpty()) return;
-        if (level.getDifficulty() == Difficulty.PEACEFUL || !level.getGameRules().get(GameRules.SPAWN_MOBS) || !level.getGameRules().get(GameRules.SPAWN_MONSTERS)) return;
+        if (level.dimension() != Level.OVERWORLD || level.getGameTime() % CHECK_TICKS != 0 || level.players().isEmpty() || !canCome(level)) return;
         RandomSource random = level.getRandom();
         for (ServerPlayer player : List.copyOf(level.players())) {
             if (player.isSpectator()) continue;
-            double distance = distance(level, player.blockPosition());
-            double seconds = FAR_SECONDS - (FAR_SECONDS - NEAR_SECONDS) * closeness(distance);
+            Call call = call(level, player.blockPosition());
+            double seconds = FAR_SECONDS - (FAR_SECONDS - NEAR_SECONDS) * call.strength();
             if (random.nextDouble() * seconds >= CHECK_TICKS / 20.0) continue;
-            if (distance > DAY_DISTANCE && !level.isDarkOutside()) continue;
+            if (call.distance > call.size.dayDistance && !level.isDarkOutside()) continue;
             int near = level.getEntitiesOfClass(InfectedSavage.class, player.getBoundingBox().inflate(96), InfectedSavage::isAlive).size();
-            if (near > 4 + 12 * closeness(distance)) continue;
+            if (near > 4 + 12 * call.strength()) continue;
             send(level, player);
         }
     }
@@ -80,7 +89,9 @@ public final class SavageGroups {
     /** Gathers a group out of the player's sight; empty when there is no suitable place. */
     public static List<InfectedSavage> send(ServerLevel level, ServerPlayer player) {
         BlockPos centre = place(level, player, level.getRandom());
-        return centre == null ? List.of() : spawn(level, centre, size(distance(level, centre), level.getRandom()), 24);
+        if (centre == null) return List.of();
+        Call call = call(level, centre);
+        return spawn(level, centre, size(call.size, call.distance, level.getRandom()), 24);
     }
 
     private static @Nullable BlockPos place(ServerLevel level, ServerPlayer player, RandomSource random) {

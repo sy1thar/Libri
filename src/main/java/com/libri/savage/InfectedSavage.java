@@ -1,5 +1,6 @@
 package com.libri.savage;
 
+import com.libri.gem.GemPerks;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -94,6 +95,7 @@ public class InfectedSavage extends Monster {
 
     @Override
     public void setTarget(LivingEntity target) {
+        if (target != null && GemPerks.cannotTarget(this, target)) return;
         if (target != null && getTarget() == null && !level().isClientSide()) {
             noticeAt = tickCount + random.nextInt(16);
             if (tickCount >= nextRoar && random.nextInt(3) == 0) {

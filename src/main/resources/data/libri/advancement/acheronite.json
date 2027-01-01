@@ -1,0 +1,31 @@
+{
+  "parent": "libri:savage",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.acheronite.title"
+    },
+    "description": {
+      "translate": "advancements.libri.acheronite.description"
+    },
+    "icon": {
+      "id": "libri:acheronite"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:acheronite"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

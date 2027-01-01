@@ -3,6 +3,7 @@ package com.libri.mixin;
 import com.libri.artifact.ArtifactCombat;
 import com.libri.artifact.ArtifactEffects;
 import com.libri.artifact.ModArtifacts;
+import com.libri.gem.GemPerks;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.server.level.ServerLevel;
@@ -21,9 +22,11 @@ public abstract class LivingEntityArtifactMixin {
     private boolean libri$applyArtifactDamage(ServerLevel level, DamageSource source, float amount, Operation<Boolean> original) {
         LivingEntity self = (LivingEntity) (Object) this;
         float before = self.getHealth() + self.getAbsorptionAmount();
-        boolean hurt = original.call(level, source, ArtifactCombat.modifyDamage(self, source, amount));
+        boolean hurt = original.call(level, source, GemPerks.modifyDamage(self, source, ArtifactCombat.modifyDamage(self, source, amount)));
         if (hurt) {
-            ArtifactCombat.afterDamage(level, self, source, before - self.getHealth() - self.getAbsorptionAmount());
+            float dealt = before - self.getHealth() - self.getAbsorptionAmount();
+            ArtifactCombat.afterDamage(level, self, source, dealt);
+            GemPerks.afterDamage(level, self, source, dealt);
         }
         return hurt;
     }
@@ -32,6 +35,9 @@ public abstract class LivingEntityArtifactMixin {
     private void libri$doubleLootWithClover(ServerLevel level, DamageSource source, boolean killedByPlayer, Operation<Void> original) {
         original.call(level, source, killedByPlayer);
         if (ArtifactEffects.isWearing(source.getEntity(), ModArtifacts.CLOVER_CHARM) && level.getRandom().nextFloat() < 0.2f) {
+            original.call(level, source, killedByPlayer);
+        }
+        if (GemPerks.doublesLoot((LivingEntity) (Object) this, source)) {
             original.call(level, source, killedByPlayer);
         }
     }

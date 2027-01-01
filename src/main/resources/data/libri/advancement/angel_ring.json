@@ -1,0 +1,32 @@
+{
+  "parent": "libri:first_artifact",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.angel_ring.title"
+    },
+    "description": {
+      "translate": "advancements.libri.angel_ring.description"
+    },
+    "icon": {
+      "id": "libri:angel_ring"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:angel_ring"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

@@ -45,6 +45,8 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import com.libri.block.CooledObsidianBlock;
+import com.libri.gem.ModGems;
+import com.libri.guide.Guide;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -132,10 +134,12 @@ public class LibriMod implements ModInitializer {
         Registry.register(BuiltInRegistries.ITEM, RUNE_ALTAR_ITEM_KEY, RUNE_ALTAR_ITEM);
         Registry.register(BuiltInRegistries.ITEM, ACHERONITE_KEY, ACHERONITE);
         ModMeteorite.register();
+        ModGems.register();
         ModSavages.register();
         SavageGroups.register();
         ModArtifacts.register();
         ArtifactCombat.register();
+        Guide.register();
         ModMenus.register();
         ModRecipes.register();
         ModNetworking.register();

@@ -3,6 +3,8 @@ package com.libri.event;
 import com.libri.mixin.ServerPlayerGameModeAccessor;
 import com.libri.enchantment.ModEnchantmentHelper;
 import com.libri.enchantment.ModEnchantments;
+import com.libri.gem.GemMining;
+import com.libri.gem.GemPerks;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -44,6 +46,7 @@ public class ModEventHandlers {
     private static final Identifier SWIFT_STRIKE_MODIFIER_ID = Identifier.fromNamespaceAndPath("libri", "swift_strike");
     private static final ThreadLocal<Boolean> IS_RESONATING = ThreadLocal.withInitial(() -> false);
     private static final ThreadLocal<Boolean> IS_CUSTOM_BREAKING = ThreadLocal.withInitial(() -> false);
+    private static BlockPos firstBlock;
 
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(ModEventHandlers::onServerTick);
@@ -78,6 +81,7 @@ public class ModEventHandlers {
 
         PlayerBlockBreakEvents.BEFORE.register((world, player, pos, state, blockEntity) -> {
             if (world.isClientSide() || IS_RESONATING.get() || IS_CUSTOM_BREAKING.get()) return true;
+            firstBlock = pos.immutable();
 
             ItemStack tool = player.getMainHandItem();
             if (tool.isEmpty()) return true;
@@ -124,12 +128,35 @@ public class ModEventHandlers {
             SWIFT_LEVEL_CACHE.remove(id);
             NIGHT_VISION_ACTIVE.remove(id);
             com.libri.artifact.ArtifactEffects.forget(id);
+            GemPerks.forget(id);
         });
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
             SWIFT_LEVEL_CACHE.remove(oldPlayer.getUUID());
             NIGHT_VISION_ACTIVE.remove(oldPlayer.getUUID());
             com.libri.network.ModNetworking.onArtifactsChanged(newPlayer);
         });
+    }
+
+    /** Whether the player has broken this block by hand, not through an enchantment or a gemstone. */
+    public static boolean isFirstBlock(BlockPos pos) {
+        return pos.equals(firstBlock);
+    }
+
+    /** Breaks further blocks without waking the enchantments that break several blocks themselves. */
+    public static void breakMore(ServerPlayer player, List<BlockPos> blocks) {
+        firstBlock = null;
+        if (blocks.isEmpty()) return;
+        ItemStack tool = player.getMainHandItem();
+        boolean before = IS_CUSTOM_BREAKING.get();
+        IS_CUSTOM_BREAKING.set(true);
+        try {
+            for (BlockPos pos : blocks) {
+                if (!isHolding(player, tool) || GemMining.isAsleep(tool)) break;
+                player.gameMode.destroyBlock(pos);
+            }
+        } finally {
+            IS_CUSTOM_BREAKING.set(before);
+        }
     }
 
     private static boolean handleResonance(net.minecraft.world.level.Level world, ServerPlayer serverPlayer, BlockPos pos, String blockName, ItemStack tool) {
@@ -442,11 +469,11 @@ public class ModEventHandlers {
         boolean mining = ((ServerPlayerGameModeAccessor) player.gameMode).libri$isDestroyingBlock();
         for (int i = 0; i < 41; i++) {
             ItemStack stack = player.getInventory().getItem(i);
-            if (stack.isEmpty() || !stack.isEnchanted() || stack.getDamageValue() == 0) continue;
+            if (stack.isEmpty() || !stack.isEnchanted() || stack.getDamageValue() == 0 && !GemMining.canStoreRepair(stack)) continue;
             if (mining && stack == player.getMainHandItem()) continue;
             int level = ModEnchantmentHelper.getLevel(ModEnchantments.PHOENIX, stack);
             if (level > 0 && player.tickCount % Math.max(1, 40 / level) == 0) {
-                stack.setDamageValue(Math.max(0, stack.getDamageValue() - 1));
+                GemMining.repair(stack, 1);
             }
         }
     }

@@ -1,0 +1,31 @@
+{
+  "parent": "libri:root",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.first_gem.title"
+    },
+    "description": {
+      "translate": "advancements.libri.first_gem.description"
+    },
+    "icon": {
+      "id": "libri:raw_opal"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#libri:gems/raw"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "libri:alchemy_table",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.forge.title"
+    },
+    "description": {
+      "translate": "advancements.libri.forge.description"
+    },
+    "icon": {
+      "id": "libri:forge"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:forge"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

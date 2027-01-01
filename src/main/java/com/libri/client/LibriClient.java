@@ -4,6 +4,7 @@ import com.libri.client.gui.AlchemyTableScreen;
 import com.libri.client.gui.ForgeCombineScreen;
 import com.libri.client.gui.ForgeDisenchantScreen;
 import com.libri.client.gui.ForgeGemsScreen;
+import com.libri.client.gui.GuideScreen;
 import com.libri.client.gui.RuneAltarScreen;
 import com.libri.client.savage.SavageRenderer;
 import com.libri.item.ArtifactItem;
@@ -66,12 +67,16 @@ public class LibriClient implements ClientModInitializer {
                 })
         );
 
+        ClientPlayNetworking.registerGlobalReceiver(ModNetworking.OpenGuidePayload.TYPE, (payload, context) ->
+                context.client().execute(() -> context.client().gui.setScreen(new GuideScreen(Set.copyOf(payload.done())))));
+
         MenuScreens.register(ModMenus.ALCHEMY_TABLE, AlchemyTableScreen::new);
         MenuScreens.register(ModMenus.FORGE_COMBINE, ForgeCombineScreen::new);
         MenuScreens.register(ModMenus.FORGE_DISENCHANT, ForgeDisenchantScreen::new);
         MenuScreens.register(ModMenus.FORGE_GEMS, ForgeGemsScreen::new);
         MenuScreens.register(ModMenus.RUNE_ALTAR, RuneAltarScreen::new);
         SavageRenderer.register();
+        GemClient.register();
 
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (screen instanceof InventoryScreen inventoryScreen) {
@@ -101,6 +106,8 @@ public class LibriClient implements ClientModInitializer {
             if (stack.is(LibriMod.ACHERONITE)) {
                 addArtifactText(stack, lines);
             }
+
+            GemClient.addTooltip(stack, lines);
 
             Set<String> added = new HashSet<>();
             addDescriptions(stack.getEnchantments(), lines, added);
@@ -137,7 +144,7 @@ public class LibriClient implements ClientModInitializer {
                 Style.EMPTY.withColor(ChatFormatting.AQUA), 155);
     }
 
-    private static void addWrappedTooltip(List<Component> lines, Component text, Style style, int maxWidthPx) {
+    static void addWrappedTooltip(List<Component> lines, Component text, Style style, int maxWidthPx) {
         var font = Minecraft.getInstance().font;
         if (font == null) {
             lines.add(text.copy().withStyle(style));

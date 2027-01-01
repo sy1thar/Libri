@@ -1,0 +1,79 @@
+{
+  "parent": "libri:savage",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.all_savages.title"
+    },
+    "description": {
+      "translate": "advancements.libri.all_savages.description"
+    },
+    "icon": {
+      "id": "libri:savage_shield_spawn_egg"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "club": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "libri:savage_club"
+          }
+        }
+      }
+    },
+    "sword": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "libri:savage_sword"
+          }
+        }
+      }
+    },
+    "shield": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "libri:savage_shield"
+          }
+        }
+      }
+    },
+    "small": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "libri:savage_small"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "club"
+    ],
+    [
+      "sword"
+    ],
+    [
+      "shield"
+    ],
+    [
+      "small"
+    ]
+  ]
+}

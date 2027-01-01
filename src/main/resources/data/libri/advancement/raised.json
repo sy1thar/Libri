@@ -1,0 +1,38 @@
+{
+  "parent": "libri:rune_altar",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.raised.title"
+    },
+    "description": {
+      "translate": "advancements.libri.raised.description"
+    },
+    "icon": {
+      "id": "minecraft:experience_bottle"
+    }
+  },
+  "criteria": {
+    "raised": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "levels": {
+                  "min": 2
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "raised"
+    ]
+  ]
+}

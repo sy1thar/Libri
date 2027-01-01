@@ -41,7 +41,7 @@ public class MeteoriteClientGameTest implements FabricClientGameTest {
                 System.out.println("[libri-test] 40 seeds in " + (System.currentTimeMillis() - began) + " ms, without land: " + wet);
                 check(wet == 0, wet + " of 40 worlds have the meteorite outside land");
             });
-            BlockPos marked = server.computeOnServer(s -> ModMeteorite.find(s.overworld()));
+            BlockPos marked = server.computeOnServer(s -> com.libri.meteorite.Meteorites.great(s.overworld()));
             check(marked != null, "the world has no meteorite");
             BlockPos place = server.computeOnServer(s -> s.overworld().getChunk(marked).getAllStarts().values().stream()
                     .filter(start -> start.getStructure() instanceof com.libri.meteorite.MeteoriteStructure)
@@ -78,6 +78,23 @@ public class MeteoriteClientGameTest implements FabricClientGameTest {
             System.out.println("[libri-test] biome " + server.computeOnServer(s -> s.overworld().getBiome(place.atY(80)).getRegisteredName()));
             System.out.println("[libri-test] rock " + found[0] + ", crystal " + found[1] + ", y " + found[2] + ".." + found[3]);
             check(found[0] > 1000 && found[1] > 100, "the meteorite is not there");
+            String veins = server.computeOnServer(s -> {
+                ServerLevel level = s.overworld();
+                var counts = new java.util.TreeMap<String, Integer>();
+                int chunks = 0;
+                for (int cx = -6; cx <= 6; cx++) for (int cz = -6; cz <= 6; cz++) {
+                    var chunk = level.getChunkSource().getChunkNow((place.getX() >> 4) + cx, (place.getZ() >> 4) + cz);
+                    if (chunk == null) continue;
+                    chunks++;
+                    for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int y = -64; y < 180; y++) {
+                        BlockState state = chunk.getBlockState(new BlockPos(x, y, z));
+                        String name = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+                        if (name.startsWith("libri:") && name.endsWith("_ore")) counts.merge(name + " in " + level.getBiome(chunk.getPos().getBlockAt(x, y, z)).getRegisteredName(), 1, Integer::sum);
+                    }
+                }
+                return chunks + " chunks " + counts;
+            });
+            System.out.println("[libri-test] gem ores " + veins);
             int look = found[3];
             server.runCommand("execute in overworld run tp @a " + (place.getX() - 6) + " " + (look + 14) + " " + (place.getZ() - 44) + " 0 28");
             context.waitTicks(60);
@@ -85,6 +102,13 @@ public class MeteoriteClientGameTest implements FabricClientGameTest {
             server.runCommand("execute in overworld run tp @a " + place.getX() + " " + (look - 3) + " " + (place.getZ() - 24) + " 0 12");
             context.waitTicks(30);
             context.takeScreenshot("meteorite_near");
+            // on the ground beside the rock and on its very top
+            for (int[] spot : new int[][] {{-14, server.computeOnServer(s -> s.overworld().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, place.getX() - 14, place.getZ()))}, {0, look + 1}}) {
+                server.runCommand("advancement revoke @a only libri:meteorite");
+                server.runCommand("execute in overworld run tp @a " + (place.getX() + spot[0]) + " " + spot[1] + " " + place.getZ());
+                context.waitTicks(45);
+                check(server.computeOnServer(s -> com.libri.guide.Guide.progress(s.getPlayerList().getPlayers().getFirst())).contains("meteorite"), "the meteorite must count as found at " + spot[0] + ", y " + spot[1]);
+            }
 
             int sent = server.computeOnServer(s -> {
                 ServerPlayer player = s.getPlayerList().getPlayers().getFirst();

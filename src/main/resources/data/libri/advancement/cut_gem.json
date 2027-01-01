@@ -1,0 +1,31 @@
+{
+  "parent": "libri:first_gem",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.cut_gem.title"
+    },
+    "description": {
+      "translate": "advancements.libri.cut_gem.description"
+    },
+    "icon": {
+      "id": "libri:ruby"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#libri:gems/cut"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

@@ -56,6 +56,13 @@ public class ModConfigScreen {
                 .setSaveConsumer(val -> draft.siftingJunkBlocks = val)
                 .build());
 
+        general.addEntry(entryBuilder
+                .startBooleanToggle(Component.translatable("config.libri.star_fall"), draft.starFall)
+                .setDefaultValue(true)
+                .setTooltip(Component.translatable("config.libri.star_fall.tooltip"))
+                .setSaveConsumer(val -> draft.starFall = val)
+                .build());
+
         SubCategoryBuilder trophyCategory = entryBuilder
                 .startSubCategory(Component.translatable("config.libri.category.trophy"));
         trophyCategory.add(entryBuilder

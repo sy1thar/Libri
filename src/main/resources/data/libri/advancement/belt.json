@@ -1,0 +1,31 @@
+{
+  "parent": "libri:first_artifact",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.belt.title"
+    },
+    "description": {
+      "translate": "advancements.libri.belt.description"
+    },
+    "icon": {
+      "id": "libri:wanderer_belt"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:wanderer_belt"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

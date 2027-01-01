@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 130,
+    "separation": 40,
+    "salt": 716204981
+  },
+  "structures": [
+    {
+      "structure": "libri:meteorite_ordinary",
+      "weight": 1
+    }
+  ]
+}

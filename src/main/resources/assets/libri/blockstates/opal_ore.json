@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "libri:block/gem/opal_ore"
+    }
+  }
+}

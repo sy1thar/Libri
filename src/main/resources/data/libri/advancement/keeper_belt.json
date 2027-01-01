@@ -1,0 +1,32 @@
+{
+  "parent": "libri:guard_belt",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.keeper_belt.title"
+    },
+    "description": {
+      "translate": "advancements.libri.keeper_belt.description"
+    },
+    "icon": {
+      "id": "libri:keeper_belt"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:keeper_belt"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

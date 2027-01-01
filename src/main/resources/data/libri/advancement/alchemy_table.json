@@ -1,0 +1,31 @@
+{
+  "parent": "libri:root",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.alchemy_table.title"
+    },
+    "description": {
+      "translate": "advancements.libri.alchemy_table.description"
+    },
+    "icon": {
+      "id": "libri:alchemy_table"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:alchemy_table"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

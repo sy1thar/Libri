@@ -1,0 +1,217 @@
+{
+  "parent": "libri:first_artifact",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.all_artifacts.title"
+    },
+    "description": {
+      "translate": "advancements.libri.all_artifacts.description"
+    },
+    "icon": {
+      "id": "libri:abyss_eye"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "angel_ring": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:angel_ring"
+          }
+        ]
+      }
+    },
+    "salamander_ring": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:salamander_ring"
+          }
+        ]
+      }
+    },
+    "tide_ring": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:tide_ring"
+          }
+        ]
+      }
+    },
+    "blood_ring": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:blood_ring"
+          }
+        ]
+      }
+    },
+    "dragon_necklace": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:dragon_necklace"
+          }
+        ]
+      }
+    },
+    "wolf_necklace": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:wolf_necklace"
+          }
+        ]
+      }
+    },
+    "phoenix_pendant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:phoenix_pendant"
+          }
+        ]
+      }
+    },
+    "moon_pendant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:moon_pendant"
+          }
+        ]
+      }
+    },
+    "star_pendant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:star_pendant"
+          }
+        ]
+      }
+    },
+    "titan_bracelet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:titan_bracelet"
+          }
+        ]
+      }
+    },
+    "thunder_bracelet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:thunder_bracelet"
+          }
+        ]
+      }
+    },
+    "miner_bracelet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:miner_bracelet"
+          }
+        ]
+      }
+    },
+    "clover_charm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:clover_charm"
+          }
+        ]
+      }
+    },
+    "abyss_eye": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:abyss_eye"
+          }
+        ]
+      }
+    },
+    "alchemist_hourglass": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:alchemist_hourglass"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "angel_ring"
+    ],
+    [
+      "salamander_ring"
+    ],
+    [
+      "tide_ring"
+    ],
+    [
+      "blood_ring"
+    ],
+    [
+      "dragon_necklace"
+    ],
+    [
+      "wolf_necklace"
+    ],
+    [
+      "phoenix_pendant"
+    ],
+    [
+      "moon_pendant"
+    ],
+    [
+      "star_pendant"
+    ],
+    [
+      "titan_bracelet"
+    ],
+    [
+      "thunder_bracelet"
+    ],
+    [
+      "miner_bracelet"
+    ],
+    [
+      "clover_charm"
+    ],
+    [
+      "abyss_eye"
+    ],
+    [
+      "alchemist_hourglass"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

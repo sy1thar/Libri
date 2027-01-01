@@ -1,0 +1,16 @@
+{
+  "placement": {
+    "type": "minecraft:concentric_rings",
+    "count": 4,
+    "distance": 41,
+    "preferred_biomes": "#libri:meteorite_lands",
+    "salt": 0,
+    "spread": 1
+  },
+  "structures": [
+    {
+      "structure": "libri:meteorite_ordinary",
+      "weight": 1
+    }
+  ]
+}

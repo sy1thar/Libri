@@ -1,10 +1,10 @@
 # Libri — паспорт проекта (для контекста ИИ)
 
 Магический мод (Fabric).
-**Актуальная версия (`main`):** `1.13.1+26.3` | **MC:** `26.3` | **Java:** `25` | **Fabric Loader:** `≥0.20.1` | **Fabric API:** `0.166.0+26.3` | **Cloth Config:** `26.3.159` | **ModMenu:** `21.0.0` (опционально).
+**Актуальная версия (`main`):** `1.17.0+26.3` | **MC:** `26.3` | **Java:** `25` | **Fabric Loader:** `≥0.20.1` | **Fabric API:** `0.166.0+26.3` | **Cloth Config:** `26.3.159` | **ModMenu:** `21.0.0` (опционально).
 **MOD_ID:** `libri`. Серверно-клиентский мод (тултипы и локализация в `LibriClient`, экран наковальни `AnvilScreenMixin`, окна и модели в `client/`).
 **Ветки:** только `main` (`26.3`), вся разработка идёт в ней. Код старых портов `1.7.7` для `1.20.1`–`26.2` лежит в тегах `v1.7.7+<mc>`, готовых файлов для них больше нет. Последняя сборка всегда одна, в `releases/` (папка не в git).
-**Релизы на GitHub:** только `v1.13.1` (файл `libri-1.13.1+26.3.jar`), старые удалены.
+**Последний релиз на GitHub:** `v1.17.0` (файл `libri-1.17.0+26.3.jar`).
 
 ---
 
@@ -18,7 +18,7 @@
   - Выводит `.desc`-описания для зачарований `libri` как на обычных/экипированных предметах (`stack.getEnchantments()`), так и на зачарованных книгах (`DataComponents.STORED_ENCHANTMENTS`).
   - Локализованный предпросмотр урона для `Sharpness` (`tooltip.libri.sharpness_damage`).
 - **`client/ModMenuIntegration`**, **`config/ModConfigScreen`**: Экран Cloth Config через ModMenu (настроек уровней нет: предел чар снят, уровни поднимает рунный алтарь).
-- **`config/ModConfig`**: GSON-конфигурация (`config/libri.json`, для мира `serverconfig/libri.json` в его папке): `removeAnvilCap` (`true`), `resonanceMaxBlocks` (`16`), `siftingJunkBlocks`, настройки `Trophy`.
+- **`config/ModConfig`**: GSON-конфигурация (`config/libri.json`, для мира `serverconfig/libri.json` в его папке): `removeAnvilCap` (`true`), `resonanceMaxBlocks` (`16`), `starFall` (`true`), `siftingJunkBlocks`, настройки `Trophy`.
 - **`config/FurnaceEnchantmentData`**: Duck-интерфейс для `AbstractFurnaceBlockEntity` (`smeltingSpeed`, `fuelEfficiency`, `baseCookTimeTotal`).
 - **`enchantment/ModEnchantments`**, **`ModEnchantmentHelper`**, **`ParalysisEffect`**: 21 зачарование + статус-эффект паралича.
 - **`event/ModEventHandlers`**:
@@ -30,15 +30,18 @@
 - **`recipe/`**: Тип рецепта `libri:alchemy` (книга + 4 ингредиента). Файлы `data/libri/recipe/alchemy/*.json` создаёт `design-preview/recipes.py`, он же рисует картинки: править рецепты в нём.
 - **`viewer/`**: рецепты алхимического стола в JEI (`JeiIntegration`), REI (`ReiIntegration`, `ReiClientIntegration`, `AlchemyDisplay`) и RRV (`RrvIntegration`). Общий вид в `AlchemyRecipeLayout`, фон `textures/gui/alchemy_recipe.png` вырезан из окна стола. Моды необязательные (`compileOnly`), классы грузятся только через точки входа. Рецепты попадают на клиент через `RecipeSynchronization`. Версии EMI для 26.3 нет. Проверка: `RecipeViewerClientGameTest` с `-Dlibri.test.part=viewer` и модом в папке `mods`.
 - **Источник чар только один, алхимический стол.** Остальные закрыты: `LootEnchantmentMixin` (лут), `EnchantmentHelperMixin` (снаряжение мобов), `VillagerTradeMixin` + `AbstractVillagerMixin` (торговля), `EnchantingTableBlockMixin` (старые столы), рецепт стола отключён через `fabric:load_conditions`.
-- **`ModCreativeTab`** + `CreativeTabLookMixin`: Вкладка `libri:main` с собственным фоном, ярлыком и ползунком.
+- **`ModCreativeTab`** + `CreativeTabLookMixin`: Вкладка `libri:main` с собственным фоном, ярлыком и ползунком. Подвкладки слева рисует и фильтрует `client/gui/CreativeSections` (`CreativeSectionsMixin`): новый предмет без своей подвкладки сам попадает к рабочим блокам.
 - **`artifact/`**: `ModArtifacts` (15 артефактов и 3 пояса), `ArtifactContainer` (слоты 0–5 типизированные, 6–20 открывает пояс; индексы сохраняются, менять нельзя), `ArtifactEffects` (пассивные эффекты), `ArtifactCombat` (урон, Феникс, молния).
 - **`item/`**: `ArtifactItem`, `BeltItem`. **`helper/TelepathyHelper`**: сбор дропа для Телекинеза и Резонанса.
-- **`network/`**: пакеты слотов артефактов, вкладок кузни и настроек (`ModNetworking`, `ConfigSyncPayload`).
-- **`menu/`**, **`client/gui/`**: Алхимический стол и кузня. Каждая вкладка кузни — отдельное меню: `ForgeCombineMenu` наследует наковальню, `ForgeDisenchantMenu` — точило, `ForgeGemsMenu` принимает только снаряжение, гнёзда самоцветов закрыты до появления своих самоцветов.
-- **`savage/`**, **`client/savage/`**: четыре дикаря одним классом `InfectedSavage` + `SavageKind` (характеристики, тики ударов и звуков). Модели и анимации лежат в `assets/libri/savage/*.json`; их, текстуры, звуки, осколок, яйца и окно алтаря создаёт `mob-preview/export.py`: править там. `SavageGroups` отправляет группы к игрокам, размер и частота зависят от расстояния до метеорита.
-- **`meteorite/`**: единственный метеорит мира. Структура `libri:meteorite`, размещение `concentric_rings` (`data/libri/worldgen`), блоки и поиск места `ModMeteorite.find`. Чанк выбирает `MeteoritePlace` (через `MeteoritePlaceMixin`): всегда суша, 1700–3500 блоков от центра.
+- **`guide/`**, **`client/gui/GuideScreen`**: Книга Libri. Оглавление в `Guide.create()`: раздел, рецепт, достижение, которое открывает страницу. Своего прогресса у книги нет: сервер шлёт список выполненных достижений `libri` (`OpenGuidePayload`). Раздел «Чары» клиент строит из рецептов алхимического стола. Тексты `guide.libri.*` в языковых файлах, рисунки делает `design-preview/guide.py`.
+- **`data/libri/advancement/`**: 21 достижение вкладки Libri. `root` выдаёт книгу один раз (`loot_table/gameplay/guide`). `book/gem_*` без окна открывают страницы самоцветов, `book/met_*` и `book/slain_*` тоже без окна, они открывают бестиарий: встреча (взгляд ближе 24 блоков или удар) и победа.
+- **`network/`**: пакеты слотов артефактов, вкладок кузни, книги и настроек (`ModNetworking`, `ConfigSyncPayload`).
+- **`menu/`**, **`client/gui/`**: Алхимический стол и кузня. Каждая вкладка кузни — отдельное меню: `ForgeCombineMenu` наследует наковальню, `ForgeDisenchantMenu` — точило, `ForgeGemsMenu` открывает гнёзда, вставляет и гранит самоцветы (слоты гнёзд только отражают компонент предмета).
+- **`gem/`**: самоцветы. `Gem` (49 камней: редкость, биомы, высоты), `ModGems` (предметы, руды, компонент `libri:sockets`), `Sockets`, `GemVeins` (генерация, раз на чанк), `GemPerks` (обычные камни: оружие, броня, время, состояние игрока `State`), `RarePerks` (редкие и легендарные), `MeteorPerks` (александрит, тектит, муассанит), `GemActives` (силы по клавише: R для предмета в руке, Shift+R для брони), `GemMining` (инструменты, `watch` следит за добычей), `GemSight` (контуры сквозь стены), `GemLightBlock` (свет гелиодора). Двойник пирита и брошенное иолитом оружие временные: метка `libri_gem_temporary`, после сбоя игры удаляются при загрузке. Сила 1 у огранённого камня, 1,5 у безупречного. Одинаковые камни на разной броне не складываются. Текстуры, модели, теги, луты и тексты создаёт `design-preview/gems.py` из `gem_table.py`, список `GEMS.md` создаёт `gem_docs.py`. Клиент: `client/GemClient` (подсказки, клавиша, рывок турмалина, второй прыжок, контуры).
+- **`savage/`**, **`client/savage/`**: четыре дикаря одним классом `InfectedSavage` + `SavageKind` (характеристики, тики ударов и звуков). Модели и анимации лежат в `assets/libri/savage/*.json`; их, текстуры, звуки, осколок, яйца и окно алтаря создаёт `mob-preview/export.py`: править там. `SavageGroups` отправляет группы к игрокам, размер и частота зависят от расстояния до ближайших метеоритов: решает самый сильный (`Call`), они не складываются.
+- **`meteorite/`**: метеориты трёх размеров (`MeteoriteSize`: кратер, расстояния, сила зова дикарей). `Crater` строит кратер и при генерации мира, и для упавшей звезды. Структуры `libri:meteorite` (великий), `meteorite_ordinary`, `meteorite_shard`. Великий и скопление вокруг него размещает `MeteoritePlace` (через `MeteoritePlaceMixin`), остальные `random_spread`; шаг сетки меньше обещанного расстояния, потому что часть мест выпадает на море. `Meteorites` находит их без генерации земли (в старых землях проверяет, есть ли метеорит на самом деле). `StarFall`: звездопад, хранится в данных мира `libri:stars`, отключается настройкой `starFall`.
 - **`menu/RuneAltarMenu`**: три слота (книга, ахеронит, результат), +1 уровень. Цена: `n(n+3)/2` осколков (не больше 64) и `n(n+5)/2.5` уровней опыта (не больше 100).
-- Артефакты лежат в любых сундуках структур, включая другие моды (`ModLootTables`, 5%).
+- Артефакты лежат в любых сундуках структур, включая другие моды (`ModLootTables`, 5%), там же необработанные самоцветы (3%).
 
 ---
 
@@ -82,8 +85,9 @@
 - **Источники чар:** `LootEnchantmentMixin`, `VillagerTradeMixin`, `AbstractVillagerMixin`, `EnchantingTableBlockMixin`.
 - **Паралич:** `ParalysisLivingEntityMixin` (прыжок), `ParalysisCreeperMixin` (взрыв), `ParalysisEndermanMixin` (телепорт).
 - **Артефакты:** `PlayerArtifactMixin` (сохранение и выпадение при смерти), `LivingEntityArtifactMixin` (урон, двойная добыча, эффекты), `PotionContentsMixin` и `ThrownPotionMixin` (Песочные часы алхимика), `MinecraftGlowMixin` (Око бездны), панель слотов: `ContainerScreenArtifactsMixin`, `InventoryScreenArtifactsMixin`, `CreativeScreenArtifactsMixin`, `RecipeBookScreenArtifactsMixin`.
-- **Вкладка и вид книг:** `CreativeTabLookMixin`, `CreativeModeTabsMixin`, `ItemModelResolverMixin`, `CustomModelDataPropertyMixin`.
+- **Вкладка и вид книг:** `CreativeTabLookMixin`, `CreativeSectionsMixin`, `CreativeModeTabsMixin`, `ItemModelResolverMixin`, `CustomModelDataPropertyMixin`.
 - **Метеорит:** `MeteoritePlaceMixin`.
+- **Самоцветы:** `LivingEntityGemMixin`, `PlayerGemMixin`, `FallingBlockMixin`, `FlowingFluidMixin`, `VillagerGemMixin`, `MobGemMixin`, `FoodDataGemMixin`, `NaturalSpawnerGemMixin`, `BlockStateGemMixin`, `GameModeGemMixin`, `BlockGemMixin`, `ExperienceOrbGemMixin`, а также `LivingEntityArtifactMixin` и `ItemStackMixin`.
 
 ---
 
@@ -93,19 +97,23 @@
 
 `gradlew runGameTest runClientGameTest -Pgametest`
 
-- `LibriGameTests`: сервер, чары и остальные механики.
-- Клиентские, часть выбирает `-Dlibri.test.part` у самой игры: `LibriClientGameTest` (`screens`, окна и звуки), `MeteoriteClientGameTest` (`world`, генерация метеорита, семя мира в `-Dlibri.test.seed`), `RecipeViewerClientGameTest` (`viewer`, нужен JEI, REI или RRV в `mods`).
+- `LibriGameTests`: сервер, чары и остальные механики. `GemGameTests`: самоцветы.
+- Клиентские, часть выбирает `-Dlibri.test.part` у самой игры: `LibriClientGameTest` (`screens`, окна и звуки), `StarFallClientGameTest` (`stars`, мелкие метеориты и звездопад; `quiet`, лабрадорит и монстры), `GemPlayClientGameTest` (`play`, камни в руках живого игрока), `MeteoriteClientGameTest` (`world`, генерация метеорита, семя мира в `-Dlibri.test.seed`), `RecipeViewerClientGameTest` (`viewer`, нужен JEI, REI или RRV в `mods`).
 
 ## Генераторы ресурсов
 
 В git лежат только скрипты, всё, что они создают рядом с собой, исключено в `.gitignore`.
 
-- `design-preview/`: вкладка, окна, значки и рецепты алхимического стола.
+- `design-preview/`: вкладка, окна, значки, книга, самоцветы и рецепты алхимического стола.
 - `model-preview/`: модели и текстуры алхимического стола и кузни.
 - `mob-preview/`: дикари, их звуки, ахеронит, яйца призыва, окно алтаря.
 
 ## История версий
 
+- **1.17.0:** метеориты трёх размеров, скопление вокруг великого, звездопад, александрит, тектит и муассанит.
+- **1.16.0:** силы 18 редких и 6 легендарных самоцветов, клавиша самоцвета, подвкладки в творческом меню.
+- **1.15.0:** самоцветы: 46 камней и руд, огранка, гнёзда, силы 22 обычных камней.
+- **1.14.0:** Книга Libri с бестиарием, вкладка достижений.
 - **1.13.1:** чары с одним уровнем на рунном алтаре не повышаются.
 - **1.13.0:** все книги только I уровня, рунный алтарь поднимает любую чару.
 - **1.12.0:** рецепты алхимического стола в JEI, REI и RRV.

@@ -8,13 +8,17 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeResolver;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
- * Chooses the chunk of the meteorite from the world seed. The game would pick a random point and look for a suitable
+ * Chooses the chunk of the great meteorite and of the cluster around it from the world seed. The game would pick a random point and look for a suitable
  * biome only a hundred blocks around, which often leaves it in the middle of an ocean.
  */
 public final class MeteoritePlace {
     public static final int NEAREST = 1700;
     public static final int FARTHEST = 3500;
+    private static final int CLUSTER_NEAREST = 200, CLUSTER_FARTHEST = 600;
     private static final int TRIES = 600;
     private static final int[] CHECK_RADII = {48, 96};
     private static final int CHECK_POINTS = 8;
@@ -39,6 +43,23 @@ public final class MeteoritePlace {
             }
         }
         return best;
+    }
+
+    /** Three or four places around the great meteorite, none of them too close to another or to the centre of the world. */
+    public static List<ChunkPos> cluster(long seed, HolderSet<Biome> lands, BiomeResolver biomes) {
+        ChunkPos great = choose(seed, lands, biomes);
+        RandomSource random = RandomSource.create(seed ^ 0x636c7573746572L);
+        int count = 3 + random.nextInt(2), all = 1 + CHECK_RADII.length * CHECK_POINTS;
+        List<ChunkPos> places = new ArrayList<>();
+        for (int i = 0; i < TRIES && places.size() < count; i++) {
+            double angle = random.nextDouble() * Math.PI * 2, distance = CLUSTER_NEAREST + random.nextDouble() * (CLUSTER_FARTHEST - CLUSTER_NEAREST);
+            int x = great.getMiddleBlockX() + (int) (Math.cos(angle) * distance), z = great.getMiddleBlockZ() + (int) (Math.sin(angle) * distance);
+            ChunkPos chunk = new ChunkPos(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z));
+            boolean crowded = places.stream().anyMatch(other -> other.getChessboardDistance(chunk) < 10);
+            // the longer the search, the less land is enough
+            if (!crowded && MeteoriteStructure.isFarEnough(MeteoriteSize.ORDINARY, chunk) && land(lands, biomes, x, z) >= Math.max(1, all - i / 20)) places.add(chunk);
+        }
+        return places;
     }
 
     private static int land(HolderSet<Biome> lands, BiomeResolver biomes, int x, int z) {

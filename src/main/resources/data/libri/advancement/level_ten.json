@@ -1,0 +1,42 @@
+{
+  "parent": "libri:raised",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.level_ten.title"
+    },
+    "description": {
+      "translate": "advancements.libri.level_ten.description"
+    },
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "raised": {
+      "trigger": "minecraft:enchanted_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "levels": {
+                  "min": 10
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "raised"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

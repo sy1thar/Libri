@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#libri:artifacts/ring",
+    "#libri:artifacts/necklace",
+    "#libri:artifacts/pendant",
+    "#libri:artifacts/bracelet",
+    "#libri:artifacts/charm"
+  ]
+}

@@ -10,7 +10,8 @@ import com.libri.artifact.ModArtifacts;
 import com.libri.menu.AlchemyTableMenu;
 import com.libri.menu.ForgeCombineMenu;
 import com.libri.menu.ForgeDisenchantMenu;
-import com.libri.menu.ForgeGemsMenu;
+import com.libri.gem.Gem;
+import com.libri.gem.GemKind;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.animal.wolf.Wolf;
@@ -30,7 +31,12 @@ import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.Difficulty;
+import com.libri.guide.Guide;
 import com.libri.menu.RuneAltarMenu;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
+import java.util.ArrayList;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import com.libri.savage.InfectedSavage;
 import com.libri.savage.ModSavages;
 import com.libri.savage.SavageGroups;
@@ -994,33 +1000,6 @@ public class LibriGameTests {
         h.succeed();
     }
 
-    @GameTest
-    public void gemSocketsAcceptNothing(GameTestHelper h) {
-        ServerPlayer player = player(h, ItemStack.EMPTY);
-        ForgeGemsMenu menu = new ForgeGemsMenu(1, player.getInventory(), station(h, LibriMod.FORGE));
-        for (Item item : List.of(Items.EMERALD, Items.DIAMOND, Items.AMETHYST_SHARD, Items.DIAMOND_SWORD, ModArtifacts.TIDE_RING)) {
-            for (int slot = 1; slot <= 3; slot++) {
-                h.assertTrue(!menu.getSlot(slot).mayPlace(new ItemStack(item)), item + " must not fit a gem socket");
-            }
-        }
-        for (Item gear : List.of(Items.DIAMOND_SWORD, Items.IRON_PICKAXE, Items.BOW, Items.LEATHER_BOOTS, Items.SHIELD, Items.MACE)) {
-            h.assertTrue(menu.getSlot(0).mayPlace(new ItemStack(gear)), gear + " is gear");
-        }
-        for (Item other : List.of(Items.EMERALD, Items.BOOK, Items.STICK, Items.CARVED_PUMPKIN)) {
-            h.assertTrue(!menu.getSlot(0).mayPlace(new ItemStack(other)), other + " is not gear");
-        }
-        // Shift-click: gear goes in, an emerald stays.
-        player.getInventory().setItem(9, new ItemStack(Items.EMERALD, 5));
-        player.getInventory().setItem(10, new ItemStack(Items.DIAMOND_SWORD));
-        menu.quickMoveStack(player, 4);
-        menu.quickMoveStack(player, 5);
-        h.assertTrue(menu.getSlot(0).getItem().is(Items.DIAMOND_SWORD) && carried(player, Items.EMERALD) == 5, "shift-click");
-        menu.removed(player);
-        h.assertTrue(carried(player, Items.DIAMOND_SWORD) + dropped(h, Items.DIAMOND_SWORD) == 1, "closing returns the item");
-        clear(h);
-        h.succeed();
-    }
-
     private static List<AlchemyRecipe> alchemyRecipes(GameTestHelper h) {
         return h.getLevel().getServer().getRecipeManager().getRecipes().stream().map(RecipeHolder::value)
                 .filter(AlchemyRecipe.class::isInstance).map(AlchemyRecipe.class::cast).toList();
@@ -1094,7 +1073,7 @@ public class LibriGameTests {
 
     @GameTest
     public void stationsAndBeltsAreCraftable(GameTestHelper h) {
-        for (String name : List.of("alchemy_table", "forge", "rune_altar", "wanderer_belt", "guard_belt", "keeper_belt")) {
+        for (String name : List.of("alchemy_table", "forge", "rune_altar", "wanderer_belt", "guard_belt", "keeper_belt", "guide")) {
             var key = ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath("libri", name));
             h.assertTrue(h.getLevel().getServer().getRecipeManager().byKey(key).isPresent(), "recipe of " + name);
         }
@@ -1189,7 +1168,7 @@ public class LibriGameTests {
         var random = h.getLevel().getRandom();
         for (double[] expected : new double[][] {{Double.MAX_VALUE, 7, 8}, {2500, 7, 8}, {1500, 9, 10}, {1000, 12, 14}, {500, 15, 18}, {0, 20, 24}}) {
             for (int i = 0; i < 200; i++) {
-                int size = SavageGroups.size(expected[0], random);
+                int size = SavageGroups.size(com.libri.meteorite.MeteoriteSize.GREAT, expected[0], random);
                 h.assertTrue(size >= expected[1] && size <= expected[2], size + " savages at " + expected[0]);
             }
         }
@@ -1268,6 +1247,139 @@ public class LibriGameTests {
         String name = Enchantment.getFullname(ench(h, Enchantments.SHARPNESS), 37).getString();
         h.assertTrue(name.endsWith(" 37"), "name of a high level: " + name);
         h.succeed();
+    }
+
+    /** Every page must have its texts in all languages, an existing advancement and a true crafting recipe. */
+    @GameTest
+    public void guidePagesAreComplete(GameTestHelper h) throws java.io.IOException {
+        var server = h.getLevel().getServer();
+        List<String> keys = new ArrayList<>(List.of("item.libri.guide", "gui.libri.guide.new_entry", "guide.libri.locked", "guide.libri.stats", "guide.libri.levels.row",
+                "guide.libri.hint.slay", "guide.libri.charm.raisable", "guide.libri.charm.single", "guide.libri.hint." + Guide.CHARMS_UNLOCK,
+                "guide.libri.hint.gem", "guide.libri.gem.place", "gem.libri.raw", "gem.libri.reserve", "key.libri.gem", "gem.libri.flawless", "message.libri.home", "message.libri.home.far"));
+        for (Gem.Rank rank : Gem.Rank.values()) keys.add("gem.libri.rank." + rank.name().toLowerCase(java.util.Locale.ROOT));
+        for (GemKind kind : GemKind.values()) keys.add("gem.libri.kind." + kind.id);
+        for (Guide.Section section : Guide.Section.values()) keys.add(section.key());
+        for (Guide.Entry entry : Guide.entries()) {
+            keys.add(entry.title());
+            if (entry.gem() != null) {
+                h.assertTrue(server.getAdvancements().get(libri(entry.unlock())) != null, "no advancement " + entry.unlock());
+                for (GemKind kind : GemKind.values()) keys.add("gem.libri." + entry.id() + "." + kind.id);
+                continue;
+            }
+            if (entry.savage() == null) {
+                keys.add(entry.text());
+            } else {
+                keys.add("guide.libri." + entry.id() + ".note");
+                keys.add("guide.libri." + entry.id() + ".lore");
+                h.assertTrue(server.getAdvancements().get(libri("book/slain_" + entry.savage().id)) != null, "kill of " + entry.id());
+            }
+            if (entry.unlock() != null) {
+                keys.add(entry.hint());
+                h.assertTrue(server.getAdvancements().get(libri(entry.unlock())) != null, "no advancement " + entry.unlock());
+            }
+            if (!entry.grid().isEmpty()) {
+                eq(h, 9, entry.grid().size(), "cells of " + entry.id());
+                var input = CraftingInput.of(3, 3, entry.grid().stream().map(item -> item == null ? ItemStack.EMPTY : new ItemStack(item)).toList());
+                var recipe = server.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, h.getLevel());
+                h.assertTrue(recipe.isPresent() && recipe.get().value().assemble(input).is(entry.icon()), "the picture of " + entry.id() + " must be craftable");
+            }
+        }
+        int shown = 0;
+        for (var advancement : server.getAdvancements().getAllAdvancements()) {
+            if (!advancement.id().getNamespace().equals("libri")) continue;
+            boolean hidden = advancement.id().getPath().startsWith("book/");
+            eq(h, hidden, advancement.value().display().isEmpty(), "display of " + advancement.id());
+            if (hidden) continue;
+            shown++;
+            keys.add("advancements.libri." + advancement.id().getPath() + ".title");
+            keys.add("advancements.libri." + advancement.id().getPath() + ".description");
+        }
+        eq(h, 21, shown, "advancements in the tab");
+        for (String language : List.of("ru_ru", "en_us", "uk_ua")) {
+            try (var stream = LibriMod.class.getResourceAsStream("/assets/libri/lang/" + language + ".json")) {
+                var texts = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(stream, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+                for (String key : keys) h.assertTrue(texts.has(key), language + " has no " + key);
+            }
+        }
+        h.succeed();
+    }
+
+    /** Playing through the mod must complete the advancements one by one. */
+    @GameTest
+    public void advancementsFollowTheGame(GameTestHelper h) {
+        // a FakePlayer never completes advancements
+        ServerPlayer player = new ServerPlayer(h.getLevel().getServer(), h.getLevel(), new GameProfile(UUID.randomUUID(), "libri_learner"), net.minecraft.server.level.ClientInformation.createDefault());
+        player.connection = player(h, ItemStack.EMPTY).connection;
+        player.snapTo(h.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2, 1.5)));
+        gains(h, player, LibriMod.ALCHEMY_TABLE_ITEM, "alchemy_table");
+        gains(h, player, LibriMod.FORGE_ITEM, "forge");
+        gains(h, player, ModArtifacts.TIDE_RING, "first_artifact");
+        gains(h, player, ModArtifacts.ANGEL_RING, "angel_ring");
+        gains(h, player, ModArtifacts.WANDERER_BELT, "belt");
+        gains(h, player, ModArtifacts.GUARD_BELT, "guard_belt");
+        gains(h, player, ModArtifacts.KEEPER_BELT, "keeper_belt");
+        gains(h, player, LibriMod.ACHERONITE, "acheronite");
+        gains(h, player, LibriMod.RUNE_ALTAR_ITEM, "rune_altar");
+        for (Item artifact : ModArtifacts.artifacts()) {
+            h.assertTrue(!done(player, "all_artifacts") || artifact == null, "not all artifacts yet");
+            CriteriaTriggers.INVENTORY_CHANGED.trigger(player, player.getInventory(), new ItemStack(artifact));
+        }
+        h.assertTrue(done(player, "all_artifacts"), "all artifacts");
+
+        AlchemyTableMenu table = new AlchemyTableMenu(1, player.getInventory(), station(h, LibriMod.ALCHEMY_TABLE));
+        table.getSlot(0).set(new ItemStack(Items.BOOK));
+        table.getSlot(1).set(new ItemStack(Items.SLIME_BALL, 4));
+        table.getSlot(2).set(new ItemStack(Items.STICK, 8));
+        table.getSlot(3).set(new ItemStack(Items.PISTON));
+        table.getSlot(4).set(new ItemStack(Items.LAPIS_LAZULI, 4));
+        player.setExperienceLevels(100);
+        table.clicked(5, 0, ContainerInput.PICKUP, player);
+        h.assertTrue(done(player, "first_book") && !done(player, "raised") && !done(player, "all_books"), "a book from the table");
+        for (Identifier id : h.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElementIds().map(ResourceKey::identifier).toList()) {
+            if (id.getNamespace().equals("libri")) {
+                CriteriaTriggers.ENCHANTED_ITEM.trigger(player, with(h, Items.ENCHANTED_BOOK, ResourceKey.create(Registries.ENCHANTMENT, id), 1), 1);
+            }
+        }
+        h.assertTrue(done(player, "all_books"), "all 21 books");
+
+        RuneAltarMenu altar = new RuneAltarMenu(1, player.getInventory(), station(h, LibriMod.RUNE_ALTAR));
+        for (int level : new int[] {1, 9}) {
+            altar.getSlot(0).set(with(h, Items.ENCHANTED_BOOK, Enchantments.SHARPNESS, level));
+            altar.getSlot(1).set(new ItemStack(LibriMod.ACHERONITE, 64));
+            altar.setCarried(ItemStack.EMPTY);
+            h.assertTrue(!done(player, level == 1 ? "raised" : "level_ten"), "not before the step from " + level);
+            altar.clicked(2, 0, ContainerInput.PICKUP, player);
+            h.assertTrue(done(player, level == 1 ? "raised" : "level_ten"), "the step from " + level);
+        }
+
+        for (SavageKind kind : SavageKind.values()) {
+            h.assertTrue(!done(player, "book/met_" + kind.id) && !done(player, "all_savages"), "not met yet: " + kind);
+            InfectedSavage savage = savage(h, kind, 3.5, 3.5);
+            savage.hurtServer(h.getLevel(), player.damageSources().playerAttack(player), 1);
+            h.assertTrue(done(player, "book/met_" + kind.id) && !done(player, "book/slain_" + kind.id), "a wound is a meeting: " + kind);
+            kill(h, player, savage);
+            h.assertTrue(done(player, "book/slain_" + kind.id) && done(player, "savage"), "victory over " + kind);
+        }
+        h.assertTrue(done(player, "all_savages"), "all four savages");
+        h.assertTrue(Guide.progress(player).containsAll(List.of("alchemy_table", "level_ten", "book/slain_small")), "the book sees the progress");
+        player.getInventory().clearContent();
+        clear(h);
+        h.succeed();
+    }
+
+    private static void gains(GameTestHelper h, ServerPlayer player, Item item, String advancement) {
+        h.assertTrue(!done(player, advancement), advancement + " came too early");
+        CriteriaTriggers.INVENTORY_CHANGED.trigger(player, player.getInventory(), new ItemStack(item));
+        h.assertTrue(done(player, advancement), advancement);
+    }
+
+    private static boolean done(ServerPlayer player, String advancement) {
+        var holder = player.level().getServer().getAdvancements().get(libri(advancement));
+        return player.getAdvancements().getOrStartProgress(holder).isDone();
+    }
+
+    private static Identifier libri(String path) {
+        return Identifier.fromNamespaceAndPath("libri", path);
     }
 
     private static void near(GameTestHelper h, float expected, float actual, String what) {

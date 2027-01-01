@@ -1,0 +1,7 @@
+{
+  "parent": "libri:block/gem_ore",
+  "textures": {
+    "rock": "minecraft:block/stone",
+    "gem": "libri:block/gem/topaz"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "libri:acheronite",
+  "display": {
+    "title": {
+      "translate": "advancements.libri.rune_altar.title"
+    },
+    "description": {
+      "translate": "advancements.libri.rune_altar.description"
+    },
+    "icon": {
+      "id": "libri:rune_altar"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "libri:rune_altar"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

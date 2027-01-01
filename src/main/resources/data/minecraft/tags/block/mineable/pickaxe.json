@@ -5,6 +5,7 @@
     "libri:forge",
     "libri:rune_altar",
     "libri:meteorite",
-    "libri:meteor_crystal"
+    "libri:meteor_crystal",
+    "#libri:gem_ores"
   ]
 }

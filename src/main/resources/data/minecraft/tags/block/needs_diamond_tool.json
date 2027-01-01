@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "libri:ruby_ore",
+    "libri:onyx_ore",
+    "libri:deepslate_onyx_ore",
+    "libri:carbonado_ore",
+    "libri:cinnabar_ore",
+    "libri:deepslate_cinnabar_ore",
+    "libri:sugilite_ore",
+    "libri:deepslate_sugilite_ore",
+    "libri:iolite_ore",
+    "libri:benitoite_ore",
+    "libri:void_quartz_ore",
+    "libri:alexandrite_ore",
+    "libri:deepslate_alexandrite_ore",
+    "libri:tektite_ore",
+    "libri:moissanite_ore"
+  ]
+}

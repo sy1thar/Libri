@@ -1,6 +1,7 @@
 package com.libri.menu;
 
 import com.libri.LibriMod;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -89,7 +90,7 @@ public class RuneAltarMenu extends AbstractContainerMenu {
             @Override
             public void onTake(Player player, ItemStack stack) {
                 if (player instanceof ServerPlayer serverPlayer) {
-                    upgrade(serverPlayer);
+                    upgrade(serverPlayer, stack);
                 }
             }
         });
@@ -158,7 +159,7 @@ public class RuneAltarMenu extends AbstractContainerMenu {
         }
     }
 
-    private void upgrade(ServerPlayer player) {
+    private void upgrade(ServerPlayer player, ItemStack book) {
         int shardPrice = shards.get(), experiencePrice = experience.get(); // both change as soon as the inputs do
         inputs.removeItem(SHARD_SLOT, shardPrice);
         inputs.removeItem(BOOK_SLOT, 1);
@@ -166,6 +167,7 @@ public class RuneAltarMenu extends AbstractContainerMenu {
             player.giveExperienceLevels(-experiencePrice);
         }
         player.awardStat(Stats.ENCHANT_ITEM);
+        CriteriaTriggers.ENCHANTED_ITEM.trigger(player, book, experiencePrice);
         access.execute((level, pos) -> {
             level.playSound(null, pos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 1.0f, 0.8f);
             level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 0.8f, 0.7f);
